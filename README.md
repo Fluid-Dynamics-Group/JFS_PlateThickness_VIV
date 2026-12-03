@@ -5,6 +5,8 @@ Department of Mechanical Engineering, University of Nevada, Reno
 
 Code, case files and figure scripts for the paper submitted to the *Journal of Fluids and Structures*.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24803877.svg)](https://doi.org/10.5281/zenodo.24803877)
+
 <p align="center">
   <img src="assets/fig1_setup_mesh.png" width="100%">
 </p>
@@ -210,7 +212,7 @@ The raw simulation output (several TB) is not in this repository. [`DATA_AVAILAB
 
 | Tier | Content | Where |
 |---|---|---|
-| 1 | Code, solver sources and patches, case inputs, analysis and figure scripts | this repository (archived on Zenodo, DOI: *to be added*) |
+| 1 | Code, solver sources and patches, case inputs, analysis and figure scripts | this repository, archived on Zenodo: [10.5281/zenodo.24803877](https://doi.org/10.5281/zenodo.24803877) |
 | 2 | Larger figure inputs (234 MB, listed in `04_figures/LARGE_INPUT_DATA_MANIFEST.csv`) | Zenodo, DOI: *to be added* |
 | 3 | Reduced output: force and tip-displacement histories, base flows, FELiCS spectra | Zenodo, DOI: *to be added* |
 | 4 | Full raw output (OpenFOAM time folders, CoCoNuT result files) | on request from the corresponding author |
