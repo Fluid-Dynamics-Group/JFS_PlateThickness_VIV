@@ -1,0 +1,15 @@
+Dominant unstable DMD mode per case
+==========================================================================
+case                 rank  Nsnap  sigma[1/s]    f[Hz]  E-slope[1/s]
+0.2D_simplefoam         2    191      0.0703   1.4782        0.1098
+0.1D_base_flow          2    200      0.6064   1.4071        0.5998
+0.3D_simpleFoam        34    200     -0.3630   1.3940       -0.1409
+0.775D_stability       34    250      0.0664   1.4415        0.1172
+
+sigma = Re(omega) growth rate (>0 unstable); f = Im(omega)/2pi.
+E-slope = independent d/dt ln||u'|| growth-rate check.
+Dominant mode = most-unstable oscillatory (f>0) mode of the full DMD
+spectrum (uniform rule for all cases); all four shed at ~1.4 Hz.
+NOTE: growth rate depends on the analysis time window. 0.1D's window
+captures strong linear growth (~20x); 0.2D/0.775D sit near saturation;
+0.3D spans the full t=0-10 transient and is net-decaying in this window.

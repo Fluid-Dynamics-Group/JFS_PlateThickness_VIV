@@ -1,0 +1,2 @@
+h0p40_UP40_LD5   -                                t =  13.88/  20 s ( 69%)   C_D = 0.907  C_L,rms = 9.01e-03 [1 s: 1.17e-02]  -> UNSTABLE (so far)  NOT QUEUED (last output 18.6 h ago) -> ./submit.sh h0p40_UP40_LD5
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

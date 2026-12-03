@@ -1,0 +1,125 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  v2406
+    \\  /    A nd           | Website:  www.openfoam.com
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Bare cylinder for the DMD point of the thickness sweep (h/D = 0, no plate).
+// Same domain, scale, patch names and z-extent as the full-D (h/D = 1) case of
+// DMD_full_D/paper_procedure (full_stability blockMeshDict): x [-150, 200],
+// y [-50, 50] in units of 0.02 m, cylinder radius 2.5 (D = 0.1 m) at the origin.
+// The full-D topology cannot simply lose its plate (its blocks meet the cylinder
+// tangentially), so this is an O-grid in a [-10, 10]^2 box plus 8 outer blocks.
+// Near-body spacing 0.25 at the box, 0.024 at the wall; wake block graded as full-D.
+
+scale 0.02;
+
+c  1.767766953;     // 2.5 / sqrt(2)
+
+vertices
+(
+    // outer lattice, z = -2: x in (-150 -10 10 200), y in (-50 -10 10 50)
+    (-150 -50 -2) ( -10 -50 -2) ( 10 -50 -2) (200 -50 -2)     //  0  1  2  3
+    (-150 -10 -2) ( -10 -10 -2) ( 10 -10 -2) (200 -10 -2)     //  4  5  6  7
+    (-150  10 -2) ( -10  10 -2) ( 10  10 -2) (200  10 -2)     //  8  9 10 11
+    (-150  50 -2) ( -10  50 -2) ( 10  50 -2) (200  50 -2)     // 12 13 14 15
+    // cylinder, z = -2: sw se ne nw
+    (-$c -$c -2) ($c -$c -2) ($c $c -2) (-$c $c -2)           // 16 17 18 19
+
+    // the same, z = 2
+    (-150 -50 2) ( -10 -50 2) ( 10 -50 2) (200 -50 2)         // 20 21 22 23
+    (-150 -10 2) ( -10 -10 2) ( 10 -10 2) (200 -10 2)         // 24 25 26 27
+    (-150  10 2) ( -10  10 2) ( 10  10 2) (200  10 2)         // 28 29 30 31
+    (-150  50 2) ( -10  50 2) ( 10  50 2) (200  50 2)         // 32 33 34 35
+    (-$c -$c 2) ($c -$c 2) ($c $c 2) (-$c $c 2)               // 36 37 38 39
+);
+
+nTangential 80;     // per box side / cylinder quadrant
+nRadial     80;
+nLateral    50;
+nUpstream   110;
+nWake       300;    // as the full-D post-block
+
+blocks
+(
+    // outer blocks
+    hex ( 0  1  5  4 20 21 25 24) ($nUpstream   $nLateral    1) simpleGrading (0.05 0.0833 1)
+    hex ( 1  2  6  5 21 22 26 25) ($nTangential $nLateral    1) simpleGrading (1    0.0833 1)
+    hex ( 2  3  7  6 22 23 27 26) ($nWake       $nLateral    1) simpleGrading (10   0.0833 1)
+    hex ( 4  5  9  8 24 25 29 28) ($nUpstream   $nTangential 1) simpleGrading (0.05 1      1)
+    hex ( 6  7 11 10 26 27 31 30) ($nWake       $nTangential 1) simpleGrading (10   1      1)
+    hex ( 8  9 13 12 28 29 33 32) ($nUpstream   $nLateral    1) simpleGrading (0.05 12     1)
+    hex ( 9 10 14 13 29 30 34 33) ($nTangential $nLateral    1) simpleGrading (1    12     1)
+    hex (10 11 15 14 30 31 35 34) ($nWake       $nLateral    1) simpleGrading (10   12     1)
+
+    // O-grid: local x tangential, local y from the box to the wall (fine at the wall)
+    hex ( 5  6 17 16 25 26 37 36) ($nTangential $nRadial 1) simpleGrading (1 0.1 1)   // bottom
+    hex ( 6 10 18 17 26 30 38 37) ($nTangential $nRadial 1) simpleGrading (1 0.1 1)   // right
+    hex (10  9 19 18 30 29 39 38) ($nTangential $nRadial 1) simpleGrading (1 0.1 1)   // top
+    hex ( 9  5 16 19 29 25 36 39) ($nTangential $nRadial 1) simpleGrading (1 0.1 1)   // left
+);
+
+edges
+(
+    arc 16 17 (0 -2.5 -2)   arc 36 37 (0 -2.5 2)
+    arc 17 18 (2.5 0 -2)    arc 37 38 (2.5 0 2)
+    arc 18 19 (0 2.5 -2)    arc 38 39 (0 2.5 2)
+    arc 19 16 (-2.5 0 -2)   arc 39 36 (-2.5 0 2)
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ((0 20 24 4) (4 24 28 8) (8 28 32 12));
+    }
+    outlet
+    {
+        type patch;
+        faces ((3 7 27 23) (7 11 31 27) (11 15 35 31));
+    }
+    wall1
+    {
+        type patch;
+        faces
+        (
+            (0 1 21 20) (1 2 22 21) (2 3 23 22)
+            (12 32 33 13) (13 33 34 14) (14 34 35 15)
+        );
+    }
+    obstacle
+    {
+        type wall;
+        faces ((16 36 37 17) (17 37 38 18) (18 38 39 19) (19 39 36 16));
+    }
+    frontAndBack
+    {
+        type empty;
+        faces
+        (
+            (0 4 5 1) (1 5 6 2) (2 6 7 3) (4 8 9 5) (6 10 11 7)
+            (8 12 13 9) (9 13 14 10) (10 14 15 11)
+            (5 16 17 6) (6 17 18 10) (10 18 19 9) (9 19 16 5)
+            (20 21 25 24) (21 22 26 25) (22 23 27 26) (24 25 29 28) (26 27 31 30)
+            (28 29 33 32) (29 30 34 33) (30 31 35 34)
+            (25 26 37 36) (26 30 38 37) (30 29 39 38) (29 25 36 39)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //

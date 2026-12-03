@@ -1,0 +1,2 @@
+h0p775_UP5_LD5   -                                t =   8.94/  20 s ( 45%)   C_D = 0.914  C_L,rms = 2.24e-01 [1 s: 1.52e-01]  -> UNSTABLE (so far)  NOT QUEUED (last output 47.9 h ago) -> ./submit.sh h0p775_UP5_LD5
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

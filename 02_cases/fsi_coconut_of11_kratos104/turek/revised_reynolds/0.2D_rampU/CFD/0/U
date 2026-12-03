@@ -1,0 +1,122 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  11
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+// Start from a tiny uniform velocity (not zero) so the FSI coupling has a
+// well-defined, nonzero interface load from the very first time step.
+internalField   uniform (0.01 0 0);
+
+boundaryField
+{
+    "plate.*"
+    {
+        type            movingWallVelocity;
+        value           uniform (0 0 0);
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    inlet
+    {
+        // Uniform plug velocity, stepped in time:
+        // first 0.2 s at a tiny 0.01 m/s, then the 0.05 m/s staircase
+        // (0.05, 0.10, ... 0.95) with +0.05 m/s every 0.2 s, reaching
+        // 1.0 m/s at t = 4 s, then held at 1.0 m/s. Starting from a tiny
+        // nonzero value guarantees nonzero fluid loading (and a well-defined
+        // coupling residual) from the first step. Each level is held flat then
+        // jumps over 1e-4 s (< deltaT 5e-4 s), giving a true staircase while
+        // keeping strictly-increasing times as required by the Table function.
+        type            uniformFixedValue;
+        uniformValue    table
+        (
+            (0.0     (0.01 0 0))
+            (0.1999  (0.01 0 0))
+            (0.2     (0.05 0 0))
+            (0.3999  (0.05 0 0))
+            (0.4     (0.10 0 0))
+            (0.5999  (0.10 0 0))
+            (0.6     (0.15 0 0))
+            (0.7999  (0.15 0 0))
+            (0.8     (0.20 0 0))
+            (0.9999  (0.20 0 0))
+            (1.0     (0.25 0 0))
+            (1.1999  (0.25 0 0))
+            (1.2     (0.30 0 0))
+            (1.3999  (0.30 0 0))
+            (1.4     (0.35 0 0))
+            (1.5999  (0.35 0 0))
+            (1.6     (0.40 0 0))
+            (1.7999  (0.40 0 0))
+            (1.8     (0.45 0 0))
+            (1.9999  (0.45 0 0))
+            (2.0     (0.50 0 0))
+            (2.1999  (0.50 0 0))
+            (2.2     (0.55 0 0))
+            (2.3999  (0.55 0 0))
+            (2.4     (0.60 0 0))
+            (2.5999  (0.60 0 0))
+            (2.6     (0.65 0 0))
+            (2.7999  (0.65 0 0))
+            (2.8     (0.70 0 0))
+            (2.9999  (0.70 0 0))
+            (3.0     (0.75 0 0))
+            (3.1999  (0.75 0 0))
+            (3.2     (0.80 0 0))
+            (3.3999  (0.80 0 0))
+            (3.4     (0.85 0 0))
+            (3.5999  (0.85 0 0))
+            (3.6     (0.90 0 0))
+            (3.7999  (0.90 0 0))
+            (3.8     (0.95 0 0))
+            (3.9999  (0.95 0 0))
+            (4.0     (1.00 0 0))
+            (30.0    (1.00 0 0))
+        );
+        value           uniform (0.01 0 0);
+    }
+
+    cylinder
+    {
+        type            fixedValue;
+        value           uniform (0 0 0);
+    }
+
+    bottom
+    {
+        type            slip;
+    }
+
+    top
+    {
+        type            slip;
+    }
+
+    front
+    {
+        type            empty;
+    }
+
+    back
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

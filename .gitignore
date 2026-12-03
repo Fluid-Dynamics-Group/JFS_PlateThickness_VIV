@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# compiled OpenFOAM objects
+Make/linux64*/
+lnInclude/
+# output written when a case is run (the shipped cases contain none)
+processor[0-9]*/
+postProcessing/
+*.pickle

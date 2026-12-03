@@ -1,0 +1,2 @@
+h0p50_UP30_LD2   -                                t =   5.05/  20 s ( 25%)   start-up, no verdict yet  NOT QUEUED (last output 106.7 h ago) -> ./submit.sh h0p50_UP30_LD2
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

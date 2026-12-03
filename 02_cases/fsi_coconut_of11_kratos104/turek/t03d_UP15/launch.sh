@@ -1,0 +1,23 @@
+#!/bin/bash
+# Launch this case in the background, with the postProcessing purge watcher.
+#
+#   ./launch.sh          # start
+#   tail -f run_*.log    # follow
+cd "$(dirname "$0")"
+
+# Source OpenFOAM with no shell strictness: /opt/openfoam11/etc/bashrc reads
+# $ZSH_NAME unguarded (trips -u) and runs probes that exit nonzero (trips -e).
+source /opt/openfoam11/etc/bashrc
+set -euo pipefail
+PY=/media/iman/data/coconut_env/bin/python3
+
+LOG="run_t03d_UP15_$(date +%Y%m%d_%H%M%S).log"
+nohup "$PY" run_simulation.py > "$LOG" 2>&1 &
+PID=$!
+echo ">> t03d_UP15  PID $PID  log $LOG"
+
+# CoCoNuT writes one postProcessing surface dir per timestep and never fully
+# cleans them; on this near-full disk that metadata thrash stalls the run.
+nohup ./purge_postprocessing.sh "$PID" > purge_t03d_UP15.log 2>&1 &
+echo ">> purge watcher PID $!  log purge_t03d_UP15.log"
+echo ">> follow with:  tail -f $LOG"

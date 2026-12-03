@@ -1,0 +1,2 @@
+h0p30_UP30_LD5   -                                t =  15.25/  20 s ( 76%)   C_D = 0.901  C_L,rms = 9.45e-04 [1 s: 2.16e-04]  -> STABLE (so far)  NOT QUEUED (last output 47.8 h ago) -> ./submit.sh h0p30_UP30_LD5
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

@@ -1,0 +1,3 @@
+NEW FILE (not in upstream): examples/__init__.py
+NEW FILE (not in upstream): coupling_components/solver_wrappers/kratos_structure/run_kratos_structural_v104.py
+NEW FILE (not in upstream): coupling_components/solver_wrappers/kratos_structure/v104.py

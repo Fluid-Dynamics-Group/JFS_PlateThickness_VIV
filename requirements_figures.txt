@@ -1,0 +1,8 @@
+# Figures and analysis (tested: Python 3.14.6)
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.8
+pillow==12.2.0
+h5py
+# OpenFOAM field reader used by the extraction scripts (tested with Python 3.10, numpy 1.26)
+fluidfoam==0.2.9

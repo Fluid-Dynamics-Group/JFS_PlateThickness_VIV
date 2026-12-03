@@ -1,0 +1,146 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     pimpleFoam;       // latest OpenFOAM
+//application     pimpleDyMFoam; // OpenFOAM v1712, OpenFOAM 5.x, or older
+
+startFrom           startTime;
+
+startTime           0;
+
+stopAt              endTime;
+
+endTime             15;
+
+deltaT              0.5e-3;
+
+writeControl        adjustableRunTime;
+
+writeInterval       0.1;
+
+purgeWrite          0;
+
+writeFormat         ascii;
+
+writePrecision      10;
+
+writeCompression    off;
+
+timeFormat          general;
+
+timePrecision       8;
+
+libs ("libadaptiveFvMesh.so");
+
+functions
+{
+    forces
+    {
+        type                forces;
+        libs                ( "libforces.so" );
+        patches             (cylinder flap);
+        rho                 rhoInf;
+        log                 true;
+        rhoInf              1000;
+        CofR                (0 0 0);
+    }
+    
+    forcesC
+    {
+        type                forces;
+        libs                ( "libforces.so" );
+        patches             (cylinder );
+        rho                 rhoInf;
+        log                 true;
+        rhoInf              1000;
+        CofR                (0 0 0);
+    }
+    
+    forcesF
+    {
+        type                forces;
+        libs                ( "libforces.so" );
+        patches             (flap);
+        rho                 rhoInf;
+        log                 true;
+        rhoInf              1000;
+        CofR                (0 0 0);
+    }
+forceCoeff
+    {
+        type                forceCoeffs;
+        libs                ( "libforces.so" );
+        writeControl                timeStep;
+        timeInterval               1;
+        log                    yes;
+
+        patches             (cylinder flap);
+        rho                 rhoInf;
+
+        rhoInf              1000;
+        CofR                (0 0 0);
+        liftDir             (0 1 0);
+        dragDir             (1 0 0);
+        magUInf             1;
+        lRef                0.1;
+        Aref                0.02;
+}
+    vorticity1
+    {
+        type            vorticity;
+        libs            (fieldFunctionObjects);
+        writeControl    writeTime;
+    }
+	
+    AMR
+    {
+        libs        ("libutilityFunctionObjects.so");
+        type        coded;
+        name        computeVelocityCurlMag;
+        executeControl      timeStep;
+        executeInterval     1;
+        writeControl        writeTime;
+        writeInterval       1;
+
+        codeExecute
+        #{
+            const volVectorField& U  =  mesh().lookupObject<volVectorField>("U");
+
+            static autoPtr<volScalarField> velocityCurlMagPtr;
+            if(!velocityCurlMagPtr.valid()) {
+
+              velocityCurlMagPtr.set
+              (
+                  new volScalarField
+                  (
+                    IOobject
+                    (
+                        "velocityCurlMag",
+                        time_.timeName(),
+                        U.mesh(),
+                        IOobject::NO_READ,
+                        IOobject::AUTO_WRITE
+                    ),
+                    mag(fvc::curl(U))
+                  )
+              );
+            }
+            volScalarField &velocityCurlMag = velocityCurlMagPtr();
+            velocityCurlMag.checkIn();
+            velocityCurlMag = mag(fvc::curl(U));
+			
+			Info << " min velocityCurlMag " << min(velocityCurlMag) << nl;
+            Info << " max velocityCurlMag " << max(velocityCurlMag) << nl;
+        #};
+    }
+	
+	
+    
+}
+    
+

@@ -1,0 +1,294 @@
+--- a/tools.py
++++ b/tools.py
+@@ -402,7 +402,7 @@
+         with open(log_file_name, 'w') as f:
+             subprocess.check_call(
+                 f'{solver_load_cmd} && python3 -c "from coconut import tools ; tools.write_env()"',
+-                shell=True, cwd=working_dir, stdout=f, stderr=subprocess.STDOUT)
++                shell=True, executable='/bin/bash', cwd=working_dir, stdout=f, stderr=subprocess.STDOUT)
+     except subprocess.CalledProcessError:
+         raise RuntimeError(f'Module load command for solver wrapper {solver_name} failed, see {log_file_name}')
+ 
+--- a/solver_modules.py
++++ b/solver_modules.py
+@@ -5,9 +5,52 @@
+ in the various stages of the simulation.
+ """
+ 
+-machine_name = 'ugent_cluster_RHEL8'
++import os
++
++# Machine selection. Defaults to 'local'; inside the HPC Singularity container the
++# %environment sets COCONUT_MACHINE=container so the same repo works in both places.
++machine_name = os.environ.get('COCONUT_MACHINE', 'local')
+ 
+ solver_load_cmd_dict = {
++    # ── Self-contained Singularity container (Ubuntu 22.04, OpenFOAM-11 foundation,
++    #    Kratos 10.4 via pip). Used on HPC (e.g. UNR Pronghorn). Kratos is already on
++    #    PYTHONPATH from the wheel, so only OpenFOAM needs sourcing here. ──────────
++    'container': {
++        # '.' = the Kratos working directory (CSM/): the custom processes of the
++        # cases (apply_initial_kick_process, tip_monitor_process) are imported from there
++        'kratos_structure.v104': 'export PYTHONPATH=.:${PYTHONPATH:-} && export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1}',
++        # COCONUT_FOAM_USER_DIR (set by the job scripts) moves the user-compiled
++        # coconut_foamRun out of ~/OpenFOAM, whose quota is too small on Pronghorn;
++        # it has to be re-applied here because sourcing the bashrc resets it
++        'openfoam.v11': '. /opt/openfoam11/etc/bashrc && if [ -n "${COCONUT_FOAM_USER_DIR:-}" ]; then '
++                        'export FOAM_USER_APPBIN=$COCONUT_FOAM_USER_DIR/bin '
++                        'FOAM_USER_LIBBIN=$COCONUT_FOAM_USER_DIR/lib '
++                        'PATH=$COCONUT_FOAM_USER_DIR/bin:$PATH '
++                        'LD_LIBRARY_PATH=$COCONUT_FOAM_USER_DIR/lib:$LD_LIBRARY_PATH; fi',
++        'openfoam.v10': '. /usr/lib/openfoam/openfoam2406/etc/bashrc',
++    },
++    # ── Local workstation (Ubuntu, OpenFOAM-v2406, Python-3.14 venv) ──────────
++    # Kratos: activate the venv that has KratosMultiphysics 10.4 installed.
++    # OpenFOAM: already sourced in ~/.bashrc; 'true' inherits the parent env.
++    'local': {
++        'kratos_structure.v104': (
++            'export PATH=/media/iman/data/coconut_env/bin:$PATH && '
++            'export PYTHONPATH=/media/iman/data:$PYTHONPATH && '
++            'export OMP_NUM_THREADS=2'   # cap Kratos at 2 cores (OpenFOAM uses 8 MPI ranks -> 10 cores total).
++            # NB: i9-13900K has 24 PHYSICAL cores (8 P + 16 E) but 32 threads. Open MPI
++            # allocates by physical core, so ranks must stay <= 24 or mpirun aborts with
++            # "not enough slots". Do not size this from `nproc` (=32).
++            # This box often runs several FSI cases at once -- size to SHARE, not to
++            # saturate, and check `pgrep -af run_kratos_structural` before scaling up.
++        ),
++        # ESI v2406. NB: ~/.bashrc sources OpenFOAM-11 (/opt/openfoam11) *after* ESI,
++        # so the inherited shell PATH points at OF11 (writes Ccx/Ccy/Ccz). We must
++        # source ESI explicitly here so the solver env uses ESI v2406 (writes Cx/Cy/Cz),
++        # which is what the v10 wrapper's read_face_centres expects.
++        'openfoam.v10': '. /usr/lib/openfoam/openfoam2406/etc/bashrc',
++        # Foundation v11 — only available after: sudo apt-get install openfoam11
++        'openfoam.v11': '. /opt/openfoam11/etc/bashrc',
++    },
+     'ugent_cluster_RHEL8': {
+         'fluent.v2023R1': 'ml ANSYS_CFD/2023R1',
+         'fluent.v2024R1': 'ml ANSYS_CFD/2024R1',
+--- a/coupling_components/coupled_solvers/ibqn.py
++++ b/coupling_components/coupled_solvers/ibqn.py
+@@ -90,7 +90,7 @@
+                 ms = LinearOperator((self.u, self.w), self.lop_s)
+                 a = iu - ms @ mf
+                 b = (xt - self.x).get_interface_data() + ms @ (yt - self.y).get_interface_data()
+-                dx_sol, exitcode = gmres(a, b, tol=self.rtol, atol=self.atol, maxiter=20, callback=self.callback)
++                dx_sol, exitcode = gmres(a, b, rtol=self.rtol, atol=self.atol, maxiter=20, callback=self.callback)
+                 if exitcode != 0:
+                     RuntimeError('GMRES failed')
+                 dx.set_interface_data(dx_sol)
+@@ -102,7 +102,7 @@
+             else:
+                 a = iw - mf @ ms
+                 b = (yt - self.y).get_interface_data() + mf @ (xt - self.x).get_interface_data()
+-                dy_sol, exitcode = gmres(a, b, tol=self.rtol, atol=self.atol, maxiter=20, callback=self.callback)
++                dy_sol, exitcode = gmres(a, b, rtol=self.rtol, atol=self.atol, maxiter=20, callback=self.callback)
+                 if exitcode != 0:
+                     RuntimeError('GMRES failed')
+                 dy.set_interface_data(dy_sol)
+--- a/coupling_components/coupled_solvers/aitken.py
++++ b/coupling_components/coupled_solvers/aitken.py
+@@ -49,7 +49,7 @@
+         if self.added:
+             # Aitken relaxation
+             # update omega
+-            self.omega *= -float(rprev.T @ (r - rprev) / np.linalg.norm(r - rprev, 2) ** 2)
++            self.omega *= -float((rprev.T @ (r - rprev)).item() / np.linalg.norm(r - rprev, 2) ** 2)
+         else:
+             # set first value of omega in a time step
+             self.omega = np.sign(self.omega) * min(abs(self.omega), self.omega_max)
+--- a/coupling_components/solver_wrappers/kratos_structure/kratos_structure.py
++++ b/coupling_components/solver_wrappers/kratos_structure/kratos_structure.py
+@@ -71,7 +71,7 @@
+         run_script_file = os.path.join(dir_path, f'run_kratos_structural_v{self.version}.py')
+ 
+         self.kratos_process = Popen(f'python3 {run_script_file} {input_file_name} &> kratos.log',
+-                                    shell=True, cwd=self.working_directory, env=self.env)
++                                    shell=True, executable='/bin/bash', cwd=self.working_directory, env=self.env)
+ 
+         # pass on process to coco_messages for polling
+         self.coco_messages.set_process(self.kratos_process)
+--- a/coupling_components/solver_wrappers/openfoam/openfoam.py
++++ b/coupling_components/solver_wrappers/openfoam/openfoam.py
+@@ -61,7 +61,7 @@
+         self.compile_clean = self.settings.get('compile_clean', False)
+ 
+         # remove possible CoCoNuT-message from previous interrupt
+-        self.coco_messages = tools.CocoMessages(self.working_directory, max_wait_time=600,
++        self.coco_messages = tools.CocoMessages(self.working_directory, max_wait_time=7200,
+                                                 timed_out_action=self.timed_out)
+         self.coco_messages.remove_all_messages()
+ 
+@@ -160,7 +160,7 @@
+         if self.settings['parallel']:
+             if self.start_time == 0:
+                 subprocess.check_call(f'decomposePar -force -time {self.start_time} &> log.decomposePar',
+-                                      cwd=self.working_directory, shell=True, env=self.env)
++                                      cwd=self.working_directory, shell=True, executable='/bin/bash', env=self.env)
+ 
+             for boundary in self.boundary_names:
+                 mp_out_name = f'{boundary}_output'
+@@ -201,15 +201,33 @@
+ 
+         # starting the OpenFOAM infinite loop for coupling!
+         if not self.settings['parallel']:
+-            cmd = self.application + '&> log.' + self.application
++            cmd = self.application + ' > log.' + self.application + ' 2>&1'
+         else:
+-            cmd = 'mpirun -np ' + str(self.cores) + ' ' + self.application + ' -parallel &> log.' + self.application
++            cmd = 'mpirun -np ' + str(self.cores) + ' ' + self.application + ' -parallel > log.' + self.application + ' 2>&1'
+ 
+         self.openfoam_process = subprocess.Popen(cmd, cwd=self.working_directory, shell=True, env=self.env)
+ 
+         # pass on process to coco_messages for polling
+         self.coco_messages.set_process(self.openfoam_process)
+ 
++    def _rm_timestep_folder(self, path, attempts=5, delay=0.5):
++        # Remove a (decomposed) time-step folder, tolerating the transient race
++        # where parallel OpenFOAM ranks are still flushing field files into it
++        # (rm -rf enumerates, unlinks, then rmdir -> ENOTEMPTY). A single such
++        # failure must not kill the whole coupled simulation, so retry briefly.
++        for attempt in range(1, attempts + 1):
++            try:
++                subprocess.check_call(f'rm -rf {path}', shell=True)
++                return
++            except subprocess.CalledProcessError:
++                if not os.path.isdir(path):
++                    return  # race resolved: folder is gone now
++                if attempt == attempts:
++                    raise
++                tools.print_info(f'rm -rf {path} failed (attempt {attempt}/{attempts}); '
++                                 f'retrying in {delay}s', layout='warning')
++                time.sleep(delay)
++
+     def initialize_solution_step(self):
+         super().initialize_solution_step()
+ 
+@@ -227,14 +245,14 @@
+             new_path = os.path.join(self.working_directory, self.cur_timestamp)
+             if os.path.isdir(new_path):
+                 tools.print_info(f'Overwrite existing time step folder: {new_path}', layout='warning')
+-                subprocess.check_call(f'rm -rf {new_path}', shell=True)
++                self._rm_timestep_folder(new_path)
+         else:
+             for i in np.arange(self.cores):
+                 new_path = os.path.join(self.working_directory, 'processor' + str(i), self.cur_timestamp)
+                 if os.path.isdir(new_path):
+                     if i == 0:
+                         tools.print_info(f'Overwrite existing time step folder: {new_path}', layout='warning')
+-                    subprocess.check_call(f'rm -rf {new_path}', shell=True)
++                    self._rm_timestep_folder(new_path)
+ 
+         self.coco_messages.send_message('next')
+         self.coco_messages.wait_message('next_ready')
+@@ -307,7 +325,10 @@
+                 post_process_time_folder = os.path.join(self.working_directory,
+                                                         f'postProcessing/coconut_{boundary}/surface',
+                                                         self.cur_timestamp)
+-                shutil.rmtree(post_process_time_folder)
++                # An external janitor (e.g. a postProcessing purge watcher) may have
++                # removed this folder already; a folder that is gone is the desired
++                # end state, so never let that kill the coupled simulation.
++                shutil.rmtree(post_process_time_folder, ignore_errors=True)
+ 
+         self.coco_messages.send_message('save')
+         self.coco_messages.wait_message('save_ready')
+@@ -337,18 +358,18 @@
+         try:
+             if self.compile_clean:
+                 subprocess.check_call(f'wclean {solver_dir} && wmake {solver_dir} &> log.wmake',
+-                                      cwd=self.working_directory, shell=True,
++                                      cwd=self.working_directory, shell=True, executable='/bin/bash',
+                                       env=self.env)
+             else:
+                 subprocess.check_call(f'wmake {solver_dir} &> log.wmake', cwd=self.working_directory, shell=True,
+-                                      env=self.env)
++                                      executable='/bin/bash', env=self.env)
+         except subprocess.CalledProcessError:
+             raise RuntimeError(
+                 f'Compilation of {self.application} failed. Check {os.path.join(self.working_directory, "log.wmake")}')
+ 
+     def write_cell_centres(self):
+         check_call('postProcess -func writeCellCentres -time 0 &> log.writeCellCentres;', cwd=self.working_directory,
+-                   shell=True, env=self.env)
++                   shell=True, executable='/bin/bash', env=self.env)
+ 
+     def read_face_centres(self, boundary_name, nfaces):
+         raise NotImplementedError('Base class method is called, should be implemented in derived class')
+@@ -424,6 +445,13 @@
+             with open(pointdisp_filename_ref, 'r') as ref_file:
+                 pointdisp_string = ref_file.read()
+ 
++            # Fix FoamFile header: template is from 0/pointDisplacement; rewrite for constant/pointDisplacementTmp
++            pointdisp_string = pointdisp_string.replace(
++                'object      pointDisplacement;', 'object      pointDisplacementTmp;'
++            ).replace(
++                'location    "0";', 'location    "constant";'
++            )
++
+             for boundary in self.boundary_names:
+                 mp_name = f'{boundary}_input'
+                 displacement = self.interface_input.get_variable_data(mp_name, 'displacement')
+@@ -442,6 +470,13 @@
+                 with open(pointdisp_filename_ref, 'r') as ref_file:
+                     pointdisp_string = ref_file.read()
+ 
++                # Fix FoamFile header: template is from processor*/0/pointDisplacement; rewrite for constant/pointDisplacementTmp
++                pointdisp_string = pointdisp_string.replace(
++                    'object      pointDisplacement;', 'object      pointDisplacementTmp;'
++                ).replace(
++                    'location    "0";', 'location    "constant";'
++                )
++
+                 for boundary in self.boundary_names:
+                     mp_name = f'{boundary}_input'
+                     displacement = self.interface_input.get_variable_data(mp_name, 'displacement')
+@@ -464,7 +499,7 @@
+     def check_output_file(self, filename, nfaces):
+         counter = 0
+         nlines = 0
+-        lim = 10000
++        lim = 720000  # 7200 s ceiling: tolerate slow steps under heavy machine load / contention (bumped from 1800 s)
+         sleep_time = 0.01
+         while (nlines < nfaces + self.nheaderfooter) and counter < lim:
+             if os.path.isfile(filename):
+--- a/coupling_components/solver_wrappers/openfoam/v10.py
++++ b/coupling_components/solver_wrappers/openfoam/v10.py
+@@ -17,13 +17,18 @@
+         self.env = tools.get_solver_env(__name__, self.working_directory)
+ 
+         # compile adapted openfoam software
+-        self.compile_adapted_openfoam_solver()
++        # solvers compiled externally from their own source trees (ESI v2406)
++        _external_apps = {'coconut_pyPimpleFoam', 'coconut_pimpleFoamVortAMR'}
++        if self.application not in _external_apps:
++            self.compile_adapted_openfoam_solver()
+ 
+         # check that the correct software is available
+-        self.check_software()
++        # external ESI v2406 apps don't match the Foundation v10 version string
++        if self.application not in _external_apps:
++            self.check_software()
+ 
+         # raw format
+-        self.fext = '.xy'  # file extension
++        self.fext = '.raw'  # file extension (ESI 2406 raw format uses .raw)
+         self.nheaderfooter = 1  # number of header and footer lines
+ 
+     def read_face_centres(self, boundary_name, nfaces):
+@@ -93,6 +98,16 @@
+                 'wall_shear_stress_variable': 'wallShearStress',
+                 'density_correction_for_pressure': self.settings['density'],
+                 'density_correction_for_traction': self.settings['density']
++            },
++            'coconut_pyPimpleFoam': {
++                'wall_shear_stress_variable': 'wallShearStress',
++                'density_correction_for_pressure': self.settings['density'],
++                'density_correction_for_traction': self.settings['density']
++            },
++            'coconut_pimpleFoamVortAMR': {
++                'wall_shear_stress_variable': 'wallShearStress',
++                'density_correction_for_pressure': self.settings['density'],
++                'density_correction_for_traction': self.settings['density']
+             }
+         }
+ 

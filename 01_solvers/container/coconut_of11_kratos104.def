@@ -1,0 +1,37 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%labels
+    Description OpenFOAM 11 (Foundation) + Kratos 10.4 + Python deps for CoCoNuT FSI on Pronghorn
+    Matches the local stack of the t03d U_p* sweep: openfoam.v11 (coconut_foamRun) + kratos_structure.v104
+    Ubuntu 24.04 for Python 3.12 (CoCoNuT requires Python >= 3.11)
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -y
+    apt-get install -y --no-install-recommends \
+        wget ca-certificates gnupg software-properties-common \
+        build-essential flex bison zlib1g-dev \
+        python3 python3-pip python3-dev
+    # OpenFOAM 11 (openfoam.org); ships wmake + OpenMPI, needed because the
+    # CoCoNuT wrapper compiles coconut_foamRun with wmake
+    wget -q -O /etc/apt/trusted.gpg.d/openfoam.asc https://dl.openfoam.org/gpg.key
+    add-apt-repository -y http://dl.openfoam.org/ubuntu
+    apt-get update -y
+    apt-get install -y openfoam11
+    PIP="pip3 install --break-system-packages"
+    $PIP numpy scipy matplotlib pandas
+    $PIP KratosMultiphysics==10.4.0 \
+                 KratosStructuralMechanicsApplication==10.4.0 \
+                 KratosLinearSolversApplication==10.4.0
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+%environment
+    export LC_ALL=C.UTF-8
+    export OMP_NUM_THREADS=1
+    export COCONUT_MACHINE=container     # coconut/solver_modules.py: OF11 + Kratos 10.4 entry
+
+%test
+    python3 -c "import sys; assert sys.version_info >= (3, 11), sys.version"
+    bash -c "source /opt/openfoam11/etc/bashrc && which foamRun wmake mpirun"
+    python3 -c "import KratosMultiphysics, KratosMultiphysics.StructuralMechanicsApplication; print('Kratos OK')"

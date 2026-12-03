@@ -1,0 +1,107 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     pimpleFoam;       // latest OpenFOAM
+//application     pimpleDyMFoam; // OpenFOAM v1712, OpenFOAM 5.x, or older
+
+startFrom           latestTime;
+
+startTime           0;
+
+stopAt              endTime;
+
+endTime             140;
+
+deltaT              1e-3;
+
+writeControl        adjustableRunTime;
+
+writeInterval       0.1;
+
+purgeWrite          0;
+
+writeFormat         ascii;
+adjustTimeStep       yes;
+writePrecision      10;
+
+writeCompression    off;
+
+timeFormat          general;
+
+timePrecision       8;
+
+libs ("libadaptiveFvMesh.so");
+
+functions
+{
+    forces
+    {
+        type                forces;
+        libs                ( "libforces.so" );
+        patches             (cylinder flap);
+        rho                 rhoInf;
+        log                 true;
+        rhoInf              1000;
+        CofR                (0 0 0);
+    }
+    
+    forcesC
+    {
+        type                forces;
+        libs                ( "libforces.so" );
+        patches             (cylinder );
+        rho                 rhoInf;
+        log                 true;
+        rhoInf              1000;
+        CofR                (0 0 0);
+    }
+    
+    forcesF
+    {
+        type                forces;
+        libs                ( "libforces.so" );
+        patches             (flap);
+        rho                 rhoInf;
+        log                 true;
+        rhoInf              1000;
+        CofR                (0 0 0);
+    }
+forceCoeff
+    {
+        type                forceCoeffs;
+        libs                ( "libforces.so" );
+        writeControl                timeStep;
+        timeInterval               1;
+        log                    yes;
+
+        patches             (cylinder flap);
+        rho                 rhoInf;
+
+        rhoInf              1000;
+        CofR                (0 0 0);
+        liftDir             (0 1 0);
+        dragDir             (1 0 0);
+        magUInf             1;
+        lRef                0.1;
+        Aref                0.02;
+}
+Q1
+    {
+        type            Q;
+        libs            (fieldFunctionObjects);
+        field           U; // The velocity field
+        result          Q; // The output field name
+        writeControl        outputTime;
+        log                 yes;
+
+           }
+
+       
+}
+    
+

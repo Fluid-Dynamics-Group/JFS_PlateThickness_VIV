@@ -1,0 +1,67 @@
+{
+    "BoundaryCondition": {
+        "BCsFilePath": "bc_modal.json"
+    },
+    "Case": {
+        "AnalysisMode": "Modal",
+        "CalculateAdjoint": false,
+        "CoordinateSystem": "Cartesian",
+        "m": 0.0,
+        "MeshFilePath": "mesh.msh",
+        "MolVisc": 0.006599999999999999,
+        "MolViscModel": "Constant",
+        "nDim": 2,
+        "Reaction": false,
+        "SetOfEquations": {
+            "Momentum": {
+                "Equation": "NSPrimitive",
+                "Variable": "u"
+            },
+            "Mass": {
+                "Equation": "Continuity",
+                "Variable": "p"
+            },
+            "Energy": {
+                "Equation": "None",
+                "Variable": "None"
+            },
+            "Species": {
+                "Equation": "None",
+                "Variable": "None"
+            },
+            "EquationOfState": {
+                "Equation": "None",
+                "Variable": "None"
+            }
+        },
+        "SpeciesFilePath": "",
+        "TransVelFluc": false,
+        "TurbulenceModel": "None"
+    },
+    "Export": {
+        "ExportFolder": "output_dir",
+        "Video": false
+    },
+    "FlowInput": {
+        "AveragingDirection": "None",
+        "MeanFlowFilePath": "mean_flow_for_FELiCS.fel"
+    },
+    "IOResolvent": {
+        "ForcingBoundaryIndices": [],
+        "ForcingMode": "Body",
+        "Omegas": [],
+        "ResponseCoeff": []
+    },
+    "Numerics": {
+        "EigenValueGuess": [
+            "0.8920+0.0000j",
+            "0.8028+0.0300j",
+            "0.6000+0.0500j"
+        ],
+        "nSolut": 25,
+        "PolynomialOrder": {
+            "u": 2,
+            "p": 1
+        }
+    }
+}

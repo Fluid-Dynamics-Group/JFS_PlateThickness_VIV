@@ -1,0 +1,52 @@
+case,h_over_D,U_p_star,E_Pa,L_over_D,f_n_Hz,priority,purpose,cells,mesh_ok,max_nonorth,max_skew
+h0p20_UP10_LD2,0.2,10,1533189.7,2.0,1.0,1,"L/D = 2; lower edge, beside the stable band (rigid 0.2 unstable); C_L,rms(L/D=3.5) = 0.0145",22677,True,26.4084,0.538414
+h0p20_UP25_LD2,0.2,25,245310.3,2.0,0.4,1,"L/D = 2; lower edge, beside stable 0.25/25 and 0.3/25; C_L,rms(L/D=3.5) = 0.041",22677,True,26.4084,0.538414
+h0p25_UP27p5_LD2,0.25,27.5,129750.9,2.0,0.3636,1,"L/D = 2; first unstable right of the boundary (0.25/25 stable); C_L,rms(L/D=3.5) = 0.0478",22677,True,26.4084,0.538414
+h0p30_UP30_LD2,0.3,30,75713.1,2.0,0.3333,1,"L/D = 2; first unstable right of the boundary (0.3/27.5 stable); C_L,rms(L/D=3.5) = 3.03",22677,True,26.4084,0.538414
+h0p35_UP30_LD2,0.35,30,55625.9,2.0,0.3333,1,"L/D = 2; first unstable right of the boundary (0.35/25 stable); C_L,rms(L/D=3.5) = 0.00704",22677,True,26.4084,0.538414
+h0p40_UP35_LD2,0.4,35,31289.6,2.0,0.2857,1,"L/D = 2; first unstable right of the boundary (0.4/30 stable); C_L,rms(L/D=3.5) = 1.07",22677,True,26.4084,0.538414
+h0p45_UP30_LD2,0.45,30,33650.3,2.0,0.3333,1,"L/D = 2; first unstable right of the boundary (0.45/25 stable); C_L,rms(L/D=3.5) = 0.0198",22677,True,26.4084,0.538414
+h0p50_UP30_LD2,0.5,30,27256.7,2.0,0.3333,1,"L/D = 2; first unstable right of the boundary (0.5/25 stable); C_L,rms(L/D=3.5) = 0.024",22677,True,28.0937,0.56278
+h0p55_UP20_LD2,0.55,20,50684.0,2.0,0.5,1,"L/D = 2; first unstable right of the boundary (0.55/15 stable); C_L,rms(L/D=3.5) = 0.17",22677,True,31.6054,0.639743
+h0p60_UP20_LD2,0.6,20,42588.6,2.0,0.5,1,"L/D = 2; first unstable right of the boundary (0.6/15 stable); C_L,rms(L/D=3.5) = 0.0409",22677,True,35.2467,0.722432
+h0p70_UP15_LD2,0.7,15,55625.9,2.0,0.6667,1,"L/D = 2; first unstable right of the boundary (0.7/10 stable); C_L,rms(L/D=3.5) = 0.0353",22677,True,43.0813,0.920268
+h0p775_UP10_LD2,0.775,10,102106.3,2.0,1.0,1,"L/D = 2; upper edge, beside stable 0.7/10; C_L,rms(L/D=3.5) = 1.18",22677,True,49.6535,1.1517
+h0p20_UP10_LD5,0.2,10,59890220.7,5.0,1.0,2,"L/D = 5; lower edge, beside the stable band (rigid 0.2 unstable); C_L,rms(L/D=3.5) = 0.0145",29541,True,26.4084,0.538414
+h0p20_UP25_LD5,0.2,25,9582435.3,5.0,0.4,2,"L/D = 5; lower edge, beside stable 0.25/25 and 0.3/25; C_L,rms(L/D=3.5) = 0.041",29541,True,26.4084,0.538414
+h0p25_UP27p5_LD5,0.25,27.5,5068395.5,5.0,0.3636,2,"L/D = 5; first unstable right of the boundary (0.25/25 stable); C_L,rms(L/D=3.5) = 0.0478",29541,True,26.4084,0.538414
+h0p30_UP30_LD5,0.3,30,2957541.8,5.0,0.3333,2,"L/D = 5; first unstable right of the boundary (0.3/27.5 stable); C_L,rms(L/D=3.5) = 3.03",29541,True,26.4084,0.538414
+h0p35_UP30_LD5,0.35,30,2172887.8,5.0,0.3333,2,"L/D = 5; first unstable right of the boundary (0.35/25 stable); C_L,rms(L/D=3.5) = 0.00704",29541,True,26.4084,0.538414
+h0p40_UP35_LD5,0.4,35,1222249.4,5.0,0.2857,2,"L/D = 5; first unstable right of the boundary (0.4/30 stable); C_L,rms(L/D=3.5) = 1.07",29541,True,26.4084,0.538414
+h0p45_UP30_LD5,0.45,30,1314463.0,5.0,0.3333,2,"L/D = 5; first unstable right of the boundary (0.45/25 stable); C_L,rms(L/D=3.5) = 0.0198",29541,True,26.4084,0.538414
+h0p50_UP30_LD5,0.5,30,1064715.0,5.0,0.3333,2,"L/D = 5; first unstable right of the boundary (0.5/25 stable); C_L,rms(L/D=3.5) = 0.024",29541,True,28.0937,0.56278
+h0p55_UP20_LD5,0.55,20,1979842.0,5.0,0.5,2,"L/D = 5; first unstable right of the boundary (0.55/15 stable); C_L,rms(L/D=3.5) = 0.17",29541,True,31.6054,0.639743
+h0p60_UP20_LD5,0.6,20,1663617.2,5.0,0.5,2,"L/D = 5; first unstable right of the boundary (0.6/15 stable); C_L,rms(L/D=3.5) = 0.0409",29541,True,35.2467,0.722432
+h0p70_UP15_LD5,0.7,15,2172887.8,5.0,0.6667,2,"L/D = 5; first unstable right of the boundary (0.7/10 stable); C_L,rms(L/D=3.5) = 0.0353",29541,True,43.0813,0.920268
+h0p775_UP10_LD5,0.775,10,3988526.7,5.0,1.0,2,"L/D = 5; upper edge, beside stable 0.7/10; C_L,rms(L/D=3.5) = 1.18",29541,True,49.6535,1.1517
+h0p30_UP35_LD5,0.3,35,2172887.8,5.0,0.2857,3,"L/D = 5; row 0.3: 0.3/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = 3.73",29541,True,26.4084,0.538414
+h0p30_UP40_LD5,0.3,40,1663617.2,5.0,0.25,3,"L/D = 5; row 0.3: 0.3/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p25_UP25_LD5,0.25,25,6132758.6,5.0,0.4,3,"L/D = 5; row 0.25: 0.25/27.5 unstable at L/D = 5, find the stable side; C_L,rms(L/D=3.5) = 0.00212",29541,True,26.4084,0.538414
+h0p25_UP20_LD5,0.25,20,9582435.3,5.0,0.5,3,"L/D = 5; row 0.25: 0.25/27.5 unstable at L/D = 5, find the stable side; C_L,rms(L/D=3.5) = 0.00247",29541,True,26.4084,0.538414
+h0p10_UP10_LD5,0.1,10,239560883.0,5.0,1.0,3,"L/D = 5; bottom edge: rigid 0.1 steady and 0.2/10 stable at L/D = 5; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p10_UP25_LD5,0.1,25,38329741.3,5.0,0.4,3,"L/D = 5; bottom edge: rigid 0.1 steady and 0.2/10 stable at L/D = 5; C_L,rms(L/D=3.5) = 1.29",29541,True,26.4084,0.538414
+h0p775_UP5_LD5,0.775,5,15954106.7,5.0,2.0,3,"L/D = 5; top edge: rigid 0.775 steady at L/D = 5, stiffer than 0.775/10; C_L,rms(L/D=3.5) = not run",29541,True,49.6535,1.1517
+h0p40_UP40_LD5,0.4,40,935784.7,5.0,0.25,4,"L/D = 5; row 0.4: 0.4/35 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p55_UP15_LD5,0.55,15,3519719.1,5.0,0.6667,4,"L/D = 5; row 0.55: 0.55/20 unstable at L/D = 5, find the stable side; C_L,rms(L/D=3.5) = 0.00136",29541,True,31.6054,0.639743
+h0p60_UP15_LD5,0.6,15,2957541.8,5.0,0.6667,4,"L/D = 5; row 0.6: 0.6/20 unstable at L/D = 5, find the stable side; C_L,rms(L/D=3.5) = 0.000832",29541,True,35.2467,0.722432
+h0p20_UP27p5_LD5,0.2,27.5,7919368.0,5.0,0.3636,5,"L/D = 5; row 0.2: 0.2/25 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p35_UP35_LD5,0.35,35,1596407.4,5.0,0.2857,5,"L/D = 5; row 0.35: 0.35/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = 3.5",29541,True,26.4084,0.538414
+h0p45_UP35_LD5,0.45,35,965727.9,5.0,0.2857,5,"L/D = 5; row 0.45: 0.45/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p50_UP35_LD5,0.5,35,782239.6,5.0,0.2857,5,"L/D = 5; row 0.5: 0.5/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = 0.378",29541,True,28.0937,0.56278
+h0p55_UP25_LD5,0.55,25,1267098.9,5.0,0.4,5,"L/D = 5; row 0.55: 0.55/20 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = 0.695",29541,True,31.6054,0.639743
+h0p60_UP25_LD5,0.6,25,1064715.0,5.0,0.4,5,"L/D = 5; row 0.6: 0.6/20 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = 0.133",29541,True,35.2467,0.722432
+h0p70_UP20_LD5,0.7,20,1222249.4,5.0,0.5,5,"L/D = 5; row 0.7: 0.7/15 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,43.0813,0.920268
+h0p20_UP30_LD5,0.2,30,6654469.0,5.0,0.3333,6,"L/D = 5; contingency: only if 0.2/27.5 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = 1.71",29541,True,26.4084,0.538414
+h0p35_UP40_LD5,0.35,40,1222249.4,5.0,0.25,6,"L/D = 5; contingency: only if 0.35/35 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p45_UP40_LD5,0.45,40,739385.4,5.0,0.25,6,"L/D = 5; contingency: only if 0.45/35 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p50_UP40_LD5,0.5,40,598902.2,5.0,0.25,6,"L/D = 5; contingency: only if 0.5/35 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = not run",29541,True,28.0937,0.56278
+h0p55_UP30_LD5,0.55,30,879929.8,5.0,0.3333,6,"L/D = 5; contingency: only if 0.55/25 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = not run",29541,True,31.6054,0.639743
+h0p60_UP30_LD5,0.6,30,739385.4,5.0,0.3333,6,"L/D = 5; contingency: only if 0.6/25 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = 0.0394",29541,True,35.2467,0.722432
+h0p70_UP25_LD5,0.7,25,782239.6,5.0,0.4,6,"L/D = 5; contingency: only if 0.7/20 at L/D = 5 settles stable; C_L,rms(L/D=3.5) = 0.0938",29541,True,43.0813,0.920268
+h0p20_UP35_LD5,0.2,35,4888997.6,5.0,0.2857,7,"L/D = 5; row 0.2: 0.2/27.5 and 0.2/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,26.4084,0.538414
+h0p50_UP45_LD5,0.5,45,473206.7,5.0,0.2222,7,"L/D = 5; row 0.5: 0.5/35 and 0.5/40 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,28.0937,0.56278
+h0p60_UP35_LD5,0.6,35,543222.0,5.0,0.2857,8,"L/D = 5; row 0.6: 0.6/25 and 0.6/30 stable at L/D = 5, find the unstable side; C_L,rms(L/D=3.5) = not run",29541,True,35.2467,0.722432

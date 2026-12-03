@@ -1,0 +1,2 @@
+h0p60_UP20_LD2   -                                t =   9.45/  20 s ( 47%)   C_D = 0.826  C_L,rms = 1.73e-01 [1 s: 2.55e-01]  -> UNSTABLE (so far)  NOT QUEUED (last output 93.2 h ago) -> ./submit.sh h0p60_UP20_LD2
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

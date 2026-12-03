@@ -1,0 +1,25 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+
+application     stabilityFoam;
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         20;
+
+// Fixed step; the Courant number stabilityFoam prints is from the perturbation flux.
+deltaT          2.5e-4;
+adjustTimeStep  no;
+
+// Written every 0.1 s: the 200 snapshots the DMD of full-D actually used (every 4th of its
+// 0.025 s writes, dt 0.1 s); writing every 0.025 s needs ~4x the disk.
+writeControl    runTime;
+writeInterval   0.1;
+purgeWrite      0;
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;

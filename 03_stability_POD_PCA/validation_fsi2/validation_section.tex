@@ -1,0 +1,245 @@
+% ------------------------------------------------------------------------
+% Validation section.  Figures: validation_fsi2_turek.pdf (plot_validation.py),
+%   fig_felics_onset_lsa_dmd.pdf (make_felics_onset_lsa_dmd.py)
+% Numbers: FSI2 run = run_L1_base_meshconv_archive (20 969 cells, dt = 0.002 s);
+%          reference = Turek & Hron (2006), Table 14 and ref_fsi2.point;
+%          stability = FELiCS base- and mean-flow Re sweeps, DMD (dmd_results.csv),
+%          h/D sweep at Re = 151.5 (make_lsa_dmd_comparison.py prints the table).
+% Revised 2026-09-30: FELiCS panels moved to their own figure; Mittal (2008).
+% ------------------------------------------------------------------------
+\section{Validation}
+
+The numerical framework is validated in two stages, corresponding to the two
+tools on which the present study rests: the partitioned fluid--structure solver
+used for the flexible configurations, and the global linear stability solver
+used to interpret the wake dynamics.
+
+% ------------------------------------------------------------------------
+% Rigid bare cylinder.  Table: bare_cylinder_table.tex (make_bare_cylinder_table.py);
+% Q13 values: Qu et al. (2013) Table 3 (Re = 150: H = 160 case).
+% ------------------------------------------------------------------------
+\subsection{Rigid configuration: the bare cylinder}
+
+Confidence in the flow solver is first established on the bare cylinder, before
+the splitter plate is introduced. The cylinder was simulated at $Re = 50$, $75$,
+$100$, $125$ and $150$ with the mesh, domain and numerical settings used in the
+rest of this work, and each run was continued until the shedding had fully
+saturated; the Strouhal number, mean drag coefficient and r.m.s.\ lift
+coefficient were then taken over the last 20 shedding cycles, over which they
+change by less than $0.1\%$. Table~\ref{tab:bare_cylinder} compares them with
+the experimental Strouhal--Reynolds relation of Williamson~\cite{Williamson1988}
+and with the simulations of Qu et al.~\cite{Qu2013}. The Strouhal number
+exceeds the experimental relation by $1.0$--$1.5\%$ for $75 \le Re \le 150$ and
+by $2.5\%$ at $Re = 50$, close to onset, where the frequency is most sensitive to
+the Reynolds number. Against the simulations of Qu et al.~\cite{Qu2013}
+at $Re = 50$, $100$ and $150$, the present results agree to within $1.7\%$ for
+the Strouhal number, $4.7\%$ for the mean drag coefficient and $7.2\%$ for the
+r.m.s.\ lift coefficient. Apart from the r.m.s.\ lift at $Re = 50$, which
+agrees to within $0.1\%$, the present values are consistently slightly higher
+than those of~\cite{Qu2013}. This is consistent with the smaller lateral extent
+of the present domain ($30D$, i.e.\ a blockage of $3.3\%$, against
+$100D$--$200D$ in~\cite{Qu2013}), since blockage raises the drag, the lift
+fluctuation and the shedding frequency.
+This confirms that the vortex-shedding
+dynamics are resolved accurately before the splitter plate is introduced.
+
+\input{bare_cylinder_table}
+
+\subsection{Fluid--structure interaction: Turek--Hron FSI2 benchmark}
+
+The coupled solver is validated against the FSI2 case of the Turek--Hron
+benchmark~\cite{TurekHron2006}, in which an elastic flag of length $3.5D$ and
+thickness $0.2D$, attached to a rigid cylinder placed slightly off the channel
+centreline, undergoes self-excited, large-amplitude oscillations. The same
+partitioned scheme as in the rest of this work is used: OpenFOAM for the fluid,
+Kratos Multiphysics for the structure (2436 four-node total-Lagrangian elements),
+coupled through CoCoNuT with an interface quasi-Newton (IQN-ILS) algorithm. The
+fluid mesh has $20\,969$ cells, the time step is $\Delta t = 2\times10^{-3}$~s,
+and the benchmark parameters are imposed exactly: a parabolic inflow of mean
+speed $\bar U = 1$~m\,s$^{-1}$ ramped smoothly over the first 2~s,
+$Re = \bar U D/\nu_f = 100$, density ratio $\rho_s/\rho_f = 10$,
+$\nu_s = 0.4$ and $E/(\rho_f \bar U^2) = 1.4\times10^{3}$.
+
+Figure~\ref{fig:validation} compares the displacement of the flag tip
+(point~A) and the total drag and lift on the cylinder and flag with the reference
+solution, over the window $t \in [34, 35]$~s in which the benchmark reports
+them. Because the absolute phase of a limit cycle is arbitrary, the reference
+time series is shifted onto the present window by the lag that best matches
+$u_y$; amplitude, waveform and frequency are then compared directly. The two
+solutions are nearly indistinguishable, including the higher-harmonic content of
+the lift. Table~\ref{tab:fsi2} quantifies the agreement using the benchmark's own
+definitions (mean $=\tfrac12(\max+\min)$, amplitude $=\tfrac12(\max-\min)$):
+the cross-stream tip amplitude is reproduced to within $0.1\%$, the streamwise
+amplitude to within $0.9\%$, the lift amplitude to within $1.3\%$, and the mean
+and amplitude of the drag to within $2.6\%$. The oscillation frequencies,
+$1.94$~Hz for $u_y$ and lift and $3.87$--$3.88$~Hz for $u_x$ and drag, agree with
+the reference time series ($1.93$ and $3.87$~Hz) to within $0.5\%$. This
+confirms that the coupling scheme captures the two-way interaction between the
+vortex street and the deforming structure in the large-amplitude regime relevant
+to the flexible splitter plate.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Turek--Hron FSI2 benchmark: mean $\pm$ amplitude [frequency, Hz] of
+  the tip displacement of point~A and of the drag and lift on the cylinder and
+  flag (per unit depth), over $t\in[34,35]$~s.}
+  \label{tab:fsi2}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Quantity & Present & Turek \& Hron~\cite{TurekHron2006} & Amplitude error \\
+    \midrule
+    $u_x$ ($\times10^{-3}$ m) & $-14.61 \pm 12.55$ [3.87] & $-14.58 \pm 12.44$ [3.8] & $+0.9\%$ \\
+    $u_y$ ($\times10^{-3}$ m) & $\phantom{-1}1.25 \pm 80.61$ [1.94] & $\phantom{-1}1.23 \pm 80.60$ [2.0] & $+0.0\%$ \\
+    $F_D$ (N\,m$^{-1}$)       & $214.17 \pm 75.65$ [3.88] & $208.83 \pm 73.75$ [3.8] & $+2.6\%$ \\
+    $F_L$ (N\,m$^{-1}$)       & $\phantom{2}{-0.63} \pm 237.20$ [1.94] & $\phantom{20}0.88 \pm 234.20$ [2.0] & $+1.3\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{validation_fsi2_turek.pdf}
+  \caption{Validation of the coupled solver on the Turek--Hron FSI2
+  benchmark~\cite{TurekHron2006}: (a)~streamwise and (b)~cross-stream
+  displacement of the flag tip (point~A), and (c)~drag and (d)~lift per unit
+  depth on the cylinder and flag, over the benchmark window $t\in[34,35]$~s.
+  The reference time series is shifted onto the present window, since the
+  absolute phase of the limit cycle is arbitrary.}
+  \label{fig:validation}
+\end{figure}
+
+\subsection{Global linear stability: the cylinder wake}
+
+The stability solver FELiCS is validated on the wake of the bare circular
+cylinder, whose primary (Hopf) instability is among the most thoroughly
+documented in fluid mechanics. The leading eigenvalue of the flow linearised
+about the steady base flow was computed for $44 \le Re \le 150$. Its growth rate
+changes sign at $Re_c = 46.6$, and the eigenfrequency at that point gives the
+Strouhal number at onset, $St_c = 0.118$. Figure~\ref{fig:lsa}(a) compares this
+pair with the values reported in the literature, as compiled
+in~\cite{RankineOvals2025}: numerical studies place the onset at
+$46.2 \le Re_c \le 47.0$ with $0.113 \le St_c \le 0.138$
+\cite{Jackson1987,Morzynski1999,KumarMittal2006,Leontini2015,ChopraMittal2019,Abdelhamid2021},
+and experiments at $Re_c = 47.2$--$47.9$ with $St_c = 0.116$--$0.122$
+\cite{Williamson1989,Norberg1994,Thompson2014}. The present values lie within the
+cluster of recent numerical results, and differ from the experimental ones by
+$1.3$--$2.8\%$ in $Re_c$ and $1.5$--$3.5\%$ in $St_c$, a spread comparable to
+that between the experiments themselves; only the early computations
+of~\cite{Jackson1987,Morzynski1999} give noticeably higher Strouhal numbers.
+
+Above onset, the base-flow eigenfrequency and the observed shedding frequency
+diverge (figure~\ref{fig:lsa}b). The measured Strouhal number rises from
+$St \approx 0.12$ to $0.18$ between $Re = 50$ and
+$150$~\cite{Williamson1988,Roshko1954}, whereas the eigenfrequency of the
+base-flow mode stays almost constant and then decreases slightly, to $St = 0.106$
+at $Re = 150$, $20$--$42\%$ below the experimental relation for
+$75 \le Re \le 150$. This is not a numerical error; the two quantities describe
+different flows. The base flow is the steady, symmetric solution of the
+Navier--Stokes equations. Above $Re_c$ it still exists, but it is unstable and is
+never observed: its recirculation bubble keeps lengthening with $Re$, and the
+region where the global mode is generated (the wavemaker, located in the
+recirculation region~\cite{GiannettiLuchini2007}) moves downstream into slower
+fluid, so the frequency of the mode it supports stays low. The experiments
+measure the saturated limit cycle instead. As the mode grows, its Reynolds
+stresses feed back on the time-averaged flow, which becomes much shorter and more
+strongly sheared than the base flow; it is this mean flow, not the base flow,
+that sets the shedding frequency. Linear analysis about the base flow is
+therefore exact only at onset, where the oscillation amplitude is vanishingly
+small and the mean and base flows coincide. Beyond onset, the frequency
+correction grows with the square of the saturated amplitude, i.e.\ roughly
+linearly with $Re - Re_c$~\cite{Provansal1987,SippLebedev2007}.
+
+The remedy is to linearise about the time-averaged flow instead. This idea was
+put forward by Mittal~\cite{Mittal2008}, who noted that, once the Reynolds
+stresses are treated as a forcing term, the equations for a disturbance about
+the time-averaged flow take the same homogeneous form as those about the steady
+flow, so that the same eigenvalue solver applies to both. For the cylinder at
+$Re = 100$, Mittal found that the analysis of the steady flow gives $St = 0.115$,
+well below the shedding frequency of the fully developed flow in his direct
+simulation ($St = 0.164$), whereas the analysis of the time-averaged flow
+recovers the correct value, $St = 0.16$, with a nearly neutral growth rate.
+Barkley~\cite{Barkley2006} reached the same conclusion over a range of
+Reynolds numbers above onset, and Sipp \& Lebedev~\cite{SippLebedev2007}
+explained, by weakly nonlinear analysis, why it holds for the cylinder wake.
+The present calculations repeat Mittal's test over the whole range of
+figure~\ref{fig:lsa}(b). The bare cylinder was simulated with OpenFOAM at
+$Re = 50$, $75$, $100$, $125$ and $150$ on the same mesh; each run was continued
+until the lift limit cycle had saturated and then time-averaged over 20 shedding
+periods, and FELiCS was applied to each of these mean flows. At $Re = 100$ the
+result reproduces Mittal's three numbers closely: $St = 0.117$ about the base
+flow, $St = 0.165$ about the mean flow, and $St = 0.167$ for the simulated
+shedding, against $0.115$, $0.16$ and $0.164$ in~\cite{Mittal2008}. Across the
+range, the leading mean-flow mode is marginally stable
+($0 < \sigma D/U_\infty \le 0.0023$), as in~\cite{Barkley2006,Mittal2008}, and its
+frequency, $St = 0.126$, $0.150$, $0.165$, $0.175$ and $0.183$, follows the
+experimental relation to within $0.5\%$ for $75 \le Re \le 150$ and $2.3\%$ at
+$Re = 50$.
+
+The passage from one branch to the other is also recovered from the simulations
+themselves, by dynamic mode decomposition (DMD)~\cite{schmid2010,kutz2016} of the
+wake velocity, sampled on a grid of 975 points and restricted to its part
+antisymmetric about the wake centreline, which isolates the shedding mode from
+the symmetric base flow. Mittal~\cite{Mittal2008} observed that in the early
+stages of his simulation, while the disturbance is weak, the shedding frequency
+is close to that of the steady-flow mode and the disturbance resembles its
+eigenfunction, whereas on the saturated cycle it resembles the eigenfunction of
+the time-averaged flow. DMD makes this quantitative. While the oscillation is
+still small, the flow grows at the rate and oscillates at the frequency of the
+base-flow mode: at $Re = 50$, DMD gives $\sigma D/U_\infty = 0.0125$ and
+$St = 0.121$, against $0.0138$ and $0.118$ from FELiCS, and at $Re = 75$ and
+$100$ the growth rates agree to within $2\%$. At $Re \ge 125$ the growth phase
+overlaps with the development of the wake after the impulsive start, so the DMD
+growth rate depends on the window chosen (at $Re = 150$ the frequency varies
+between $St = 0.114$ and $0.126$ from one window to another), but the frequency
+stays on the base-flow branch, $St \approx 0.12$. Once the cycle has saturated,
+the DMD frequency rises to $St = 0.126$--$0.185$, within $1.0$--$2.5\%$ of the
+experimental relation and close to the mean-flow mode, with zero growth. The
+same simulation therefore passes from the base-flow branch to the mean-flow
+branch as the oscillation saturates. In the figures, DMD of the growth window is
+accordingly labelled as the base-flow counterpart and DMD of the saturated cycle
+as the mean-flow counterpart.
+
+The same comparison holds for the cylinder fitted with a rigid splitter plate
+(figure~\ref{fig:lsa}c), for the five plate thicknesses at which the flow sheds
+($h/D \to 0$, $0.1$, $0.2$, $0.775$ and $1$). The simulations and the mean flows
+are at $Re = 151.5$, the base-flow sweep at $Re = 150$. Linearised about the
+time-averaged flow, FELiCS reproduces the simulated shedding frequency to within
+$1.4\%$ for four of the five plates and to within $3.2\%$ for the thinnest, whose
+mean-flow mode is also the only one that is clearly damped
+($\sigma D/U_\infty = -0.057$, against $|\sigma| D/U_\infty \le 0.008$ for the
+others); DMD of the saturated cycle coincides with the simulated frequency. The
+base-flow mode, by contrast, lies $3$--$19\%$ below the simulations, the gap
+being largest for the thin plate, whose base flow has the longest recirculation
+region, and DMD of the growth window falls between the two. The base-flow
+analysis nevertheless remains the right tool for the stability boundary: its
+growth rate changes sign at $h/D \approx 0.22$ and $0.75$, which bounds the band
+of thicknesses in which the simulated wake does not shed. There, at the threshold
+of the instability, the oscillation amplitude vanishes and the base flow is the
+flow actually observed. The base-flow results therefore validate the solver where
+base-flow theory applies, at the threshold of the instability, and the mean-flow
+results validate it on the saturated limit cycle; base-flow eigenfrequencies away
+from the threshold should not be compared directly with measured shedding
+frequencies.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_felics_onset_lsa_dmd.pdf}
+  \caption{Leading global mode of the cylinder wake computed with FELiCS, and DMD
+  of the simulated wake. Blue dashed lines: steady base flow (LSA) and growth
+  window of the simulation (DMD); red solid lines: time-averaged flow (LSA) and
+  saturated limit cycle (DMD); circles: LSA, squares: DMD.
+  (a)~Onset of vortex shedding, a close-up of the boxed region in~(b): LSA about
+  the base flow near onset, with the critical point (star), compared with
+  numerical and experimental values from the
+  literature~\cite{Jackson1987,Morzynski1999,KumarMittal2006,Leontini2015,ChopraMittal2019,Abdelhamid2021,Williamson1989,Norberg1994,Thompson2014}.
+  (b)~Strouhal number against $Re$ for the bare cylinder, compared with the
+  experimental relations of Williamson~\cite{Williamson1988} and
+  Roshko~\cite{Roshko1954}; error bars show the sensitivity of the DMD growth
+  window. (c)~Strouhal number against plate thickness $h/D$ for the cylinder with
+  a rigid splitter plate, $Re \approx 150$, compared with the simulated shedding
+  frequency (DNS); no shedding occurs in the shaded band.}
+  \label{fig:lsa}
+\end{figure}
+

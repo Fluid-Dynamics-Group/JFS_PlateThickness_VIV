@@ -1,0 +1,2 @@
+h0p10_UP25_LD5   RUNNING    6225123    13:22:42   t =  18.95/  20 s ( 95%)   C_D = 0.912  C_L,rms = 2.19e-02 [1 s: 3.48e-02]  -> UNSTABLE (so far)
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

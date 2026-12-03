@@ -1,0 +1,2 @@
+h0p775_UP10_LD5  -                                t =  20.00/  20 s (100%)   C_D = 0.980  C_L,rms = 9.43e-03 [1 s: 6.35e-03]  -> UNSTABLE  DONE
+# C_L,rms: 20 Hz low-passed lift r.m.s. over the last 5 s (t >= 5 s); stable < 5e-3 <= unstable; final at t = 20 s

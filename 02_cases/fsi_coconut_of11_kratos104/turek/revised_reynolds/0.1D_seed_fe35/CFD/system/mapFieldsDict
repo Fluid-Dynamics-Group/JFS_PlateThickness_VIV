@@ -1,0 +1,25 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  11
+    \\  /    A nd           |
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      mapFieldsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Seed the developed wake from force_element/0.1D (single rigid `flap` patch,
+// 97k cells) onto this FSI mesh (split plateTop/End/Bottom, 26k cells).
+// Only the internal field is interpolated; all boundary fields keep the
+// boundary conditions defined in 0/ (set per the new case).
+patchMap        ();
+
+cuttingPatches  ();
+
+// ************************************************************************* //

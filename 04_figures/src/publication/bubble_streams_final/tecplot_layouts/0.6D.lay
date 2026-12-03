@@ -1,0 +1,3625 @@
+#!MC 1410
+$!VarSet |LFDSRN1| = 'VTK Data Loader'
+$!VarSet |LFDSVL1| = ''
+$!VarSet |LFDSFN1| = '"STANDARDSYNTAX" "1.0" "FILELIST_DATAFILES" "150" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_0.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_1.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_10.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_100.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_101.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_102.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_103.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_104.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_105.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_106.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_107.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_108.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_109.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_11.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_110.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_111.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_112.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_113.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_114.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_115.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_116.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_117.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_118.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_119.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_12.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_120.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_121.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_122.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_123.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_124.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_125.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_126.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_127.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_128.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_129.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_13.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_130.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_131.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_132.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_133.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_134.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_135.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_136.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_137.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_138.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_139.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_14.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_140.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_141.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_142.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_143.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_144.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_145.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_146.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_147.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_148.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_149.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_15.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_16.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_17.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_18.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_19.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_2.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_20.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_21.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_22.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_23.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_24.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_25.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_26.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_27.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_28.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_29.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_3.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_30.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_31.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_32.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_33.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_34.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_35.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_36.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_37.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_38.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_39.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_4.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_40.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_41.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_42.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_43.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_44.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_45.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_46.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_47.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_48.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_49.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_5.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_50.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_51.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_52.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_53.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_54.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_55.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_56.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_57.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_58.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_59.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_6.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_60.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_61.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_62.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_63.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_64.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_65.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_66.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_67.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_68.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_69.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_7.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_70.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_71.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_72.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_73.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_74.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_75.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_76.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_77.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_78.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_79.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_8.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_80.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_81.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_82.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_83.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_84.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_85.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_86.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_87.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_88.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_89.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_9.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_90.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_91.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_92.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_93.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_94.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_95.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_96.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_97.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_98.vtm" "../../thickness_analysis/New_anlysis_new_mesh/0.6D/vtm/0.6_99.vtm"'
+$!SetStyleBase Factory
+$!CreateColorMap 
+  Name = 'Sequential - Viridis'
+  NumControlPoints = 11
+  ControlPoint 1
+    {
+    ColorMapFraction = 0
+    LeadRGB
+      {
+      R = 68
+      G = 1
+      B = 84
+      }
+    TrailRGB
+      {
+      R = 68
+      G = 1
+      B = 84
+      }
+    }
+  ControlPoint 2
+    {
+    ColorMapFraction = 0.08163
+    LeadRGB
+      {
+      R = 72
+      G = 31
+      B = 112
+      }
+    TrailRGB
+      {
+      R = 72
+      G = 31
+      B = 112
+      }
+    }
+  ControlPoint 3
+    {
+    ColorMapFraction = 0.1837
+    LeadRGB
+      {
+      R = 67
+      G = 63
+      B = 133
+      }
+    TrailRGB
+      {
+      R = 67
+      G = 63
+      B = 133
+      }
+    }
+  ControlPoint 4
+    {
+    ColorMapFraction = 0.2857
+    LeadRGB
+      {
+      R = 54
+      G = 92
+      B = 141
+      }
+    TrailRGB
+      {
+      R = 54
+      G = 92
+      B = 141
+      }
+    }
+  ControlPoint 5
+    {
+    ColorMapFraction = 0.3878
+    LeadRGB
+      {
+      R = 43
+      G = 117
+      B = 142
+      }
+    TrailRGB
+      {
+      R = 43
+      G = 117
+      B = 142
+      }
+    }
+  ControlPoint 6
+    {
+    ColorMapFraction = 0.4898
+    LeadRGB
+      {
+      R = 33
+      G = 142
+      B = 141
+      }
+    TrailRGB
+      {
+      R = 33
+      G = 142
+      B = 141
+      }
+    }
+  ControlPoint 7
+    {
+    ColorMapFraction = 0.5918
+    LeadRGB
+      {
+      R = 33
+      G = 166
+      B = 133
+      }
+    TrailRGB
+      {
+      R = 33
+      G = 166
+      B = 133
+      }
+    }
+  ControlPoint 8
+    {
+    ColorMapFraction = 0.6939
+    LeadRGB
+      {
+      R = 64
+      G = 189
+      B = 114
+      }
+    TrailRGB
+      {
+      R = 64
+      G = 189
+      B = 114
+      }
+    }
+  ControlPoint 9
+    {
+    ColorMapFraction = 0.7959
+    LeadRGB
+      {
+      R = 119
+      G = 209
+      B = 83
+      }
+    TrailRGB
+      {
+      R = 119
+      G = 209
+      B = 83
+      }
+    }
+  ControlPoint 10
+    {
+    ColorMapFraction = 0.898
+    LeadRGB
+      {
+      R = 186
+      G = 222
+      B = 40
+      }
+    TrailRGB
+      {
+      R = 186
+      G = 222
+      B = 40
+      }
+    }
+  ControlPoint 11
+    {
+    ColorMapFraction = 1
+    LeadRGB
+      {
+      R = 253
+      G = 231
+      B = 37
+      }
+    TrailRGB
+      {
+      R = 253
+      G = 231
+      B = 37
+      }
+    }
+$!GlobalPaper 
+  PaperSizeInfo
+    {
+    Letter
+      {
+      Width = 8.5
+      Height = 11
+      LeftHardClipOffset = 0.125
+      RightHardClipOffset = 0.125
+      TopHardClipOffset = 0.125
+      BottomHardClipOffset = 0.125
+      }
+    }
+$!Page 
+  Name = 'Untitled'
+  PaperAttributes
+    {
+    BackgroundColor = White
+    IsTransparent = Yes
+    OrientPortrait = No
+    ShowGrid = Yes
+    ShowRuler = No
+    ShowPaper = No
+    PaperSize = Letter
+    RulerSpacing = OneInch
+    PaperGridSpacing = HalfInch
+    RegionInWorkArea
+      {
+      X1 = 1
+      Y1 = 0.25
+      X2 = 10
+      Y2 = 8.25
+      }
+    }
+### Frame Number 1 ###
+$!ReadDataSet  '|LFDSFN1|'
+  DataSetReader = '|LFDSRN1|'
+  VarNameList = '|LFDSVL1|'
+  InitialPlotType = Cartesian3D
+  AssignStrandIDs = Yes
+$!RemoveVar |LFDSRN1|
+$!RemoveVar |LFDSVL1|
+$!RemoveVar |LFDSFN1|
+$!FrameLayout 
+  ShowHeader = No
+  HeaderColor = Red
+  XYPos
+    {
+    X = 1
+    Y = 0.25
+    }
+  Width = 9
+  Height = 8
+$!ThreeDAxis 
+  AspectRatioLimit = 25
+  BoxAspectRatioLimit = 25
+$!PlotType  = Cartesian3D
+$!FrameName  = 'Frame 001'
+$!GlobalTime 
+  SolutionTime = 149
+$!ActiveFieldMaps  =  [1]
+$!GlobalRGB 
+  RedChannelVar = 4
+  GreenChannelVar = 4
+  BlueChannelVar = 4
+  RangeMin = 0
+  RangeMax = 1
+$!GlobalContour  1
+  Var = 19
+  ColorMapName = 'Diverging - Blue/Red'
+  Legend
+    {
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorCutoff
+    {
+    RangeMin = -114.273151398
+    RangeMax = 114.275943756
+    }
+  ColorMapFilter
+    {
+    ColorMapDistribution = Continuous
+    ContinuousColor
+      {
+      CMin = -20
+      CMax = 20
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 1
+  RawData
+9
+-200
+-150
+-100
+-50
+0
+50
+100
+150
+200
+$!GlobalContour  2
+  Var = 5
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 2
+  RawData
+13
+-0.6
+-0.5
+-0.4
+-0.3
+-0.2
+-0.1
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+$!GlobalContour  3
+  Var = 6
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 3
+  RawData
+15
+-1.2E-20
+-1E-20
+-8E-21
+-6E-21
+-4E-21
+-2E-21
+0
+2E-21
+4E-21
+6E-21
+8E-21
+1E-20
+1.2E-20
+1.4E-20
+1.6E-20
+$!GlobalContour  4
+  Var = 7
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 4
+  RawData
+20
+-0.4
+-0.2
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+1.4
+1.6
+1.8
+2
+2.2
+2.4
+2.6
+2.8
+3
+3.2
+3.4
+$!GlobalContour  5
+  Var = 8
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 5
+  RawData
+14
+20
+40
+60
+80
+100
+120
+140
+160
+180
+200
+220
+240
+260
+280
+$!GlobalContour  6
+  Var = 9
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 6
+  RawData
+15
+-8E-17
+-7E-17
+-6E-17
+-5E-17
+-4E-17
+-3E-17
+-2E-17
+-1E-17
+0
+1E-17
+2E-17
+3E-17
+4E-17
+5E-17
+6E-17
+$!GlobalContour  7
+  Var = 10
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 7
+  RawData
+15
+-1.4E-16
+-1.2E-16
+-1E-16
+-8E-17
+-6E-17
+-4E-17
+-2E-17
+0
+2E-17
+4E-17
+6E-17
+8E-17
+1E-16
+1.2E-16
+1.4E-16
+$!GlobalContour  8
+  Var = 11
+  ColorMapName = 'Sequential - Viridis'
+  Legend
+    {
+    Show = Yes
+    XYPos
+      {
+      X = 95
+      }
+    }
+  ColorMapFilter
+    {
+    ContinuousColor
+      {
+      CMin = 0
+      CMax = 1
+      }
+    }
+$!ContourLevels New
+  ContourGroup = 8
+  RawData
+11
+-250
+-200
+-150
+-100
+-50
+0
+50
+100
+150
+200
+250
+$!GlobalThreeDVector 
+  UVar = 4
+  VVar = 5
+  WVar = 6
+  RelativeLength = 0.03
+$!GlobalScatter 
+  Legend
+    {
+    XYPos
+      {
+      X = 95
+      }
+    }
+  RefScatSymbol
+    {
+    Color = Red
+    FillColor = Red
+    }
+$!FieldMap  [1]
+  Mesh
+    {
+    Color = Black
+    }
+  Contour
+    {
+    ContourType = Flood
+    Color = Black
+    UseLightingEffect = Yes
+    }
+  Vector
+    {
+    Color = Black
+    }
+  Scatter
+    {
+    Color = Black
+    }
+  Shade
+    {
+    Color = Custom2
+    }
+  EdgeLayer
+    {
+    Show = Yes
+    Color = Black
+    LineThickness = 0.1
+    }
+  Points
+    {
+    PointsToPlot = SurfaceNodes
+    }
+  Surfaces
+    {
+    SurfacesToPlot = BoundaryFaces
+    IRange
+      {
+      Max = 1
+      }
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!ThreeDAxis 
+  XDetail
+    {
+    VarNum = 1
+    }
+  YDetail
+    {
+    VarNum = 2
+    }
+  ZDetail
+    {
+    VarNum = 3
+    }
+$!View Fit
+$!ThreeDAxis 
+  AxisMode = XYDependent
+  XYDepXToYRatio = 1
+  DepXToYRatio = 1
+  DepXToZRatio = 0.0571428579944
+  FrameAxis
+    {
+    Show = No
+    }
+$!ThreeDAxis 
+  XDetail
+    {
+    ShowAxis = No
+    RangeMin = -3.3500000000000000888
+    RangeMax = 4.3499999999999996447
+    GRSpacing = 2
+    AxisLine
+      {
+      Edge = 1
+      }
+    }
+$!ThreeDAxis 
+  YDetail
+    {
+    ShowAxis = No
+    RangeMin = -0.90000001490116121605
+    RangeMax = 1.3000000506639479703
+    GRSpacing = 0.5
+    AxisLine
+      {
+      Edge = 4
+      }
+    }
+$!ThreeDAxis 
+  ZDetail
+    {
+    ShowAxis = No
+    RangeMin = -0.11000000163912773687
+    RangeMax = 0.11000000163912773687
+    GRSpacing = 0.1
+    AxisLine
+      {
+      Edge = 2
+      }
+    }
+$!IsoSurfaceAttributes  1
+  IsoSurfaceSelection = OneSpecificValue
+  Isovalue1 = -114.273151398
+  Isovalue2 = 0.00139617919922
+  Isovalue3 = 114.275943756
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  2
+  DefinitionContourGroup = 2
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 2
+    FloodColoring = Group2
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  3
+  DefinitionContourGroup = 3
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 3
+    FloodColoring = Group3
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  4
+  DefinitionContourGroup = 4
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 4
+    FloodColoring = Group4
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  5
+  DefinitionContourGroup = 5
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 5
+    FloodColoring = Group5
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  6
+  DefinitionContourGroup = 6
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 6
+    FloodColoring = Group6
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  7
+  DefinitionContourGroup = 7
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 7
+    FloodColoring = Group7
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!IsoSurfaceAttributes  8
+  DefinitionContourGroup = 8
+  IsoSurfaceSelection = OneSpecificValue
+  Contour
+    {
+    LineContourGroup = 8
+    FloodColoring = Group8
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    }
+$!SliceAttributes  1
+  PrimaryPosition
+    {
+    X = 0
+    Y = 0
+    Z = 0
+    I = 1
+    J = 1
+    K = 1
+    }
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+  SliceConstraint
+    {
+    Include = No
+    Origin
+      {
+      X = 0
+      Y = 0
+      Z = 0
+      }
+    BoxDimension
+      {
+      X = 0
+      Y = 0
+      Z = 0
+      }
+    }
+$!SliceAttributes  2
+  SliceSurface = YPlanes
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!SliceAttributes  3
+  SliceSurface = ZPlanes
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!SliceAttributes  4
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!SliceAttributes  5
+  SliceSurface = YPlanes
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!SliceAttributes  6
+  SliceSurface = ZPlanes
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!SliceAttributes  7
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!SliceAttributes  8
+  SliceSurface = YPlanes
+  EdgeLayer
+    {
+    Show = No
+    }
+  Effects
+    {
+    LightingEffect = Gouraud
+    SurfaceTranslucency = 10
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6243317940792331
+    Y = 0.2867606874870955
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4263738144366279
+    Y = 0.370994311227382
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.378072313708876
+    Y = 0.2672825364973497
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6243317940792331
+    Y = 0.2867606874870955
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3210291572389062
+    Y = 0.254065219754308
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.378072313708876
+    Y = 0.2672825364973497
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2173775680434734
+    Y = 0.338238657959995
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.2556382217733312
+    Y = 0.2735433707440537
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1958124723048263
+    Y = 0.2985867077308697
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.2173775680434734
+    Y = 0.338238657959995
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.5867667885990091
+    Y = 0.2498913302565053
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1958124723048263
+    Y = 0.2985867077308697
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6618967995594571
+    Y = 0.2505869785061391
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.5867667885990091
+    Y = 0.2498913302565053
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.661896799559457
+    Y = 0.2199784555222528
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6618967995594571
+    Y = 0.2505869785061391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6132014220850927
+    Y = 0.1664135403004521
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.661896799559457
+    Y = 0.2199784555222528
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6250274423288669
+    Y = 0.2158045660244503
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6132014220850927
+    Y = 0.1664135403004521
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7328529210221023
+    Y = 0.1865873395398316
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6250274423288669
+    Y = 0.2158045660244503
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7112878252834554
+    Y = 0.2297175310171258
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7328529210221023
+    Y = 0.1865873395398316
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6918096742937094
+    Y = 0.1559788165559454
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7112878252834554
+    Y = 0.2297175310171258
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7029400462878499
+    Y = 0.1998046562828733
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6918096742937094
+    Y = 0.1559788165559454
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3878113892037489
+    Y = 0.1017182530845107
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7029400462878499
+    Y = 0.1998046562828733
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3168552677411035
+    Y = 0.1469353893107063
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3878113892037489
+    Y = 0.1017182530845107
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.250073035776261
+    Y = 0.1420658515632698
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3168552677411035
+    Y = 0.1469353893107063
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.131117185088885
+    Y = 0.1406745550640023
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.250073035776261
+    Y = 0.1420658515632698
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1178998683458433
+    Y = 0.2046741940303098
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.131117185088885
+    Y = 0.1406745550640023
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1290302403399838
+    Y = 0.2394566065119986
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1178998683458433
+    Y = 0.2046741940303098
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2751163727630769
+    Y = 0.2394566065119986
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1290302403399838
+    Y = 0.2394566065119986
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.2751163727630769
+    Y = 0.2394566065119986
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2667685937674716
+    Y = 0.2457174407587026
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2765076692623445
+    Y = 0.2468768545080922
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2862467447572174
+    Y = 0.2480362682574819
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2959858202520903
+    Y = 0.2491956820068715
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3057248957469632
+    Y = 0.2503550957562611
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3154639712418361
+    Y = 0.2515145095056507
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3252030467367089
+    Y = 0.2526739232550405
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3349421222315818
+    Y = 0.25383333700443
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3446811977264546
+    Y = 0.2549927507538196
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3544202732213276
+    Y = 0.2561521645032093
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3001597097498929
+    Y = 0.2401522547616324
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.545590400628734
+    Y = 0.3299841909773367
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3544202732213276
+    Y = 0.2561521645032093
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6568977839052069
+    Y = 0.1883703419572698
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.545590400628734
+    Y = 0.3299841909773367
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6954696493970538
+    Y = 0.1938806084561051
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6568977839052069
+    Y = 0.1883703419572698
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7053881290949573
+    Y = 0.2137175678519121
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6954696493970538
+    Y = 0.1938806084561051
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7213679019415797
+    Y = 0.211513461252378
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7053881290949573
+    Y = 0.2137175678519121
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7461641011863385
+    Y = 0.2071052480533098
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7213679019415797
+    Y = 0.211513461252378
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7334904882390174
+    Y = 0.2622079130416626
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.276689395485572
+    Y = 0.154206689664491
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.287771153666563
+    Y = 0.1542679148478114
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.2988529118475539
+    Y = 0.1543291400311318
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3099346700285449
+    Y = 0.1543903652144522
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3210164282095358
+    Y = 0.1544515903977726
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3320981863905269
+    Y = 0.154512815581093
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3431799445715178
+    Y = 0.1545740407644133
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3542617027525087
+    Y = 0.1546352659477337
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3653434609334997
+    Y = 0.1546964911310541
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3764252191144906
+    Y = 0.1547577163143745
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3676087927163543
+    Y = 0.2390647937465545
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4188542711555224
+    Y = 0.1602679828132098
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3764252191144906
+    Y = 0.1547577163143745
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4199563244552894
+    Y = 0.163574142712511
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4188542711555224
+    Y = 0.1602679828132098
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3670577660664708
+    Y = 0.2401668470463215
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4199563244552894
+    Y = 0.163574142712511
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3670577660664708
+    Y = 0.2401668470463215
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3670577660664707
+    Y = 0.2423709536458556
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3660781631333445
+    Y = 0.2422485032792148
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3650985602002182
+    Y = 0.2421260529125741
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3641189572670919
+    Y = 0.2420036025459332
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3631393543339656
+    Y = 0.2418811521792924
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3621597514008394
+    Y = 0.2417587018126517
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3611801484677131
+    Y = 0.2416362514460109
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3602005455345867
+    Y = 0.24151380107937
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3592209426014605
+    Y = 0.2413913507127293
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3582413396683343
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3560372330688001
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3687108460161213
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3582413396683343
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3957111518604142
+    Y = 0.2390647937465544
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3687108460161213
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3957111518604142
+    Y = 0.2390647937465544
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4001193650594823
+    Y = 0.2401668470463214
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3962009533269774
+    Y = 0.2403505225962826
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3922825415944723
+    Y = 0.2405341981462438
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3883641298619671
+    Y = 0.240717873696205
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.384445718129462
+    Y = 0.2409015492461661
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.380527306396957
+    Y = 0.2410852247961273
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3766088946644519
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3726904829319468
+    Y = 0.2414525758960497
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3687720711994418
+    Y = 0.2416362514460109
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3648536594669366
+    Y = 0.2418199269959721
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3984662851098318
+    Y = 0.2341055538976026
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3648536594669366
+    Y = 0.2418199269959721
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3962621785102977
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3906294616448217
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3849967447793456
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3793640279138696
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3737313110483934
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3680985941829174
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3624658773174413
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3568331604519652
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3512004435864891
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.345567726721013
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3890988320618118
+    Y = 0.2368606871470203
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3185674208767202
+    Y = 0.2544935399432932
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.345567726721013
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3301389805242743
+    Y = 0.2434730069456227
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3185674208767202
+    Y = 0.2544935399432932
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3896498587116954
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3301389805242743
+    Y = 0.2434730069456227
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3896498587116954
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.363200579517286
+    Y = 0.2418199269959721
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3695679985826069
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3759354176479276
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3823028367132483
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3886702557785692
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3950376748438899
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4014050939092107
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4077725129745315
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4141399320398522
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4205073511051731
+    Y = 0.2418199269959721
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3731190592151895
+    Y = 0.2412689003460885
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4205073511051731
+    Y = 0.2418199269959721
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3670577660664707
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3685883956494805
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3701190252324904
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3716496548155001
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3731802843985099
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3747109139815197
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3762415435645295
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3777721731475394
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3793028027305491
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3808334323135589
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3990173117597153
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6420200643583515
+    Y = 0.2423709536458556
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3808334323135589
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7064901823947244
+    Y = 0.2638609929913132
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6420200643583515
+    Y = 0.2423709536458556
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.738449728087969
+    Y = 0.2616568863917791
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7064901823947244
+    Y = 0.2638609929913132
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.737347674788202
+    Y = 0.2601874819920897
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7064901823947244
+    Y = 0.2638609929913132
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.736245621488435
+    Y = 0.2587180775924003
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7064901823947244
+    Y = 0.2638609929913132
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7340415148889009
+    Y = 0.2557792687930215
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7064901823947244
+    Y = 0.2638609929913132
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7334904882390172
+    Y = 0.2550445665931768
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7064901823947244
+    Y = 0.2638609929913132
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7323884349392502
+    Y = 0.2704733127899155
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7334904882390173
+    Y = 0.2539425132934097
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1339734931657381
+    Y = 0.1569618229139086
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7323884349392502
+    Y = 0.2704733127899155
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1422388929139911
+    Y = 0.1690844092113463
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1339734931657381
+    Y = 0.1569618229139086
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1273611733671358
+    Y = 0.1806559688589004
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1422388929139911
+    Y = 0.1690844092113463
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1268101467172522
+    Y = 0.2247381008495827
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1273611733671358
+    Y = 0.1806559688589004
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1273611733671358
+    Y = 0.1905744485568039
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1268101467172522
+    Y = 0.2247381008495827
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1449940261634087
+    Y = 0.1889213686071533
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1273611733671358
+    Y = 0.1905744485568039
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1190957736188828
+    Y = 0.1712885158108804
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1449940261634087
+    Y = 0.1889213686071533
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1201978269186499
+    Y = 0.155308742964258
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1190957736188828
+    Y = 0.1712885158108804
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.131769386566204
+    Y = 0.1916765018565709
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1201978269186499
+    Y = 0.155308742964258
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1301163066165534
+    Y = 0.2230850208999321
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.131769386566204
+    Y = 0.1916765018565709
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1185447469689993
+    Y = 0.2451260868952732
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1301163066165534
+    Y = 0.2230850208999321
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6403669844087009
+    Y = 0.2164727011013297
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1185447469689993
+    Y = 0.2451260868952732
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6899593828982183
+    Y = 0.2120644879022615
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6403669844087009
+    Y = 0.2164727011013297
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6811429565000822
+    Y = 0.1856152087078521
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6899593828982183
+    Y = 0.2120644879022615
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6469793042073033
+    Y = 0.1812069955087839
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6811429565000822
+    Y = 0.1856152087078521
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6921634894977526
+    Y = 0.1872682886575027
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6469793042073033
+    Y = 0.1812069955087839
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7186127686921618
+    Y = 0.1922275285064544
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6921634894977526
+    Y = 0.1872682886575027
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7279802217401821
+    Y = 0.1955336884057556
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7186127686921618
+    Y = 0.1922275285064544
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7345925415387842
+    Y = 0.2065542214034262
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7279802217401821
+    Y = 0.1955336884057556
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7390007547378525
+    Y = 0.2049011414537757
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7345925415387842
+    Y = 0.2065542214034262
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7621438740329609
+    Y = 0.1916765018565709
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7390007547378525
+    Y = 0.2049011414537757
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7803277534791172
+    Y = 0.1817580221586674
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7621438740329609
+    Y = 0.1916765018565709
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7726133803807477
+    Y = 0.1696354358612298
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7803277534791172
+    Y = 0.1817580221586674
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4491607368991165
+    Y = 0.1486964231656557
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7726133803807477
+    Y = 0.1696354358612298
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4144460579564542
+    Y = 0.1641251693623945
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4491607368991165
+    Y = 0.1486964231656557
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4888346556907306
+    Y = 0.1387779434677522
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4144460579564542
+    Y = 0.1641251693623945
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6062033321159221
+    Y = 0.1376758901679851
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4888346556907306
+    Y = 0.1387779434677522
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6321015846604481
+    Y = 0.1288594637698487
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6062033321159221
+    Y = 0.1376758901679851
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6591018905047409
+    Y = 0.1150837975227605
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6321015846604481
+    Y = 0.1288594637698487
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6811429565000819
+    Y = 0.1266553571703146
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6591018905047409
+    Y = 0.1150837975227605
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6568977839052068
+    Y = 0.1349207569185675
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6811429565000819
+    Y = 0.1266553571703146
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6541426506557891
+    Y = 0.1200430373717122
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6568977839052068
+    Y = 0.1349207569185675
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6409180110585845
+    Y = 0.2550445665931768
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6541426506557891
+    Y = 0.1200430373717122
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6491834108068374
+    Y = 0.2715753660896826
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6409180110585845
+    Y = 0.2550445665931768
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6387139044590504
+    Y = 0.2831469257372367
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6491834108068374
+    Y = 0.2715753660896826
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.5329167876814128
+    Y = 0.2963715653344414
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6387139044590504
+    Y = 0.2831469257372367
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.123503986817951
+    Y = 0.2627589396915461
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.5329167876814128
+    Y = 0.2963715653344414
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.1268101467172522
+    Y = 0.2352076071973697
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.123503986817951
+    Y = 0.2627589396915461
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.362098526217519
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.1268101467172522
+    Y = 0.2352076071973697
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3962621785102978
+    Y = 0.2385137670966709
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.362098526217519
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3692618726660049
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3962621785102978
+    Y = 0.2385137670966709
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3913029386613459
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3692618726660049
+    Y = 0.2429219802957391
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4122419513569201
+    Y = 0.163574142712511
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3913029386613459
+    Y = 0.241819926995972
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.5406311607797823
+    Y = 0.1382269168178687
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4122419513569201
+    Y = 0.163574142712511
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.748919234435756
+    Y = 0.1999419016048239
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.5406311607797823
+    Y = 0.1382269168178687
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7131025021933267
+    Y = 0.2093093546528438
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.748919234435756
+    Y = 0.1999419016048239
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.7351435681886678
+    Y = 0.1944316351059886
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7131025021933267
+    Y = 0.2093093546528438
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6646121570035763
+    Y = 0.2153706478015627
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.7351435681886678
+    Y = 0.1944316351059886
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6976737559965879
+    Y = 0.2104114079526109
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6646121570035763
+    Y = 0.2153706478015627
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.6971227293467044
+    Y = 0.1872682886575027
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6976737559965879
+    Y = 0.2104114079526109
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3940580719107636
+    Y = 0.2330035005978356
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.6971227293467044
+    Y = 0.1872682886575027
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3979152584599482
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3940580719107636
+    Y = 0.2330035005978356
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3764252191144907
+    Y = 0.2401668470463215
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3979152584599482
+    Y = 0.2396158203964379
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3951601252105307
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3764252191144907
+    Y = 0.2401668470463215
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.3791803523639083
+    Y = 0.1608190094630934
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3951601252105307
+    Y = 0.2379627404467873
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4061806582082012
+    Y = 0.1679823559115792
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.3791803523639083
+    Y = 0.1608190094630934
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4183032445056388
+    Y = 0.1668803026118121
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4061806582082012
+    Y = 0.1679823559115792
+    Z = 0.1000000014901161
+    }
+$!Streamtrace Add
+  StreamType = SurfaceLine
+  StreamDirection = Both
+  StartPos
+    {
+    X = 0.4183032445056388
+    Y = 0.1674313292616957
+    Z = 0.1000000014901161
+    }
+  AltStartPos
+    {
+    X = 0.4183032445056388
+    Y = 0.1668803026118121
+    Z = 0.1000000014901161
+    }
+$!StreamAttributes 
+  StreamTiming
+    {
+    MarkSize = 1
+    TimeDelta = 0.00253261014953
+    MarkSymbol
+      {
+      GeomShape = Sphere
+      }
+    }
+  RodRibbon
+    {
+    Width = 0.0636363636364
+    Mesh
+      {
+      LineThickness = 0.14
+      }
+    Effects
+      {
+      LightingEffect = Gouraud
+      }
+    }
+  ArrowheadSize = 0.7
+  LineThickness = 0.14
+  MaxSteps = 800
+  ArrowheadSpacing = 20
+$!GlobalThreeD 
+  AxisScaleFact
+    {
+    X = 1
+    Y = 1
+    Z = 17.49999973922968
+    }
+  RotateOrigin
+    {
+    X = 0.5
+    Y = 0.2000000178813934
+    Z = 0
+    }
+  LightSource
+    {
+    XYZDirection
+      {
+      X = -0.2
+      Y = -0.2
+      Z = 0.9591663046625438
+      }
+    Intensity = 75
+    BackgroundLight = 25
+    IncludeSpecular = Yes
+    SpecularIntensity = 40
+    SpecularShininess = 60
+    }
+  LineLiftFraction = 0.2
+  SymbolLiftFraction = 0.6
+  VectorLiftFraction = 0.7
+  NearPlaneFraction = 0.1
+$!ThreeDView 
+  PSIAngle = 0
+  ThetaAngle = 0
+  ViewerPosition
+    {
+    X = 0.4483341969242912
+    Y = 0.2225339942500486
+    Z = 2.696923044619514
+    }
+  ViewWidth = 0.706692
+$!FieldLayers 
+  ShowMesh = No
+  ShowContour = Yes
+  ShowShade = Yes
+  ShowEdge = No
+  UseLightingEffect = No
+$!StreamtraceLayers 
+  Show = Yes
+$!FrameControl ActivateByNumber
+  Frame = 1
+$!SetStyleBase Config

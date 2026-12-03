@@ -1,0 +1,8 @@
+# CoCoNuT driver + Kratos (tested: Python 3.14 workstation, 3.12 container)
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.3
+matplotlib==3.10.9
+KratosMultiphysics==10.4.0
+KratosStructuralMechanicsApplication==10.4.0
+KratosLinearSolversApplication==10.4.0

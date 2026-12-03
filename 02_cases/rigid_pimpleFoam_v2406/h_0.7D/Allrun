@@ -1,0 +1,11 @@
+#!/bin/bash
+# Rigid cylinder + splitter plate, Re = U D / nu = 1 * 0.1 / 6.6e-4 = 151.5, OpenFOAM v2406 (ESI).
+# source /usr/lib/openfoam/openfoam2406/etc/bashrc   (or your v2406 install)
+set -e
+cd "$(dirname "$0")"
+N=$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)
+blockMesh                         > log.blockMesh 2>&1
+checkMesh                         > log.checkMesh 2>&1
+decomposePar -force               > log.decomposePar 2>&1
+mpirun -np $N pimpleFoam -parallel > log.pimpleFoam 2>&1
+reconstructPar                    > log.reconstructPar 2>&1

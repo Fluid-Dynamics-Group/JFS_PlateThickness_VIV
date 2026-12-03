@@ -1,0 +1,95 @@
+{
+ "_comment": "Flexible Turek-flag FSI cases for the UP* (reduced-velocity) sweep. E scales as 1/UP*^2 at fixed rho_s=10000, nu=0.4.  beam_field.npz intermediates go to beam_cache_dir (local disk): the results tree lives on an exFAT USB drive that writes at ~150 kB/s, and they are cheap to regenerate.  A case's \"pickle\" may be an absolute path when the intact copy lives outside the case directory.",
+ "root": "/media/iman/data/coconut/examples/turek",
+ "target_dt": 0.0005,
+ "transient_fraction": 0.3,
+ "sweep_family": "t03d",
+ "cases": [
+  {
+   "tag": "t03d_UP5",
+   "dir": "openfoam2d_kratos_structure2d_t03d_UP5",
+   "pickle": "/media/iman/Expansion3/ubuntu_system/turek_results_backups/UP5_case_results_ts369000_backup.pickle",
+   "UP": 5,
+   "tD": 0.3,
+   "E": 25563809.6,
+   "family": "t03d",
+   "pickle_note": "case_results.pickle is truncated (run killed mid-write) and the ts385000 backup is a 0-byte file; ts369000 is the newest intact one"
+  },
+  {
+   "tag": "t03d_UP15",
+   "dir": "openfoam2d_kratos_structure2d_t03d_UP15",
+   "pickle": "case_results.pickle",
+   "UP": 15,
+   "tD": 0.3,
+   "E": 2840423.3,
+   "family": "t03d"
+  },
+  {
+   "tag": "t03d_UP25",
+   "dir": "openfoam2d_kratos_structure2d_t03d_UP25",
+   "pickle": "case_results.pickle",
+   "UP": 25,
+   "tD": 0.3,
+   "E": 1022000.0,
+   "family": "t03d"
+  },
+  {
+   "tag": "t03d_UP30",
+   "dir": "/media/iman/Expansion2/ubuntu_system/openfoam2d_kratos_structure2d_t03d_UP30",
+   "pickle": "case_results.pickle",
+   "UP": 30,
+   "tD": 0.3,
+   "E": 710105.8,
+   "family": "t03d",
+   "pickle_note": "2026-09-26: the continued run (t -> 45 s) on the ubuntu_system drive"
+  },
+  {
+   "tag": "t03d_UP35",
+   "dir": "openfoam2d_kratos_structure2d_t03d_UP35",
+   "pickle": "case_results.pickle",
+   "UP": 35,
+   "tD": 0.3,
+   "E": 521710.4,
+   "family": "t03d"
+  },
+  {
+   "tag": "t03d_UP50",
+   "dir": "openfoam2d_kratos_structure2d_t03d_UP50",
+   "pickle": "case_results.pickle",
+   "UP": 50,
+   "tD": 0.3,
+   "E": 255638.1,
+   "family": "t03d"
+  },
+  {
+   "tag": "t03d_UP70",
+   "dir": "openfoam2d_kratos_structure2d_t03d_UP70",
+   "pickle": "case_results.pickle",
+   "UP": 70,
+   "tD": 0.3,
+   "E": 130427.6,
+   "family": "t03d"
+  },
+  {
+   "tag": "t01d_UP25",
+   "dir": "openfoam2d_kratos_structure2d_t01d_UP25",
+   "pickle": "case_results.pickle",
+   "UP": 25,
+   "tD": 0.1,
+   "E": 1022000.0,
+   "family": "t01d"
+  },
+  {
+   "tag": "t03d_UP90",
+   "dir": "/home/iman/openfoam2d_kratos_structure2d_t03d_UP90",
+   "pickle": "case_results.pickle",
+   "UP": 90,
+   "tD": 0.3,
+   "E": 78900.6,
+   "family": "t03d",
+   "pickle_note": "2026-09-26: runs on the NVMe to t = 40 s; replaces UP100 in the figures"
+  }
+ ],
+ "beam_cache_dir": "/home/iman/.cache/pca_UP_sweep",
+ "keep_modes": 10
+}
