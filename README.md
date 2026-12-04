@@ -67,6 +67,7 @@ The repository contains everything needed to:
 | `02_cases/lsa_stabilityFoam_v2406/` | Base-flow and `stabilityFoam` cases (h/D = 1 and bare cylinder) |
 | `02_cases/lsa_felics_v3/` | FELiCS inputs for each thickness and the conda environment used |
 | `03_stability_POD_PCA/` | DMD, wake POD, plate PCA/POD, and the Turek–Hron FSI2 validation |
+| `figures/` | The figure files of the paper and supplement **as submitted** (PNG; Fig. 1 also PDF), with the script that builds each one |
 | `04_figures/src/` | The builders of Figs. 1–6 (`publication/first_draft_figures_oct24/jfs_v2/make_fig?.py`), every script and small data file they read, and the scripts that extracted that data from the simulations |
 | `04_figures/LARGE_INPUT_DATA_MANIFEST.csv` | The 32 larger figure inputs (234 MB), deposited separately, with sha256 checksums |
 | `configure.py` | Rewrites the absolute paths in the scripts to the location of this repository |

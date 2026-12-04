@@ -11,6 +11,23 @@ Nothing has to be generated or copied from elsewhere.
 
 Install the solvers first ([`INSTALL.md`](../../INSTALL.md)). `./Allclean` resets a case after a run.
 
+**Getting the data from your own run.** Both cases write their raw output while they run. After the
+run, or during it, `python3 get_results.py` in the case folder extracts the results in the same
+format as `reference_results/`. It writes `results/*.csv` and prints the key numbers and the
+difference from the original run:
+
+| Case | Raw output written by the run | `get_results.py` writes |
+|---|---|---|
+| rigid | OpenFOAM time folders (U, p, vorticity every 0.1 s), `postProcessing/forces`, `forceCoeff` | `results/force_coefficients.csv` (t, C_D, C_L) |
+| flexible | `CFD/` (OpenFOAM time folders, `postProcessing/forces`), `CSM/VTK_Output` (Kratos plate), `case_results.pickle` (CoCoNuT interface history, every 1000 steps), restart points | `results/tip_and_forces.csv` (t, tip u_x, u_y, C_D, C_L) |
+
+Disk space: the original rigid run used about 65 GB (1200 written times, decomposed and
+reconstructed) and the flexible run about 8 GB (`CFD/` 3.8 GB, `case_results.pickle` 3.1 GB, `CSM/`
+1.2 GB). Raise `writeInterval` in `system/controlDict` to write fewer field times.
+
+The figure-data extraction scripts of the paper (`03_stability_POD_PCA/`, `04_figures/src/`) read
+the same raw output.
+
 ## Rigid plate, h/D = 0.3
 
 ```bash
@@ -60,5 +77,6 @@ cd 02_cases/full_cases/flexible_h0.3D_UPs35_coconut_of11_kratos104
   C_D, C_L of the original run (every 10⁻³ s). Full resolution on Zenodo.
 * Expected result: Y_tip = max|u_y|/D = 0.8151 and E = 0.5217 MPa (Table 2 of the paper, row
   U_p* = 35); over the last 5 s, u_y rms/D = 0.568 and mean C_D = 1.86.
-* Checked on 2026-12-03: the first coupled time steps of this folder reproduce the original
-  run's forces to every printed digit (C_D = 20.2018 and C_L = −0.1121 at t = 10⁻⁴ s).
+* Checked on 2026-12-03 (12 coupled steps from this folder, fluid solver in serial): the tip
+  displacement matches the original run exactly and C_D, C_L to within 3×10⁻⁴
+  (e.g. C_D = 20.2018, C_L = −0.1121 at t = 10⁻⁴ s).
