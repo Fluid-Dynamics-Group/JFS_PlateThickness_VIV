@@ -177,10 +177,24 @@ for i in 1 2 3 4 5 6; do python3 make_fig$i.py; done
 
 `configure.py --undo` restores the original paths. `configure.py --raw-data DIR` also maps the paths of the raw simulation output, which the extraction scripts need.
 
-The figures were last checked on 2026-12-01 from a fresh copy of this repository:
+Outputs: Fig. 1 is written to `04_figures/src/publication/first_draft_figures_oct24/`, Figs. 2–6 to `jfs_v2/`.
 
-- Figs. 1, 2, 4, 5 and 6 match the submitted PNGs bit for bit.
-- Fig. 3 differs in 0.4 % of its pixels, from anti-aliasing only.
+**Supplementary figures** (from the repository root)
+
+```bash
+cd 04_figures/src/publication/validation/fsi2
+python3 plot_validation.py              # Turek–Hron FSI2 validation   -> validation_fsi2_turek.png
+python3 make_felics_onset_lsa_dmd.py    # LSA / DMD validation          -> fig_felics_onset_lsa_dmd.png
+```
+
+**Check against the submitted manuscript** (2026-12-03, clean copy of this repository plus the Zenodo data):
+
+| Figure | Result |
+|---|---|
+| Fig. 1 (PDF) | identical page (pixel for pixel; only the creation date inside the PDF differs) |
+| Figs. 2, 4, 5, 6 | identical files (byte for byte) |
+| Fig. 3 | visually identical; 0.4 % of pixels differ by anti-aliasing along streamlines and text |
+| Supplementary FSI2 and LSA/DMD figures | identical files (byte for byte) |
 
 [`FIGURES.md`](FIGURES.md) lists, for each panel, the script, the data it reads and the script that produced that data.
 

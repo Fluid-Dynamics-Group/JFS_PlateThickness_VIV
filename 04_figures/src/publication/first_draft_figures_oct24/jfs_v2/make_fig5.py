@@ -54,16 +54,13 @@ MAP = load(MAP_SRC, "fig, ax = plt.subplots(")
 LD_DIR = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary_LD"
 # 2026-11-19: verdicts/boundary from the CURRENT builder (local; the HDD copy is
 # the 11-08 version -- HDD full).  Only final runs are drawn (batch 6 running).
-LD5 = load("/home/iman/pronghorn_boundary_LD_build/map/make_stability_map_LD5.py",
+LD5 = load("/home/iman/pronghorn_boundary_LD_build/map/make_stability_map_LD5_as_of_20261118.py",
            "STABLE_C, UNSTABLE_C =")
 # batch 5: records not pulled to the (full) HDD -> last-1 s C_L,rms from the
 # 2026-11-16 check.sh (t = 20.00 s), as entered in the builder
 CL5_CHECK = {(27.5, 0.20): 4.76e-4, (35, 0.35): 4.23e-4, (35, 0.45): 2.71e-4,
              (35, 0.50): 2.69e-4, (25, 0.55): 9.77e-3, (25, 0.60): 1.37e-3,
-             (20, 0.70): 1.71e-3,
-             # batch 6, 2026-11-24 check.sh (DONE t 20 s, not pulled yet)
-             (30, 0.20): 2.61e-4, (40, 0.35): 1.79e-1, (40, 0.45): 6.91e-3,
-             (40, 0.50): 1.95e-3, (30, 0.60): 3.18e-3}
+             (20, 0.70): 1.71e-3}
 plt.close("all")
 
 
