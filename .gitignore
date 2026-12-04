@@ -8,3 +8,5 @@ lnInclude/
 processor[0-9]*/
 postProcessing/
 *.pickle
+*.swp
+*~

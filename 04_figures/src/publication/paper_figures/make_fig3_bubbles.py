@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 3 (v3): 3 x 3 bubble panels | R_u, Gamma, mean C_p.
 
-  (a)-(i)  the published bubble panels of ../stable_point_final.jpg, pasted
+  (a)-(i)  the published bubble panels of ../fig3_panels_a-i_source_tecplot.jpg, pasted
            whole and re-arranged into three columns -- unstable (thin, 0.1,
            0.2) | stable (0.3, 0.5, 0.6) | unstable (0.7, 0.775, 1.0).
            Drawn on top of them, nothing else changed:
@@ -9,7 +9,7 @@
                rounded, grey edge) set in STIX at the figure's type size; it
                covers the old DejaVu box, which was opaque, so no field that
                was visible before is hidden;
-             * the blue R_u triangles (stable_point_final colour and size);
+             * the blue R_u triangles (source-image colour and size);
              * on h/D = 0.1, the two circulation contours C_front / C_rear:
                the upper psi = 0^- dividing streamline of the time-averaged
                flow (data/circ_field_0p1D.npz, t = 30..35 s), split at the
@@ -33,11 +33,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyBboxPatch
 
-import make_fig3_bubbles_v1 as v1      # rcParams (STIX 17 pt), wg, fc
+import make_fig3_bubbles_crit as v1      # rcParams (STIX 17 pt), wg, fc
 
 HERE = v1.HERE
 OUT = f"{HERE}/fig3_bubbles_circulation"
-SRC = "/home/iman/publication/stable_point_final.jpg"
+SRC = "/home/iman/publication/fig3_panels_a-i_source_tecplot.jpg"
 PT, FIG_W = v1.PT, v1.FIG_W
 SHADE = v1.fc.SHADE
 

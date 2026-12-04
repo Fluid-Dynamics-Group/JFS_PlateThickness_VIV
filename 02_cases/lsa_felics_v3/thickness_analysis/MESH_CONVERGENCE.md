@@ -1,7 +1,7 @@
 # Mesh convergence of the FELiCS stability analysis
 
-Run 2026-09-04. This file is the written record; the numbers below were
-re-read from the spectra on 2026-09-07 and are reproduced exactly.
+This file is the written record; the numbers below were re-read from the spectra
+and are reproduced exactly.
 
 ## What was done
 

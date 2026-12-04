@@ -145,6 +145,6 @@ ax.set_aspect("equal")
 ax.axis("off")
 fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
 for ext in ("png", "pdf"):
-    out = f"/home/iman/publication/first_draft_figures_oct24/schematic_fig1_slip.{ext}"
+    out = f"/home/iman/publication/paper_figures/schematic_fig1_slip.{ext}"
     fig.savefig(out, dpi=600, bbox_inches="tight", facecolor="white")
     print("saved:", out)

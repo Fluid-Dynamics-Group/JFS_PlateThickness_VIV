@@ -23,7 +23,7 @@ from matplotlib.lines import Line2D
 
 import jfs_style as js
 
-sys.path.insert(0, "/home/iman/publication/first_draft_figures_oct24")
+sys.path.insert(0, "/home/iman/publication/paper_figures")
 import make_fig4_stability_pod as d4                   # noqa: E402  data
 js.apply()
 

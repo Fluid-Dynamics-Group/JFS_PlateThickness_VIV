@@ -32,7 +32,7 @@ sys.path.insert(0, "/home/iman/publication/results_section")
 import plot_force_coefficient_comparison as fc          # noqa: E402  data only
 js.apply()
 
-FIELDS = "/home/iman/publication/first_draft_figures_oct24/fields"
+FIELDS = "/home/iman/publication/paper_figures/fields"
 COLUMNS = [("Unstable", [("cyl", None, "Bare cylinder"),
                          ("0.1D", 0.1, r"$h/D = 0.1$"),
                          ("0.2D", 0.2, r"$h/D = 0.2$")]),

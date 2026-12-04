@@ -2,7 +2,7 @@
 """Fig. 3 (draft fig3_bubbles_circulation), revised for JFS.
 
 Same layout and the same mean-flow bubble panels (crops of
-../stable_point_final.jpg, as in make_fig3_bubbles.py).  Changes asked for:
+../fig3_panels_a-i_source_tecplot.jpg, as in make_fig3_bubbles.py).  Changes asked for:
   * "Thin plate" -> "Thin";
   * omega_z colour bar labelled omega_z D/U_inf.  The panels are ParaView
     exports keyed "+/-10"; decoding their colours against the computed mean
@@ -11,7 +11,7 @@ Same layout and the same mean-flow bubble panels (crops of
     IQR 2.5-2.9), so the bar runs +/-2.5;
   * (e) h/D = 0.5: the R_u triangle plus the V_1u and V_2u foci marked and
     named, in the manner of C_front / C_rear on (b);
-  * (j) the wake-closure saddle S (red diamonds, as stable_point_final) drawn
+  * (j) the wake-closure saddle S (red diamonds, as in the source image) drawn
     with R_u;
   * (j), (k) stable band 0.23 <= h/D <= 0.74 (was 0.3-0.775); h/D, not t/D;
   * (l) curves coloured by h/D on rainbow, with a colour bar carrying a black
@@ -30,17 +30,17 @@ from matplotlib.ticker import MultipleLocator, AutoMinorLocator
 import jfs_style as js
 
 PUB = "/home/iman/publication"
-DRAFT = f"{PUB}/first_draft_figures_oct24"
+DRAFT = f"{PUB}/paper_figures"
 sys.path.insert(0, DRAFT)
 sys.path.insert(0, PUB)
 os.environ["CP_SET"] = "slip"
 import make_fig3_bubbles as f3                       # noqa: E402  crops, loops
-import make_fig3_bubbles_v1 as v1                    # noqa: E402  CRIT
+import make_fig3_bubbles_crit as v1                    # noqa: E402  CRIT
 import plot_cp_mean_rms as pc                        # noqa: E402
 from plot_cp_distribution import critical_points, NO_REATT_DOT  # noqa: E402
 js.apply()
 
-SRC = f"{PUB}/stable_point_final.jpg"
+SRC = f"{PUB}/fig3_panels_a-i_source_tecplot.jpg"
 COLUMNS = f3.COLUMNS
 LABEL = dict(f3.LABEL, thin="Thin")
 PCX, PDX, PCY = f3.PCX, f3.PDX, f3.PCY

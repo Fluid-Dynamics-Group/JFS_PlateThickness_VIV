@@ -77,6 +77,6 @@ cd 02_cases/full_cases/flexible_h0.3D_UPs35_coconut_of11_kratos104
   C_D, C_L of the original run (every 10⁻³ s). Full resolution on Zenodo.
 * Expected result: Y_tip = max|u_y|/D = 0.8151 and E = 0.5217 MPa (Table 2 of the paper, row
   U_p* = 35); over the last 5 s, u_y rms/D = 0.568 and mean C_D = 1.86.
-* Checked on 2026-12-03 (12 coupled steps from this folder, fluid solver in serial): the tip
+* Checked (12 coupled steps from this folder, fluid solver in serial): the tip
   displacement matches the original run exactly and C_D, C_L to within 3×10⁻⁴
   (e.g. C_D = 20.2018, C_L = −0.1121 at t = 10⁻⁴ s).

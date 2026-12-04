@@ -15,7 +15,7 @@ from scipy.interpolate import griddata
 CASE = "/media/iman/Expansion2/thickness_analysis/force_element/0.1D"
 TIMES = [f"{30 + 0.1 * i:g}" for i in range(51)]   # t = 30 .. 35, as rms_final
 XC, YC, D, H = 0.2, 0.2, 0.1, 0.1
-OUT = "/home/iman/publication/first_draft_figures_oct24/data/circ_field_0p1D.npz"
+OUT = "/home/iman/publication/paper_figures/data/circ_field_0p1D.npz"
 
 x, y, _ = fluidfoam.readmesh(CASE, verbose=False)
 # h/D = 0.1 sheds, so the mean flow is the average of the 51 snapshots over

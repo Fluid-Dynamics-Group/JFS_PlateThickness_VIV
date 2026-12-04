@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thin-plate panel of stable_point_final.jpg with the V_1u, V_2u and S name
+"""Thin-plate panel of fig3_panels_a-i_source_tecplot.jpg with the V_1u, V_2u and S name
 tags and the built-in omega_z key removed (Fig. 3; the stable point is defined in panel (a) instead).
 
 Only the pixels under those three tags -- the boxed name, its leader and, for
@@ -21,7 +21,7 @@ sys.path.insert(0, "/home/iman/publication/bubble_streams_final")
 sys.argv = [sys.argv[0], "--noylabels", "--nokey"]
 import make_wake_grid as w                                  # noqa: E402
 
-SRC = "/home/iman/publication/stable_point_final.jpg"
+SRC = "/home/iman/publication/fig3_panels_a-i_source_tecplot.jpg"
 BOX = (9, 1180, 1860, 1928)                  # the thin panel in the source
 CX, DPX, CY = 154.5, 232.0, 373.5            # fitted frame (see docstring)
 # tags to remove, (x0, x1, y0, y1) in x/D, y/D
@@ -66,6 +66,6 @@ wgt = (np.linspace(0.0, 1.0, KY1 - KY0) ** 2)[:, None, None]
 out[KY0:KY1, X_EDGE:KX1] = (left[:, None, :]
                             + wgt * (below[None] - left[-1][None, None]))
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(
-    "/home/iman/publication/first_draft_figures_oct24/fig3_src/"
+    "/home/iman/publication/paper_figures/fig3_src/"
     "thin_panel_nolabels.png")
 print("written: thin_panel_nolabels.png")

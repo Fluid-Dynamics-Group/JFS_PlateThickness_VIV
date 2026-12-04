@@ -3,7 +3,7 @@
 
 Inputs
   schematic_fig1_slip.png          (make_schematic_fig1.py, 600 dpi)
-  ../figures/mesh_vorticity_tip_L1L2L3_re152_fig2.png   (600 dpi)
+  ../figures/fig1_panels_b-g_source_meshes_vorticity.png   (600 dpi)
 
 Everything is assembled on one 600-dpi pixel canvas at the native scale of the
 fig2 PNG, so the fig2 panels are never resampled except the (g)/(h) column.
@@ -21,8 +21,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = "/home/iman/publication/first_draft_figures_oct24"
-FIG2 = "/home/iman/publication/figures/mesh_vorticity_tip_L1L2L3_re152_fig2.png"
+HERE = "/home/iman/publication/paper_figures"
+FIG2 = "/home/iman/publication/figures/fig1_panels_b-g_source_meshes_vorticity.png"
 SCHEM = f"{HERE}/schematic_fig1_slip.png"
 DPI = 600
 LABEL_PT = 14.9          # fig2 panel-letter size (STIXGeneral)

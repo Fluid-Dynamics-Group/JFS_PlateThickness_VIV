@@ -68,25 +68,10 @@ H5_LO, H5_HI = 0.05, 0.8375
 #   (batch 6 = 0.20/30, 0.35/40, 0.45/40, 0.50/40, 0.60/30 pending; 0.70/25 not yet submitted).
 # 2026-11-16 check.sh: batch 5 all DONE at 20 s, same classes -> ONSET5 unchanged; batch 6 still PD.
 # 2026-11-18 check.sh: batch 6 running, only provisional calls -> ONSET5 unchanged.
-# 2026-11-24 check.sh (batch 6 DONE at 20 s; batch 7 + 0.70/25 died on try5, not finished):
-#   0.20 32.5  dashed: 0.20/30 S (2.6e-4); 0.20/35 crashed at t 0.59 -> still no unstable run
-#   0.35 37.5  BRACKETED: 0.35/35 S | 0.35/40 U (1.8e-1)
-#   0.45 37.5  BRACKETED: 0.45/35 S | 0.45/40 U (6.9e-3, flat)
-#   0.50 42.5  dashed: 0.50/40 S (2.0e-3) | 0.50/45 provisional U (1.45e-2 @ 9.50, died)
-#   0.60 32.5  dashed: 0.60/30 S by last-1 s (3.2e-3; check.sh "UNSTABLE" = overall 5.6e-3
-#              incl. kick) -> no unstable run in row 0.60 (0.55/25 U is the row below)
-#   0.70 22.5  dashed: 0.70/20 S | 0.70/25 provisional U (1.01e-2 @ 10.23, died)
-# 2026-11-29 check.sh: the 12 finished runs of batches 5-6 unchanged; the three open runs were
-#   resubmitted (6332893-95) and died on try5 again -> ONSET5 unchanged, rows 0.20/0.50/0.60/0.70 dashed:
-#   0.20/35 t  2.90 start-up, no verdict;  0.50/45 t 10.50 1 s 2.05e-2 (1.45e-2 @ 9.50);
-#   0.70/25 t 10.90 1 s 1.17e-2 (1.01e-2 @ 10.23).  Not callable: at t = 10.9 finished runs that ended
-#   STABLE read 2.1e-2 (0.50/30), 1.4e-2 (0.70/15), 1.0-1.1e-2 (0.55/15, 0.55/20, 0.60/15, 0.60/20).
-#   NB check.sh's overall C_L,rms is the LAST 5 s (t 15-20 s in a finished run), not the kick transient;
-#   0.50/30 and 0.60/30 exceed 5e-3 there only because they are still decaying (1 s < 5 s value).
-ONSET5 = [(H5_LO, 5.0, True), (0.10, 5.0, True), (0.20, 32.5, False),
-          (0.25, 26.25, True), (0.30, 37.5, True), (0.35, 37.5, True),
-          (0.40, 37.5, True), (0.45, 37.5, True), (0.50, 42.5, False),
-          (0.55, 22.5, True), (0.60, 32.5, False), (0.70, 22.5, False),
+ONSET5 = [(H5_LO, 5.0, True), (0.10, 5.0, True), (0.20, 28.75, False),
+          (0.25, 26.25, True), (0.30, 37.5, True), (0.35, 37.5, False),
+          (0.40, 37.5, True), (0.45, 37.5, False), (0.50, 37.5, False),
+          (0.55, 22.5, True), (0.60, 27.5, False), (0.70, 22.5, False),
           (0.775, 2.5, True), (H5_HI, 2.5, True)]
 bl5 = dict(color=INK, lw=1.6, solid_capstyle="butt", zorder=2.5)
 dl5 = dict(color=INK, lw=1.4, ls=(0, (4, 2.5)), zorder=2.5)
@@ -127,7 +112,7 @@ LD5 += [
     (35, 0.40, "S", True),      # cancelled t 13.49, 7.7e-4
     (40, 0.40, "U", True),      # cancelled t 13.88, 1.2e-2, growing (6.1e-3 at 9.3)
     (30, 0.45, "S", True),      # cancelled t 14.07, 9.1e-4
-    (30, 0.50, "S", True),      # DONE t 20.00, 3.7e-3 (last-5 s 5.94e-3, decaying)
+    (30, 0.50, "S", True),      # DONE t 20.00, 3.7e-3 (overall 5.9e-3 = kick transient)
     (15, 0.55, "S", True),      # t 18.11, 2.4e-3 (3.2e-3 at 16.5), falling
     (20, 0.55, "S", True),      # DONE t 20.00, 2.1e-3
     (15, 0.60, "S", True),      # DONE t 20.00, 2.0e-3
@@ -141,19 +126,17 @@ LD5 += [
     (35, 0.35, "S", True),      # DONE t 20.00, 4.23e-4
     (35, 0.45, "S", True),      # DONE t 20.00, 2.71e-4
     (35, 0.50, "S", True),      # DONE t 20.00, 2.69e-4
-    (25, 0.55, "U", True),      # DONE t 20.00, 9.77e-3 (last-5 s 1.17e-2, decaying)
+    (25, 0.55, "U", True),      # DONE t 20.00, 9.77e-3 (overall 1.17e-2)
     (25, 0.60, "S", True),      # DONE t 20.00, 1.37e-3
     (20, 0.70, "S", True),      # DONE t 20.00, 1.71e-3
-    # batch 6 (jobs 6230193-97), 2026-11-24 check.sh: all DONE t 20.00, last-1 s C_L,rms
-    (30, 0.20, "S", True),     # DONE, 1 s 2.61e-4
-    (40, 0.35, "U", True),     # DONE, 1 s 1.79e-1
-    (40, 0.45, "U", True),     # DONE, 1 s 6.91e-3 (overall 6.75e-3), weak but flat
-    (40, 0.50, "S", True),     # DONE, 1 s 1.95e-3
-    (30, 0.60, "S", True),     # DONE, 1 s 3.18e-3 (last-5 s 5.58e-3, decaying)
-    # batch 7 + 0.70/25, 2026-11-24: all three died after 5 tries -> provisional / no verdict
-    (25, 0.70, "U", False),    # 6332895, t 10.90, 1 s 1.17e-2 (1.01e-2 @ 10.23), died IndexError
-    (45, 0.50, "U", False),    # 6332894, t 10.50, 1 s 2.05e-2 (1.45e-2 @ 9.50), died RuntimeError
-    (35, 0.20, None, False),   # 6332893, t  2.90 (start-up), died IndexError -> no verdict
+    # batch 6 (jobs 6230193-97), 2026-11-18 check.sh: RUNNING, t 8.8-10.0 s (~5 s after the
+    # t = 4 s release) -> all provisional; overall "UNSTABLE" = kick transient, use last 1 s
+    (30, 0.20, "S", False),    # t 10.04, 1 s 2.58e-3 (overall 6.6e-3), below thr.
+    (40, 0.35, "U", False),    # t  8.98, 1 s 8.13e-3 (overall 8.5e-3), not decaying
+    (40, 0.45, None, False),   # t  9.36, 1 s 5.14e-3 = on threshold, no verdict
+    (40, 0.50, "S", False),    # t  8.94, 1 s 3.43e-3 (overall 7.0e-3), below thr.
+    (30, 0.60, "U", False),    # t  8.76, 1 s 3.22e-2 (overall 7.4e-2), 6x thr.
+    (25, 0.70, None, False),   # 2026-11-18: still NOT in check.sh -> not submitted yet
     # local rigid h/D = 0.9: settled SHEDDING (C_L,rms 2.0e-2, St 0.133, t 69 s)
     (0.0, 0.90, "U", True),
 ]
@@ -162,36 +145,23 @@ STABLE_C, UNSTABLE_C = "#000000", "#9a9a9a"
 CM2 = ListedColormap([STABLE_C, UNSTABLE_C])
 N2 = BoundaryNorm([0, 1, 2], 2)
 
-# 2026-11-24b: the L/D = 3.5 circles (zorder 4, from the reference script) hid the
-# squares' stable/unstable colour.  Same convention as fig_stability_map_LD5_dots:
-# squares DY above the row, circles DY below, squares and dots smaller (s 120 -> 34, 40 -> 26) and on
-# top (zorder 4.5), so a circle of the row above cannot cover a square.
-DY, S5, S35 = 0.0125, 34, 26     # rows are 0.05 apart: 2 DY + marker sizes fit in one row
-for coll in ax.collections:
-    if coll.get_zorder() == 4:
-        off = np.array(coll.get_offsets(), dtype=float)
-        if off.size:
-            off[:, 1] -= DY
-            coll.set_offsets(off)
-            sz = coll.get_sizes()             # L/D = 3.5 dots s = 40 -> S35, rings 120 -> 3 S35
-            coll.set_sizes(np.where(sz > 60, 3 * S35, S35))
-# plot offset only: LD5 keeps the true h/D (read by the dots map and by paper Fig. 5)
-for u, h, st, final in [(u, h + DY, st, final) for u, h, st, final in LD5]:
+# L/D = 5 squares behind the L/D = 3.5 dots (dots: zorder 4, region fill: 0)
+for u, h, st, final in LD5:
     if st in ("S?", "U?"):
-        ax.scatter([u], [h], marker="s", s=S5, facecolors="none",
+        ax.scatter([u], [h], marker="s", s=120, facecolors="none",
                    edgecolors=STABLE_C if st == "S?" else UNSTABLE_C,
-                   linewidths=1.6, linestyles=(0, (1.5, 1)), zorder=4.5)
+                   linewidths=1.6, linestyles=(0, (1.5, 1)), zorder=3)
         continue
     if st is None:
-        ax.scatter([u], [h], marker="s", s=S5, facecolors="none", edgecolors="0.45",
-                   linewidths=0.8, linestyles=(0, (1, 1.2)), zorder=4.5)
+        ax.scatter([u], [h], marker="s", s=120, facecolors="none", edgecolors="0.45",
+                   linewidths=0.8, linestyles=(0, (1, 1.2)), zorder=3)
         continue
-    ax.scatter([u], [h], marker="s", s=S5, c=[0 if st == "S" else 1], cmap=CM2, norm=N2,
-               edgecolors=INK, linewidths=0.5, zorder=4.5)
+    ax.scatter([u], [h], marker="s", s=120, c=[0 if st == "S" else 1], cmap=CM2, norm=N2,
+               edgecolors=INK, linewidths=0.5, zorder=3)
     if not final:
-        ax.scatter([u], [h], marker="o", s=3 * S5, facecolors="none", edgecolors=INK,
-                   linewidths=0.7, linestyles=(0, (2, 1.5)), zorder=4.5)
-ax.text(103, 1.0, "squares (above each row): L/D = 5,  circles (below): L/D = 3.5",
+        ax.scatter([u], [h], marker="o", s=330, facecolors="none", edgecolors=INK,
+                   linewidths=0.7, linestyles=(0, (2, 1.5)), zorder=3)
+ax.text(103, 1.0, "circles: L/D = 3.5,  squares: L/D = 5",
         ha="right", va="top", fontsize=0.75 * FS)
 
 from matplotlib.lines import Line2D
@@ -199,21 +169,17 @@ from matplotlib.patches import Patch
 leg = [Line2D([], [], color=RED35, lw=1.8, label="L/D = 3.5 boundary"),
        Line2D([], [], color=INK, lw=1.4, ls=(0, (4, 2.5)),
               label="L/D = 5 boundary (solid: bracketed; dashed: hypothetical)"),
-       Line2D([], [], ls="none", marker="s", ms=7, mfc=STABLE_C, mec=INK, mew=0.5,
-              label="L/D = 5 stable"),
-       Line2D([], [], ls="none", marker="s", ms=7, mfc=UNSTABLE_C, mec=INK, mew=0.5,
-              label="L/D = 5 unstable"),
        Patch(fc=C_BOTH, ec="none", label="stable for both (overlap)"),
        Patch(fc=C_35, ec="none", label="stable for L/D = 3.5 only"),
        Patch(fc=C_5, ec="none", label="stable for L/D = 5 only"),
        Line2D([], [], ls="none", marker="o", ms=9, mfc="none", mec=INK, mew=0.7,
-              label="L/D = 5 provisional (run stopped before t = 20 s)"),
+              label="L/D = 5 provisional (still running, t < 20 s)"),
        Line2D([], [], ls="none", marker="s", ms=8, mfc="none", mec="0.45", mew=0.8,
-              label="L/D = 5 no verdict yet (to resubmit)")]
+              label="L/D = 5 queued / to submit (batch 6), no verdict yet")]
 # 2026-11-03: the two "early, leaning stable / unstable" entries are dropped; no run is early now
 # 2026-11-04: the 'no verdict' entry is listed only if some point has no verdict
 if not any(st is None for _, _, st, _ in LD5):
-    leg = [l for l in leg if not l.get_label().startswith("L/D = 5 no verdict")]
+    leg = [l for l in leg if not l.get_label().startswith("L/D = 5 queued")]
 # 2026-11-08: the 'provisional' entry is listed only if some point is not final
 if all(final for _, _, st, final in LD5 if st is not None):
     leg = [l for l in leg if not l.get_label().startswith("L/D = 5 provisional")]

@@ -68,7 +68,7 @@ The repository contains everything needed to:
 | `02_cases/lsa_felics_v3/` | FELiCS inputs for each thickness and the conda environment used |
 | `03_stability_POD_PCA/` | DMD, wake POD, plate PCA/POD, and the Turek–Hron FSI2 validation |
 | `figures/` | The figure files of the paper and supplement **as submitted** (PNG; Fig. 1 also PDF), with the script that builds each one |
-| `04_figures/src/` | The builders of Figs. 1–6 (`publication/first_draft_figures_oct24/jfs_v2/make_fig?.py`), every script and small data file they read, and the scripts that extracted that data from the simulations |
+| `04_figures/src/` | The builders of Figs. 1–6 (`publication/paper_figures/final/make_fig?.py`), every script and small data file they read, and the scripts that extracted that data from the simulations |
 | `04_figures/LARGE_INPUT_DATA_MANIFEST.csv` | The 32 larger figure inputs (234 MB), deposited separately, with sha256 checksums |
 | `configure.py` | Rewrites the absolute paths in the scripts to the location of this repository |
 | `SOFTWARE.md`, `software_table.csv` | Every program and library used, with versions and licences |
@@ -173,13 +173,13 @@ pip install -r requirements_figures.txt
 # 2. point the scripts at this folder
 python3 configure.py
 # 3. build Figs. 1-6
-cd 04_figures/src/publication/first_draft_figures_oct24/jfs_v2
+cd 04_figures/src/publication/paper_figures/final
 for i in 1 2 3 4 5 6; do python3 make_fig$i.py; done
 ```
 
 `configure.py --undo` restores the original paths. `configure.py --raw-data DIR` also maps the paths of the raw simulation output, which the extraction scripts need.
 
-Outputs: Fig. 1 is written to `04_figures/src/publication/first_draft_figures_oct24/`, Figs. 2–6 to `jfs_v2/`.
+Outputs: Fig. 1 is written to `04_figures/src/publication/paper_figures/`, Figs. 2–6 to `final/`.
 
 **Supplementary figures** (from the repository root)
 
@@ -189,7 +189,7 @@ python3 plot_validation.py              # Turek–Hron FSI2 validation   -> vali
 python3 make_felics_onset_lsa_dmd.py    # LSA / DMD validation          -> fig_felics_onset_lsa_dmd.png
 ```
 
-**Check against the submitted manuscript** (2026-12-03, clean copy of this repository plus the Zenodo data):
+**Check against the submitted manuscript** (clean copy of this repository plus the Zenodo data):
 
 | Figure | Result |
 |---|---|

@@ -6,7 +6,7 @@
 | 2 | OpenFOAM (Foundation) | 11 | Fluid side of all flexible-plate FSI runs (coconut_foamRun = foamRun incompressibleFluid with Laplacian mesh motion); foamPostProcess vorticity; reconstructPar of FSI cases | GPL-3.0 | https://openfoam.org (apt: openfoam11) |
 | 3 | Kratos Multiphysics | 10.4.0 | Structural FEM of the plate: total-Lagrangian quads, St Venant-Kirchhoff, Newmark/Bossak, Newton-Raphson (Sec. 2.1.2) | BSD-4 | pip install KratosMultiphysics==10.4.0 |
 | 4 | KratosStructuralMechanicsApplication / KratosLinearSolversApplication | 10.4.0 | Elements/constitutive laws and linear solvers used by Kratos | BSD-4 | pip |
-| 5 | CoCoNuT (pyfsi) | master commit 0282dd1 (2025-08-07) + local patches in 01_solvers | Partitioned FSI coupling: IQN-ILS (q = 10, omega0 = 0.01), mapping, OpenFOAM-11 and Kratos-10.4 wrappers | GPL-3.0 | https://github.com/pyfsi/coconut |
+| 5 | CoCoNuT (pyfsi) | master commit 0282dd1 + local patches in 01_solvers | Partitioned FSI coupling: IQN-ILS (q = 10, omega0 = 0.01), mapping, OpenFOAM-11 and Kratos-10.4 wrappers | GPL-3.0 | https://github.com/pyfsi/coconut |
 | 6 | coconut_foamRun | in CoCoNuT tree, compiled with OpenFOAM 11 wmake | OpenFOAM-11 solver driven by CoCoNuT | GPL-3.0 | 01_solvers/coconut/coupling_components/solver_wrappers/openfoam/v11/coconut_foamRun |
 | 7 | stabilityFoam (in-house) | this archive; based on Kant et al. (2022), OpenFOAM v2406 | Linearised N-S time stepper about a frozen base flow (Sec. 3.2), source of the DMD snapshots | GPL-3.0 | 01_solvers/stabilityFoam |
 | 8 | FELiCS | v3.0.0 (commit 98340943) | Global linear stability eigenvalues/eigenmodes about the base and mean flows (Sec. 5.4, Fig. 4) | GPL-3.0 | https://gitlab.com/felics-group/FELiCS |

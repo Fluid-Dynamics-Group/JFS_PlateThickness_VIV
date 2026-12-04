@@ -141,29 +141,3 @@ usual caveat that per-run drag and lift come from `case_results.pickle`
 
 Requires OpenFOAM Foundation v11 (`/opt/openfoam11`); the ESI v2406 that is in
 `$PATH` by default is not what these cases target.
-
-## Run status
-
-Launched 2026-08-12 11:43 (detached via `setsid nohup`, survives logout):
-
-| level | subdomains | driver PID file | log |
-|-------|-----------:|-----------------|-----|
-| L1_base    | 6 | `L1_base/.driver_pid`    | `L1_base/run_L1_base_*.log` |
-| L2_refined | 6 | `L2_refined/.driver_pid` | `L2_refined/run_L2_refined_*.log` |
-| L3_double_refined | 8 | — | not launched (held for later) |
-
-Each has a `purge_postprocessing.sh` watcher guarding its driver PID — required
-here because the data disk sits at 98% and the per-timestep
-`postProcessing/coconut_*/surface/<time>/` directories otherwise thrash the
-filesystem until the run crawls.
-
-To check progress:
-
-```bash
-tail -f L1_base/run_L1_base_*.log
-kill -0 $(cat L1_base/.driver_pid) && echo alive
-```
-
-To stop a run cleanly: kill the purge watcher, `kill -TERM` the driver PID, then
-kill the orphaned `mpirun`/Kratos children **by explicit PID** — never a `pkill`
-pattern (`foamRun -parallel` substring-matches `coconut_foamRun -parallel`).

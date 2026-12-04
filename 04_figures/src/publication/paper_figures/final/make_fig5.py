@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-# NOTE (2026-12-03): this later version adds the five L/D = 5 runs of batch 6 (h/D, U_p*) = (0.20, 30), (0.35, 40), (0.45, 40), (0.50, 40), (0.60, 30). The figure in the paper is made by make_fig5.py.
 """Fig. 5 (draft fig5_stability_flex), revised for JFS.
 
 Same sources, executed up to their drawing code exactly as the draft script
-did, so (a) is the NEWEST map (pronghorn_boundary/make_stability_map_onoff.py,
-2026-10-30) and (b) is the h/D = 0.3 summary.  Changes asked for:
+did, so (a) is the L/D = 3.5 map (pronghorn_boundary/make_stability_map_onoff.py)
+and (b) is the h/D = 0.3 summary.  Changes asked for:
   * (a) the newest map; no black threshold tick on the colour bar;
   * (b) non-dimensional labels: A_y/D (tip amplitude), fD/U_inf;
   * (c)-(e) curves coloured by h/D on rainbow, as in Figs 3 and 4 (the
@@ -29,7 +28,7 @@ from matplotlib.lines import Line2D
 
 import jfs_style as js
 
-DRAFT = "/home/iman/publication/first_draft_figures_oct24"
+DRAFT = "/home/iman/publication/paper_figures"
 MAP_SRC = ("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
            "make_stability_map_onoff.py")
 FLEX_SRC = "/home/iman/publication/flexible_final/make_summary_figure.py"
@@ -47,24 +46,20 @@ def load(path, stop):
 
 
 MAP = load(MAP_SRC, "fig, ax = plt.subplots(")
-# 2026-11-09: (a) also shows the L/D = 5 map, drawn exactly like the L/D = 3.5
+# (a) also shows the L/D = 5 map, drawn exactly like the L/D = 3.5
 # one.  Runs + verdicts (LD5) and boundary (ONSET5) from the L/D = 5 map script,
 # run up to where it starts drawing its own squares (its figure is closed,
 # never saved); colour = last-1 s C_L,rms of each run (stability.txt), the value
 # the verdicts are called on -- as in make_stability_map_compare.py.
 LD_DIR = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary_LD"
-# 2026-11-19: verdicts/boundary from the CURRENT builder (local; the HDD copy is
-# the 11-08 version -- HDD full).  Only final runs are drawn (batch 6 running).
+# Verdicts and boundary from the L/D = 5 map script. Only finished runs are drawn.
 LD5 = load("/home/iman/pronghorn_boundary_LD_build/map/make_stability_map_LD5.py",
            "STABLE_C, UNSTABLE_C =")
 # batch 5: records not pulled to the (full) HDD -> last-1 s C_L,rms from the
-# 2026-11-16 check.sh (t = 20.00 s), as entered in the builder
+# check.sh (t = 20.00 s), as entered in the map script
 CL5_CHECK = {(27.5, 0.20): 4.76e-4, (35, 0.35): 4.23e-4, (35, 0.45): 2.71e-4,
              (35, 0.50): 2.69e-4, (25, 0.55): 9.77e-3, (25, 0.60): 1.37e-3,
-             (20, 0.70): 1.71e-3,
-             # batch 6, 2026-11-24 check.sh (DONE t 20 s, not pulled yet)
-             (30, 0.20): 2.61e-4, (40, 0.35): 1.79e-1, (40, 0.45): 6.91e-3,
-             (40, 0.50): 1.95e-3, (30, 0.60): 3.18e-3}
+             (20, 0.70): 1.71e-3}
 plt.close("all")
 
 
