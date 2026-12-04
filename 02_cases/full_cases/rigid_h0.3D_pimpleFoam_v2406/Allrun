@@ -1,0 +1,13 @@
+#!/bin/bash
+# Rigid cylinder + splitter plate, h/D = 0.3, L/D = 3.5, Re = 151.5 (pimpleFoam, OpenFOAM v2406).
+# Usage:  source /usr/lib/openfoam/openfoam2406/etc/bashrc ; ./Allrun [n_ranks]
+# The mesh is included (constant/polyMesh/*.gz, read directly by OpenFOAM). It is the
+# output of `blockMesh` with system/blockMeshDict.
+set -e
+cd "$(dirname "$0")"
+N=${1:-$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)}
+foamDictionary -entry numberOfSubdomains -set "$N" system/decomposeParDict > /dev/null
+checkMesh                              > log.checkMesh 2>&1
+decomposePar -force                    > log.decomposePar 2>&1
+mpirun -np "$N" pimpleFoam -parallel   > log.pimpleFoam 2>&1
+reconstructPar                         > log.reconstructPar 2>&1

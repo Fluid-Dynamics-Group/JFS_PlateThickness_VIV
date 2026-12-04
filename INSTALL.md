@@ -48,7 +48,7 @@ reconstruct the CoCoNuT FSI cases (missing `boundaryProcAddressing`), so post-pr
 python3 -m venv ~/coconut_env && source ~/coconut_env/bin/activate
 pip install -r requirements_coconut.txt          # numpy scipy pandas matplotlib + Kratos 10.4.0
 export PYTHONPATH=$PWD/01_solvers:$PYTHONPATH    # parent folder of the `coconut` package
-export COCONUT_MACHINE=local                     # or 'container' (see solver_modules.py)
+export COCONUT_MACHINE=container                 # generic load commands; 'local' holds the authors' workstation paths
 python3 -c "import coconut, KratosMultiphysics.StructuralMechanicsApplication; print('ok')"
 ```
 
@@ -60,7 +60,9 @@ Local changes to CoCoNuT (full diff: `01_solvers/coconut_local_changes_vs_upstre
 * new Kratos 10.4 wrapper `kratos_structure/v104.py` (+ `run_kratos_structural_v104.py`). Upstream only has v94, and its version parser reads "10.4" as "1.";
 * `ibqn.py`: `scipy.sparse.linalg.gmres(tol=...)` changed to `rtol=...` (SciPy >= 1.14);
 * OpenFOAM wrapper: `&>` replaced by `> ... 2>&1` (`/bin/sh` = dash);
-* `solver_modules.py`: `local` and `container` load commands for OpenFOAM 11 + Kratos 10.4.
+* `solver_modules.py`: `local` (authors' workstation) and `container` (generic; also used in the HPC container)
+  load commands for OpenFOAM 11 + Kratos 10.4. With `container`, `COCONUT_FOAM_USER_DIR=<dir>` puts the
+  compiled `coconut_foamRun` in `<dir>/bin` instead of `~/OpenFOAM`.
 
 ### Alternative: the container used on the cluster
 

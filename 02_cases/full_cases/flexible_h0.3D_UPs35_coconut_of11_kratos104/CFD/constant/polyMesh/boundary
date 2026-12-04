@@ -1,0 +1,87 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  11
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+10
+(
+    front
+    {
+        type            empty;
+        inGroups        List<word> 1(empty);
+        nFaces          26109;
+        startFace       51689;
+    }
+    back
+    {
+        type            empty;
+        inGroups        List<word> 1(empty);
+        nFaces          26109;
+        startFace       77798;
+    }
+    inlet
+    {
+        type            patch;
+        nFaces          95;
+        startFace       103907;
+    }
+    outlet
+    {
+        type            patch;
+        nFaces          93;
+        startFace       104002;
+    }
+    top
+    {
+        type            patch;
+        nFaces          268;
+        startFace       104095;
+    }
+    bottom
+    {
+        type            patch;
+        nFaces          268;
+        startFace       104363;
+    }
+    plateTop
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          98;
+        startFace       104631;
+    }
+    plateEnd
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          5;
+        startFace       104729;
+    }
+    plateBottom
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          98;
+        startFace       104734;
+    }
+    cylinder
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          133;
+        startFace       104832;
+    }
+)
+
+// ************************************************************************* //

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Remove everything a run creates; keeps the case inputs and reference_results/.
+cd "$(dirname "$0")"
+rm -rf case_results*.pickle case_restart_*.pickle log.* \
+       CFD/processor* CFD/postProcessing CFD/log.* CFD/0/C CFD/0/Cc? CFD/[1-9]* CFD/0.[0-9]* \
+       CSM/VTK_Output CSM/Structure__restart_files CSM/kratos.log CSM/*.log CSM/__pycache__

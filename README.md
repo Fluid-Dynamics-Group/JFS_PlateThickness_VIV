@@ -61,6 +61,7 @@ The repository contains everything needed to:
 | `01_solvers/coconut_local_changes_vs_upstream_0282dd1.patch` | Every change made to upstream CoCoNuT (commit `0282dd1`) |
 | `01_solvers/stabilityFoam/` | Linearised Navier–Stokes solver (OpenFOAM v2406) |
 | `01_solvers/container/` | Singularity/Apptainer recipe used on the HPC cluster (Ubuntu 24.04 + OpenFOAM 11 + Kratos 10.4) |
+| `02_cases/full_cases/` | **Two complete, ready-to-run cases** with mesh and reference results: rigid plate h/D = 0.3 (OpenFOAM v2406) and flexible plate h/D = 0.3, U<sub>p</sub>* = 35 (CoCoNuT + OpenFOAM 11 + Kratos 10.4) |
 | `02_cases/rigid_pimpleFoam_v2406/` | Rigid plates, h/D = 0.1 … 0.9, 0.775 and 1 (input files, `Allrun`) |
 | `02_cases/fsi_coconut_of11_kratos104/` | Flexible plates: the U<sub>p</sub>* sweep at h/D = 0.3, the h/D sweep, the M1–M3 mesh study, and the generators of the L/D = 3.5 and 5 stability maps |
 | `02_cases/lsa_stabilityFoam_v2406/` | Base-flow and `stabilityFoam` cases (h/D = 1 and bare cylinder) |
@@ -139,7 +140,7 @@ sudo apt-get update && sudo apt-get install -y openfoam11
 python3 -m venv ~/coconut_env && source ~/coconut_env/bin/activate
 pip install -r requirements_coconut.txt
 export PYTHONPATH=$PWD/01_solvers:$PYTHONPATH
-export COCONUT_MACHINE=local
+export COCONUT_MACHINE=container
 python3 -c "import coconut, KratosMultiphysics.StructuralMechanicsApplication; print('ok')"
 ```
 
@@ -199,6 +200,21 @@ python3 make_felics_onset_lsa_dmd.py    # LSA / DMD validation          -> fig_f
 [`FIGURES.md`](FIGURES.md) lists, for each panel, the script, the data it reads and the script that produced that data.
 
 ### Re-run the simulations
+
+The quickest start is the two complete cases in [`02_cases/full_cases/`](02_cases/full_cases/README.md):
+
+```bash
+# rigid plate, h/D = 0.3 (OpenFOAM v2406)
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd 02_cases/full_cases/rigid_h0.3D_pimpleFoam_v2406 && ./Allrun 24
+
+# flexible plate, h/D = 0.3, U_p* = 35 (new shell: OpenFOAM 11 + Kratos 10.4 + CoCoNuT)
+source /opt/openfoam11/etc/bashrc && source ~/coconut_env/bin/activate
+export PYTHONPATH=$PWD/01_solvers:$PYTHONPATH COCONUT_MACHINE=container
+cd 02_cases/full_cases/flexible_h0.3D_UPs35_coconut_of11_kratos104 && ./Allrun
+```
+
+Each folder has the reference results of the original run to compare with. Every other case:
 
 | Case | Command |
 |---|---|

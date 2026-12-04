@@ -1,0 +1,13 @@
+#!/bin/bash
+# Flexible splitter plate, h/D = 0.3, U_p* = 35, L/D = 3.5, Re = 150.
+# CoCoNuT (IQN-ILS) coupling OpenFOAM 11 (coconut_foamRun, 6 ranks) and Kratos 10.4.
+# Usage (see INSTALL.md, steps 4-5):
+#   source /opt/openfoam11/etc/bashrc
+#   source ~/coconut_env/bin/activate
+#   export PYTHONPATH=<repository>/01_solvers:$PYTHONPATH COCONUT_MACHINE=local
+#   ./Allrun
+# 200 000 steps of 1e-4 s (20 s); about 4.4 days on 7 cores.
+cd "$(dirname "$0")"
+# CoCoNuT reads the mesh files itself, so unpack the compressed mesh first
+for f in CFD/constant/polyMesh/*.gz; do [ -e "$f" ] && gunzip -f "$f"; done
+python3 run_simulation.py > log.coconut 2>&1

@@ -13,3 +13,15 @@ template the cases were cloned from and are not used by `Allrun`.
 Missing here: the bare cylinder and the "thin" (h/D -> 0) runs, whose original folders
 are on an archive disk; their post-processed fields are in the figure-data deposit
 (`fields/rigid_cyl.npz`, `fields/rigid_thin.npz`).
+
+**Wall boundary condition.** The paper (Sec. 2) uses slip top and bottom walls. The `0/U` files
+in these folders are the initial files of the runs and have **no-slip** top and bottom walls. The
+h/D = 0.3 run was switched to slip at t = 13.1 s and ran with slip to t = 120 s (verified from its
+time folders). To run with the paper's conditions from the start, set slip in `0/U`:
+
+```bash
+foamDictionary -entry boundaryField/top/type    -set slip 0/U
+foamDictionary -entry boundaryField/bottom/type -set slip 0/U
+```
+
+`../full_cases/rigid_h0.3D_pimpleFoam_v2406` already uses slip walls and includes the mesh.
