@@ -1,7 +1,7 @@
 {
   "settings": {
-    "timestep_start": 182000,
-    "number_of_timesteps": 218000,
+    "timestep_start": 0,
+    "number_of_timesteps": 400000,
     "delta_t": 0.0001,
     "save_restart": 1000
   },
@@ -34,14 +34,14 @@
           {
             "type": "convergence_criteria.relative_norm",
             "settings": {
-              "tolerance": 1e-4,
+              "tolerance": 0.0001,
               "order": 2
             }
           },
           {
             "type": "convergence_criteria.absolute_norm",
             "settings": {
-              "tolerance": 1e-7,
+              "tolerance": 1e-07,
               "order": 2
             }
           }

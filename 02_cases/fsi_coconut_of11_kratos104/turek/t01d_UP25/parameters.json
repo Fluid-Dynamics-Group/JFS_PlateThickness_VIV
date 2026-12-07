@@ -1,7 +1,7 @@
 {
   "settings": {
-    "timestep_start": 17500,
-    "number_of_timesteps": 32000,
+    "timestep_start": 0,
+    "number_of_timesteps": 49500,
     "delta_t": 0.0005,
     "save_restart": 500
   },
