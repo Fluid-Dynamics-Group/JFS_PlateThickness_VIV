@@ -49,6 +49,10 @@ noise without touching the signal.
 Outputs, one per case, into series/:  t, u_x, u_y, C_D, C_L  (npz)
 plus flexible_summary.csv with the windowed statistics.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import glob
 import os
 import re
@@ -61,7 +65,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "series")
 os.makedirs(OUT, exist_ok=True)
 
-TUREK = "/media/iman/data/coconut/examples/turek"
+TUREK = P("/media/iman/data/coconut/examples/turek")
 from drives import UP30 as UP30_DIR, UP90 as UP90_DIR   # noqa: E402
 RR = os.path.join(TUREK, "revised_reynolds")
 

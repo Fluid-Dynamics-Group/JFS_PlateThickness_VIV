@@ -26,6 +26,10 @@ Every row spans the same width: the panel grid's outer frames sit on the
 left-most and right-most ink of the bottom row.  Type: STIX 17 pt on a
 13.22 in canvas, as Figs 1 and 2 -- place at width=\\textwidth.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import numpy as np
 from PIL import Image
 import matplotlib
@@ -37,7 +41,7 @@ import make_fig3_bubbles_crit as v1      # rcParams (STIX 17 pt), wg, fc
 
 HERE = v1.HERE
 OUT = f"{HERE}/fig3_bubbles_circulation"
-SRC = "/home/iman/publication/fig3_panels_a-i_source_tecplot.jpg"
+SRC = P("/home/iman/publication/fig3_panels_a-i_source_tecplot.jpg")
 PT, FIG_W = v1.PT, v1.FIG_W
 SHADE = v1.fc.SHADE
 

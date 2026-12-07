@@ -17,6 +17,10 @@ already holds its whole record -- UP30 there runs to 40 s.
 The histories are thinned to DT_OUT: the fastest response is 1.7 Hz, so 1 ms is
 still ~600 points per cycle and keeps the files small.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 
 import numpy as np
@@ -24,7 +28,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "histories")
 SER = os.path.join(HERE, "series")
-TUREK = "/media/iman/data/coconut/examples/turek"
+TUREK = P("/media/iman/data/coconut/examples/turek")
 DT_OUT = 1e-3
 
 CSV = {

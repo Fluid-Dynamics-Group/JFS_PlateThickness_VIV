@@ -19,6 +19,10 @@ fluctuation energy (so only physically meaningful modes enter DMD; the
 saturated limit-cycle cases are essentially rank 2, the transient 0.775D
 case is much richer).
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os, glob
 import numpy as np
@@ -27,26 +31,26 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import fluidfoam
 
-OUT_ROOT     = "/home/iman/POD_real_velocity"
+OUT_ROOT     = P("/home/iman/POD_real_velocity")
 ENERGY_KEEP  = 0.9999      # SVD energy fraction retained before DMD
 SV_FLOOR     = 1e-8        # ignore singular values below this (relative)
 TARGET_SNAPS = 250
 
 CASES = [
     dict(tag="0.2D_simplefoam",
-         path="/media/iman/Expansion2/ubuntu_system/0.2D_simplefoam",
+         path=P("/media/iman/Expansion2/ubuntu_system/0.2D_simplefoam"),
          dt=0.025, use_times_file=True,
          marker="s", color="tab:red"),
     dict(tag="0.1D_base_flow",
-         path="/media/iman/data/stability_analysis/simpleFoam_base_flow_0.1D",
+         path=P("/media/iman/data/stability_analysis/simpleFoam_base_flow_0.1D"),
          dt=0.025, use_times_file=True,
          marker="o", color="tab:blue"),
     dict(tag="0.3D_simpleFoam",
-         path="/media/iman/data/stability_analysis/0.3D_simpleFoam",
+         path=P("/media/iman/data/stability_analysis/0.3D_simpleFoam"),
          dt=0.025, use_times_file=False,
          marker="^", color="tab:purple"),
     dict(tag="0.775D_stability",
-         path="/media/iman/Expansion2/ubuntu_system/0.775D_stability",
+         path=P("/media/iman/Expansion2/ubuntu_system/0.775D_stability"),
          dt=0.005, use_times_file=False,
          marker="D", color="tab:green"),
 ]

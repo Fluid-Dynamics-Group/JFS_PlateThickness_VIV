@@ -18,6 +18,10 @@ statistics M) are exactly the ones those figures plot.  Only the canvas and
 the type change: STIX 17 pt on a 13.22 in canvas, as Figs 1-4 -- place at
 width=\\textwidth.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import csv
 import os
 
@@ -28,9 +32,9 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "fig5_stability_flex")
-MAP_SRC = ("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
-           "make_stability_map_onoff.py")
-FLEX_SRC = "/home/iman/publication/flexible_final/make_summary_figure.py"
+MAP_SRC = (P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
+           "make_stability_map_onoff.py"))
+FLEX_SRC = P("/home/iman/publication/flexible_final/make_summary_figure.py")
 PT = 17.0
 FIG_W = 13.22
 

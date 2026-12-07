@@ -27,6 +27,10 @@ vector `displacement`. The single-cell-thick 2-D extrusion duplicates every
 point. Geometry (root/tip/thickness) is derived from the data, so the same
 script works for any thickness / stiffness variant.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os
 import sys
@@ -38,7 +42,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, '/media/iman/data/coconut')
+sys.path.insert(0, P('/media/iman/data/coconut'))
 from coconut.examples.post_processing.post_processing import PostProcess
 
 INTERFACE   = 'interface_x'

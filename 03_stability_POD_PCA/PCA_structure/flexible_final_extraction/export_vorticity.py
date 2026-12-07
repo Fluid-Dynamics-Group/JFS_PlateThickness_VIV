@@ -26,6 +26,10 @@ read from shapes/<tag>.npz and snapped to the nearest written time directory.
 For the cases that never leave the suppressed state the tip trace is flat and
 the instant is effectively arbitrary, which is fine: so is their wake.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import sys
 
@@ -36,7 +40,7 @@ from paraview.numpy_support import vtk_to_numpy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "vort")
-TUREK = "/media/iman/data/coconut/examples/turek"
+TUREK = P("/media/iman/data/coconut/examples/turek")
 # UP5 and UP15 ran on (and were stopped on 2026-09-22 from) the Expansion3 disk;
 # the copies under TUREK are stale at t ~ 37 s.
 from drives import EXP as EXP3, UP30 as UP30_DIR, UP90_FIELDS as UP90_DIR   # noqa: E402

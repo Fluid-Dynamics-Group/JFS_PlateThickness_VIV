@@ -23,6 +23,10 @@ sweep.log) with zero growth, plus the base-flow branch of the thickness study.
 
 Usage:  python make_cases.py [thin t0.1D ...]      (default: all five)
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import json
 import os
 import sys
@@ -37,7 +41,7 @@ import splitter_mesh                                    # noqa: E402
 import make_mean_flow_case as cyl                       # noqa: E402  write_json
 from make_cases import BOUNDARY_CONDITIONS_MODAL, felics_settings   # noqa: E402
 
-DNS = "/media/iman/Expansion2/thickness_meanflow_sweep"
+DNS = P("/media/iman/Expansion2/thickness_meanflow_sweep")
 D = 0.1
 NU = 0.00066
 REYNOLDS = 1.0 * D / NU                                 # 151.5

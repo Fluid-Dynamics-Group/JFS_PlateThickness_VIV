@@ -22,6 +22,10 @@ Outputs
     FIG_mode1_lobe_positions.pdf/.png   lobe/zero-crossing locations vs t/D
     mode1_lobe_positions.txt            the same numbers as text
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os
 import numpy as np
@@ -32,7 +36,7 @@ from matplotlib.patches import Circle, Rectangle
 from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter, maximum_filter1d
 
-ROOT = "/home/iman/POD_real_velocity"
+ROOT = P("/home/iman/POD_real_velocity")
 
 # ---- geometry in mesh units (measured from the meshes, see module docstring) #
 CX, CY, D = 0.2, 0.2, 0.1

@@ -23,6 +23,10 @@ LSA is linearised about (/media/iman/Expansion/thickness_meanflow_sweep, and
 
 Type: STIX 17 pt on a 13.22 in canvas, as Figs 1-3 -- place at width=\\textwidth.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import csv
 import math
 import os
@@ -35,9 +39,9 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import AutoMinorLocator, MultipleLocator
 
-TA = "/home/iman/FELICS/FELiCS/workDir/thickness_analysis"
+TA = P("/home/iman/FELICS/FELiCS/workDir/thickness_analysis")
 sys.path.insert(0, os.path.join(TA, "tools"))
-sys.path.insert(0, "/home/iman/publication/validation/fsi2")
+sys.path.insert(0, P("/home/iman/publication/validation/fsi2"))
 import plot_mode1_frequency_vs_growthrate as f9        # noqa: E402  (a)
 import plot_leading_mode_vs_thickness as lm            # noqa: E402  LSA base
 import plot_leading_mode_lsa_dns_dmd as f10            # noqa: E402  DMD base

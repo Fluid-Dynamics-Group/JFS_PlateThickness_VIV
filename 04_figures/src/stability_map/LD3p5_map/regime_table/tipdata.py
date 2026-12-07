@@ -1,11 +1,15 @@
 """Tip (x, y) histories of the pronghorn_boundary cases + a Connell & Yue (2007) style regime tag."""
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os, glob
 import numpy as np
 from scipy.signal import find_peaks
 
 D = 0.1
-PBH = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary"
-SEARCH = [f"{PBH}/cases", f"{PBH}/new_cases_done", f"{PBH}/cluster_logs", "/media/iman/data/local_runs"] + \
+PBH = P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary")
+SEARCH = [f"{PBH}/cases", f"{PBH}/new_cases_done", f"{PBH}/cluster_logs", P("/media/iman/data/local_runs")] + \
          sorted(glob.glob(f"{PBH}/tip_logs_*"))
 T_REL = 4.0                      # the 1 mm kick is released at t = 4 s
 

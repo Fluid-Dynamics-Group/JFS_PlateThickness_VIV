@@ -21,6 +21,10 @@ C_p,rms.
 Type: STIXGeneral 17 pt on a 13.22 in canvas, as Fig. 2 (~8.4 pt printed at
 \\textwidth = 6.5 in).
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import sys
 import numpy as np
@@ -32,9 +36,9 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import AutoMinorLocator, MultipleLocator
 
 os.environ["CP_SET"] = "slip"
-sys.path.insert(0, "/home/iman/publication")
-sys.path.insert(0, "/home/iman/publication/bubble_streams_final")
-sys.path.insert(0, "/home/iman/publication/results_section")
+sys.path.insert(0, P("/home/iman/publication"))
+sys.path.insert(0, P("/home/iman/publication/bubble_streams_final"))
+sys.path.insert(0, P("/home/iman/publication/results_section"))
 _argv = sys.argv
 sys.argv = [_argv[0], "--noylabels", "--nokey"]
 import make_wake_grid as wg                            # noqa: E402

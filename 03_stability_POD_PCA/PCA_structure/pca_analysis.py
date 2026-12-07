@@ -36,8 +36,7 @@ N_MODE_PLOT = 4
 # exFAT results drive costs hundreds of MB for nothing.  The FULL sigma/energy/
 # relE/cumE spectra are always kept.
 N_KEEP = int(CFG.get('keep_modes', 25))
-CACHE = os.environ.get('PCA_CACHE_DIR') or CFG.get(
-    'beam_cache_dir', os.path.join(HERE, 'cache'))
+CACHE = os.environ.get('PCA_CACHE_DIR') or os.path.join(HERE, CFG.get('beam_cache_dir', 'cache'))
 
 # See extract_beam_field.py: the output tree is on exFAT, where many small
 # writes are pathologically slow, so files are staged on local disk first.

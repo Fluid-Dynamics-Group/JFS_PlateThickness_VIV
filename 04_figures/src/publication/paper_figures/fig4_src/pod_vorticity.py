@@ -11,12 +11,16 @@ strongest omega in the upper near wake is negative (clockwise, as the upper
 shear layer of the DNS fields).  Each field is scaled by its own max |omega|
 inside the plotted window.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import numpy as np
 from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter
 
-ROOT = "/home/iman/POD_real_velocity"
+ROOT = P("/home/iman/POD_real_velocity")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 CX, CY, D = 0.2, 0.2, 0.1
 XLIM, YLIM = (-0.7, 18.6), (-2.0, 2.0)          # the window of Fig. 2

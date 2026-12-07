@@ -8,13 +8,17 @@ re-read.  Regenerates:
 Run dmd_all_cases.py first (it writes the .npy spectra); then this for quick
 restyling.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os, re
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT_ROOT = "/home/iman/POD_real_velocity"
+OUT_ROOT = P("/home/iman/POD_real_velocity")
 TAGS = ["0.1D_base_flow", "0.2D_simplefoam", "0.3D_simpleFoam", "0.4D_simplefoam",
         "0.5D_simplefoam", "0.6D_simpleFoam", "0.7D", "0.775D_stability",
         "thin_stability"]

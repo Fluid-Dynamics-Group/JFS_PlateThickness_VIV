@@ -12,16 +12,20 @@ JPEG noise).  Everything else -- the S diamond, the caption box, the omega_z
 key, the outline, the streamlines -- is the published pixels.
 Writes thin_panel_nolabels.png (1851 x 748, the source panel's size).
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-sys.path.insert(0, "/home/iman/publication/bubble_streams_final")
+sys.path.insert(0, P("/home/iman/publication/bubble_streams_final"))
 sys.argv = [sys.argv[0], "--noylabels", "--nokey"]
 import make_wake_grid as w                                  # noqa: E402
 
-SRC = "/home/iman/publication/fig3_panels_a-i_source_tecplot.jpg"
+SRC = P("/home/iman/publication/fig3_panels_a-i_source_tecplot.jpg")
 BOX = (9, 1180, 1860, 1928)                  # the thin panel in the source
 CX, DPX, CY = 154.5, 232.0, 373.5            # fitted frame (see docstring)
 # tags to remove, (x0, x1, y0, y1) in x/D, y/D
@@ -66,6 +70,6 @@ wgt = (np.linspace(0.0, 1.0, KY1 - KY0) ** 2)[:, None, None]
 out[KY0:KY1, X_EDGE:KX1] = (left[:, None, :]
                             + wgt * (below[None] - left[-1][None, None]))
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(
-    "/home/iman/publication/paper_figures/fig3_src/"
-    "thin_panel_nolabels.png")
+    P("/home/iman/publication/paper_figures/fig3_src/"
+    "thin_panel_nolabels.png"))
 print("written: thin_panel_nolabels.png")

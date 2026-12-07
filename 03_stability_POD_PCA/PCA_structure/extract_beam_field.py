@@ -19,6 +19,10 @@ the tip are shared with the End patch and are not repeated.
 Usage:  python3 extract_beam_field.py <tag> [<tag> ...]      (tags from cases.json)
         python3 extract_beam_field.py --all
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import json
 import os
 import pickle
@@ -32,8 +36,7 @@ CFG = json.load(open(os.path.join(HERE, 'cases.json')))
 # beam_field.npz is a few hundred MB per case and is pure intermediate data, so
 # it is kept on LOCAL disk: the results tree normally lives on an exFAT USB
 # drive that writes at ~150 kB/s.  Delete the cache to force a re-extraction.
-CACHE = os.environ.get('PCA_CACHE_DIR') or CFG.get(
-    'beam_cache_dir', os.path.join(HERE, 'cache'))
+CACHE = os.environ.get('PCA_CACHE_DIR') or os.path.join(HERE, CFG.get('beam_cache_dir', 'cache'))
 
 
 def beam_field_path(tag):
@@ -105,8 +108,8 @@ def build_ordering(itf):
 
 
 def extract(case, root, target_dt, outdir):
-    cdir = os.path.join(root, case['dir'])
-    ppath = os.path.join(cdir, case['pickle'])
+    cdir = P(os.path.join(root, case['dir']))      # cases.json keeps the workstation paths
+    ppath = P(os.path.join(cdir, case['pickle'])) if os.path.isabs(case['pickle']) else os.path.join(cdir, case['pickle'])
     print(f"[{case['tag']}] loading {ppath} "
           f"({os.path.getsize(ppath) / 1e9:.2f} GB) ...", flush=True)
     with open(ppath, 'rb') as f:

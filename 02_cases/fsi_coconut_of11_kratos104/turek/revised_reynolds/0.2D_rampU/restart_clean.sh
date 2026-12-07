@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PY=/media/iman/data/coconut_env/bin/python3
+PY=${PY:-python3}                     # Python with Kratos 10.4 + CoCoNuT (INSTALL.md)
 GO=0
 [[ "${1:-}" == "--go" ]] && GO=1
 

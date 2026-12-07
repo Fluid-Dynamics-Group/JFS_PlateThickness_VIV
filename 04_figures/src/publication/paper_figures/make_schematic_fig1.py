@@ -20,6 +20,10 @@ Revision -- requested changes to the `-1_wide` figure
    indicator inside the top-left corner of the domain.
 5. The label C(0.2, 0.2) is removed.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -145,6 +149,6 @@ ax.set_aspect("equal")
 ax.axis("off")
 fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
 for ext in ("png", "pdf"):
-    out = f"/home/iman/publication/paper_figures/schematic_fig1_slip.{ext}"
+    out = f"{P('/home/iman/publication/paper_figures')}/schematic_fig1_slip.{ext}"
     fig.savefig(out, dpi=600, bbox_inches="tight", facecolor="white")
     print("saved:", out)

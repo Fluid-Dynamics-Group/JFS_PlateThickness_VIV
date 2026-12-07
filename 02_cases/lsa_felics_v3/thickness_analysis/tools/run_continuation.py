@@ -13,6 +13,10 @@ Usage
 -----
 ``python run_continuation.py [--force] [--from <caseName>] [--only <caseName> ...]``
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 # Standard libraries
 import argparse
@@ -26,7 +30,7 @@ import sys
 from make_cases import CASES, STUDY_DIRECTORY
 
 PYTHON_EXECUTABLE = sys.executable
-FELICS_MAIN = '/home/iman/FELICS/FELiCS/src/main.py'
+FELICS_MAIN = P('/home/iman/FELICS/FELiCS/src/main.py')
 
 
 def read_leading_eigenvalue(spectrumFilePath):

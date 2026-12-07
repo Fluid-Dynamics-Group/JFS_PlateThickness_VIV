@@ -43,6 +43,10 @@ Usage
 -----
 ``/usr/bin/python3 dmd_uniform_windows.py``  (fluidfoam is needed for 0.7 D)
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 # Standard libraries
 import csv
@@ -63,9 +67,9 @@ from dmd_late_window import (
 )
 from study_cases import STUDY_DIRECTORY
 
-POD_DIRECTORY = ('/media/iman/data/sorting_documentation_stability_analysis/'
-                 'rigid_case/POD_modes/POD_each_case')
-CASE_07D = '/media/iman/Expansion/ubuntu_system/0.7D'
+POD_DIRECTORY = (P('/media/iman/data/sorting_documentation_stability_analysis/'
+                 'rigid_case/POD_modes/POD_each_case'))
+CASE_07D = P('/media/iman/Expansion/ubuntu_system/0.7D')
 OUTPUT_DIRECTORY = os.path.join(STUDY_DIRECTORY, 'dmd_uniform_windows')
 OUTPUT_CSV = os.path.join(OUTPUT_DIRECTORY, 'dmd_uniform_windows.csv')
 

@@ -21,6 +21,10 @@ over the three force panels.  Changes asked for (and nothing else):
   * stable band 0.23 <= h/D <= 0.74 (was 0.249-0.735);
   * (j) y range 0.8-1.4.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
@@ -28,11 +32,11 @@ from matplotlib.patches import Rectangle
 
 import jfs_style as js
 
-sys.path.insert(0, "/home/iman/publication/results_section")
+sys.path.insert(0, P("/home/iman/publication/results_section"))
 import plot_force_coefficient_comparison as fc          # noqa: E402  data only
 js.apply()
 
-FIELDS = "/home/iman/publication/paper_figures/fields"
+FIELDS = P("/home/iman/publication/paper_figures/fields")
 COLUMNS = [("Unstable", [("cyl", None, "Bare cylinder"),
                          ("0.1D", 0.1, r"$h/D = 0.1$"),
                          ("0.2D", 0.2, r"$h/D = 0.2$")]),

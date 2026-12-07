@@ -15,14 +15,18 @@ Panels are relabelled column-major:
 The old fig2 letters are whited out and redrawn in STIXGeneral (the fig2 font,
 14.9 pt, matched from glyph widths).
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import numpy as np
 from PIL import Image
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = "/home/iman/publication/paper_figures"
-FIG2 = "/home/iman/publication/figures/fig1_panels_b-g_source_meshes_vorticity.png"
+HERE = P("/home/iman/publication/paper_figures")
+FIG2 = P("/home/iman/publication/figures/fig1_panels_b-g_source_meshes_vorticity.png")
 SCHEM = f"{HERE}/schematic_fig1_slip.png"
 DPI = 600
 LABEL_PT = 14.9          # fig2 panel-letter size (STIXGeneral)

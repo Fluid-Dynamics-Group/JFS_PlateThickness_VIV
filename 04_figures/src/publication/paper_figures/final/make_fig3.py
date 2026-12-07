@@ -17,6 +17,10 @@ Same layout and the same mean-flow bubble panels (crops of
   * (l) curves coloured by h/D on rainbow, with a colour bar carrying a black
     line and a coloured name for each case, instead of the 9-colour legend.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import sys
 import numpy as np
@@ -29,7 +33,7 @@ from matplotlib.ticker import MultipleLocator, AutoMinorLocator
 
 import jfs_style as js
 
-PUB = "/home/iman/publication"
+PUB = P("/home/iman/publication")
 DRAFT = f"{PUB}/paper_figures"
 sys.path.insert(0, DRAFT)
 sys.path.insert(0, PUB)

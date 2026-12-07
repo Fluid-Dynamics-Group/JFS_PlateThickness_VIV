@@ -8,14 +8,18 @@ x = 0.6 (x/D = 4).  Writes data/circ_field_0p1D.npz: x, y (in D), u, v, body
 mask, the stream function psi (integrated from the symmetry line, u = 0 in the
 body) and the vorticity.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import numpy as np
 import fluidfoam
 from scipy.interpolate import griddata
 
-CASE = "/media/iman/Expansion2/thickness_analysis/force_element/0.1D"
+CASE = P("/media/iman/Expansion2/thickness_analysis/force_element/0.1D")
 TIMES = [f"{30 + 0.1 * i:g}" for i in range(51)]   # t = 30 .. 35, as rms_final
 XC, YC, D, H = 0.2, 0.2, 0.1, 0.1
-OUT = "/home/iman/publication/paper_figures/data/circ_field_0p1D.npz"
+OUT = P("/home/iman/publication/paper_figures/data/circ_field_0p1D.npz")
 
 x, y, _ = fluidfoam.readmesh(CASE, verbose=False)
 # h/D = 0.1 sheds, so the mean flow is the average of the 51 snapshots over

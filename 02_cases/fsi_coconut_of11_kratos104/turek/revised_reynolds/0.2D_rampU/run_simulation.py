@@ -21,6 +21,10 @@ Before running:
 Usage:
     python3 run_simulation.py
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import sys
 import os
 import glob
@@ -29,7 +33,7 @@ import signal
 import time
 import json
 
-sys.path.insert(0, '/media/iman/data')
+sys.path.insert(0, P('/media/iman/data'))
 
 from coconut import analysis
 

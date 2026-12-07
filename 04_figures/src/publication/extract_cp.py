@@ -49,6 +49,10 @@ Arc-length coordinate s/D, matching the reference figure:
     so s_join/D = (pi - arcsin(t/D))/2 -- 1.567 (thin) down to 1.131 (0.775D).
     That is what s_join below computes, per case, from the fitted R and half_t.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import sys
 import glob
@@ -59,27 +63,27 @@ sys.path.insert(0, OUT)
 import foamreader as fr
 
 CASES = [
-    ("thin",   "/media/iman/Expansion/thickness_analysis/thickness_analysis/force_element/thin_RMS"),
-    ("cyl",    "/media/iman/Expansion3/ubuntu_system/cylinder_Re150"),
-    ("0.1D",   "/media/iman/Expansion/thickness_analysis/force_element/0.1D"),
-    ("0.2D",   "/media/iman/Expansion/thickness_analysis/force_element/0.2D"),
-    ("0.3D",   "/home/iman/thickness_analysis/New_anlysis_new_mesh/0.3D"),
-    ("0.4D",   "/home/iman/thickness_analysis/New_anlysis_new_mesh/0.4D"),
-    ("0.5D",   "/home/iman/thickness_analysis/New_anlysis_new_mesh/0.5D"),
-    ("0.6D",   "/home/iman/thickness_analysis/New_anlysis_new_mesh/0.6D"),
-    ("0.7D",   "/home/iman/thickness_analysis/New_anlysis_new_mesh/0.7D"),
-    ("0.775D", "/media/iman/Expansion3/ubuntu_system/0.775D"),
+    ("thin",   P("/media/iman/Expansion/thickness_analysis/thickness_analysis/force_element/thin_RMS")),
+    ("cyl",    P("/media/iman/Expansion3/ubuntu_system/cylinder_Re150")),
+    ("0.1D",   P("/media/iman/Expansion/thickness_analysis/force_element/0.1D")),
+    ("0.2D",   P("/media/iman/Expansion/thickness_analysis/force_element/0.2D")),
+    ("0.3D",   P("/home/iman/thickness_analysis/New_anlysis_new_mesh/0.3D")),
+    ("0.4D",   P("/home/iman/thickness_analysis/New_anlysis_new_mesh/0.4D")),
+    ("0.5D",   P("/home/iman/thickness_analysis/New_anlysis_new_mesh/0.5D")),
+    ("0.6D",   P("/home/iman/thickness_analysis/New_anlysis_new_mesh/0.6D")),
+    ("0.7D",   P("/home/iman/thickness_analysis/New_anlysis_new_mesh/0.7D")),
+    ("0.775D", P("/media/iman/Expansion3/ubuntu_system/0.775D")),
 ]
 
 # The three external drives are all labelled "Expansion", so which one mounts as
 # /media/iman/Expansion vs Expansion2 depends on plug-in order.  Resolve a
 # missing /media/iman/Expansion/... path against the other mount names.
 def _resolve(path):
-    if os.path.isdir(path) or not path.startswith("/media/iman/Expansion/"):
+    if os.path.isdir(path) or not path.startswith(P("/media/iman/Expansion/")):
         return path
-    rest = path[len("/media/iman/Expansion/"):]
+    rest = path[len(P("/media/iman/Expansion/")):]
     for m in ("Expansion1", "Expansion2"):
-        alt = os.path.join("/media/iman", m, rest)
+        alt = os.path.join(P("/media/iman"), m, rest)
         if os.path.isdir(alt):
             return alt
     return path
@@ -94,8 +98,8 @@ CASES = [(n, _resolve(p)) for n, p in CASES]
 CP_SET = os.environ.get("CP_SET", "")
 SUFFIX = "_slip" if CP_SET == "slip" else ""
 if CP_SET == "slip":
-    _E3 = "/media/iman/Expansion2/ubuntu_system/slip_wall_thickness"
-    _RUN = "/home/iman/slip_wall_thickness_runs"
+    _E3 = P("/media/iman/Expansion2/ubuntu_system/slip_wall_thickness")
+    _RUN = P("/home/iman/slip_wall_thickness_runs")
 
     def _slip(n):
         e = os.path.join(_E3, n)
@@ -106,7 +110,7 @@ if CP_SET == "slip":
              for n, _ in CASES]
     # 0.7D: reconstructPar failed on the full root disk; p and U for the last
     # window were reconstructed into a symlinked copy on /media/iman/data.
-    _R07 = "/media/iman/data/cp_slip_0.7D_recon"
+    _R07 = P("/media/iman/data/cp_slip_0.7D_recon")
     if os.path.isdir(os.path.join(_R07, "115")):
         CASES = [(n, _R07 if n == "0.7D" else p) for n, p in CASES]
 

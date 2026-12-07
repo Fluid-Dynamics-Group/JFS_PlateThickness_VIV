@@ -8,6 +8,10 @@ used here): pressure + viscous force of the whole body, C = 2F/(rho U^2 D b),
 at t = 4 s.  Where a case exists in more than one directory the longest record
 is used.  Output: data/boundary_loads.csv (read by make_fig5_stability_flex.py).
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import csv
 import glob
 import os
@@ -16,18 +20,18 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/home/iman/publication/flexible_final")
+sys.path.insert(0, P("/home/iman/publication/flexible_final"))
 import extract_flexible as ef                      # noqa: E402
 
-PB = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary"
+PB = P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary")
 ROWS = ("0p50", "0p60", "0p70", "0p775")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 found = {}
 DIRS = (glob.glob(f"{PB}/cases/h*_UP*") + glob.glob(f"{PB}/new_cases_done/h*_UP*")
         + glob.glob(f"{PB}/cluster_logs/h*_UP*")      # copies of the cluster runs
-        + ["/media/iman/data/local_runs/h0p70_UP10"]
-        + glob.glob("/home/iman/pb_forces/h*_UP*"))   # cluster finals, 2026-10-25
+        + [P("/media/iman/data/local_runs/h0p70_UP10")]
+        + glob.glob(P("/home/iman/pb_forces/h*_UP*")))   # cluster finals, 2026-10-25
 for d in sorted(DIRS):
     m = re.match(r"h(0p\d+)_UP(\d+(?:p\d+)?)(_local_rerun)?$", os.path.basename(d))
     if not m or m.group(1) not in ROWS or not os.path.isdir(d):

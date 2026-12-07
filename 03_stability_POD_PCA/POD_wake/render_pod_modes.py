@@ -5,6 +5,10 @@ Body is left white by masking the triangles that bridge the meshless body
 hole (longest-edge threshold).  Style matches the sample 'Dominant modes'
 column: seismic colormap, symmetric limits, no axes, 'Mode 1' + energy label.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import numpy as np
 import matplotlib
@@ -15,7 +19,7 @@ from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-ROOT = "/home/iman/POD_real_velocity"
+ROOT = P("/home/iman/POD_real_velocity")
 OUT  = os.path.join(ROOT, "_panels_mode")
 os.makedirs(OUT, exist_ok=True)
 

@@ -5,8 +5,8 @@
 # that St = 0.106 at Re = 150 is the continuation of the St = 0.1176 mode at
 # onset rather than a different branch.
 set -u
-STUDY=/home/iman/FELICS/FELiCS/workDir/thickness_analysis
-PY=/home/iman/miniforge3/envs/felics/bin/python
+STUDY=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis
+PY=${FELICS_PY:-python3}          # Python of the FELiCS conda env (INSTALL.md)
 
 for RE in 75 100 125; do
     CASE="$STUDY/cylinder_Re${RE}"
@@ -18,7 +18,7 @@ for RE in 75 100 125; do
     cd "$CASE/modal_analysis"
     ln -sf ../splitter_wake.msh .
     ln -sf ../base_flow_for_FELiCS.fel .
-    $PY /home/iman/FELICS/FELiCS/src/main.py -f modal.json > modal.log 2>&1 \
+    $PY ${FELICS_SRC:?set FELICS_SRC to <FELiCS clone>/src}/main.py -f modal.json > modal.log 2>&1 \
         && echo "  modal done $(date +%T)" \
         || echo "  MODAL FAILED - see cylinder_Re${RE}/modal_analysis/modal.log"
 done

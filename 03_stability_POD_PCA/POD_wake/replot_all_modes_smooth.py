@@ -17,6 +17,10 @@ For each case the existing <case>/modes/*.png are backed up to <case>/modes_raw/
 (only if that backup does not already exist), then overwritten with the
 smoothed versions.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os, glob
 import numpy as np
@@ -26,7 +30,7 @@ import matplotlib.pyplot as plt
 from scipy.interpolate import griddata
 from scipy.ndimage import gaussian_filter
 
-OUT_ROOT = "/home/iman/POD_real_velocity"
+OUT_ROOT = P("/home/iman/POD_real_velocity")
 
 # --- smoothing / plotting controls ---------------------------------------- #
 GRID_NX   = 1400     # regular-grid resolution in x

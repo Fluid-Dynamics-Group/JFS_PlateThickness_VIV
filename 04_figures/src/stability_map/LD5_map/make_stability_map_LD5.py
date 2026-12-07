@@ -17,6 +17,10 @@ Rigid column (U_p* = 0): ../rigid_LD (OpenFOAM, same blockMesh family), all
 L/D = 5 rigid runs h/D = 0.1 - 0.775 have a steady wake (C_L,rms ~ 1e-7).
 FSI runs: ../hpc_pronghorn_L_D/cases (copied 2026-11-01), tools/check_case.py.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import numpy as np
 import matplotlib as mpl
@@ -25,7 +29,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary/make_stability_map_onoff.py"  # 2026-11-10: rendered locally (HDD full)
+SRC = P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/make_stability_map_onoff.py")  # 2026-11-10: rendered locally (HDD full)
 
 # ---- the L/D = 3.5 figure itself: run the reference script up to its save loop
 os.environ.pop("MAP_PROJECTED", None)

@@ -15,6 +15,10 @@ D = 0.04 m, the plate series D = 0.1 m.  U_inf = 1 m/s in every case.
 
 Run with /usr/bin/python3 (fluidfoam).  Output: fields/rigid_<tag>.npz
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import re
 import sys
@@ -24,8 +28,8 @@ from scipy.spatial import Delaunay
 from scipy.interpolate import LinearNDInterpolator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-E2 = "/media/iman/Expansion2/thickness_analysis"
-E3 = "/media/iman/Expansion/ubuntu_system"
+E2 = P("/media/iman/Expansion2/thickness_analysis")
+E3 = P("/media/iman/Expansion/ubuntu_system")
 
 # tag -> (case, h/D (None = bare cylinder))
 CASES = {
@@ -39,7 +43,7 @@ CASES = {
     "0.6D":   (f"{E2}/thickness_analysis/force_element/0.6D", 0.6),
     "0.7D":   (f"{E3}/0.7D", 0.7),
     "0.775D": (f"{E3}/0.775D", 0.775),
-    "1.0D":   ("/media/iman/Expansion/full_cylinder_head", 1.0),
+    "1.0D":   (P("/media/iman/Expansion/full_cylinder_head"), 1.0),
 }
 U_INF = 1.0
 X_TIP = 4.0

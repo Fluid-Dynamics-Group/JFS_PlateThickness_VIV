@@ -20,6 +20,10 @@ and (b) is the h/D = 0.3 summary.  Changes asked for:
     record ends (regime_table "growing"), so a lower bound.  Runs without a
     tip record (0.35/30-35, 0.45/30, 0.55/20-25, 0.775) cannot be drawn.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import csv
 import os
 import numpy as np
@@ -28,13 +32,13 @@ from matplotlib.lines import Line2D
 
 import jfs_style as js
 
-DRAFT = "/home/iman/publication/paper_figures"
-MAP_SRC = ("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
-           "make_stability_map_onoff.py")
-FLEX_SRC = "/home/iman/publication/flexible_final/make_summary_figure.py"
-REGIME = ("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
-          "regime_table/regime_table.csv")
-SHAPES = "/home/iman/publication/flexible_final/shapes"
+DRAFT = P("/home/iman/publication/paper_figures")
+MAP_SRC = (P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
+           "make_stability_map_onoff.py"))
+FLEX_SRC = P("/home/iman/publication/flexible_final/make_summary_figure.py")
+REGIME = (P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/"
+          "regime_table/regime_table.csv"))
+SHAPES = P("/home/iman/publication/flexible_final/shapes")
 CD_EXTRA = {(0.2, 25.0): 0.0027354868500213607}     # 0.2D_rampU, see docstring
 
 
@@ -51,9 +55,9 @@ MAP = load(MAP_SRC, "fig, ax = plt.subplots(")
 # run up to where it starts drawing its own squares (its figure is closed,
 # never saved); colour = last-1 s C_L,rms of each run (stability.txt), the value
 # the verdicts are called on -- as in make_stability_map_compare.py.
-LD_DIR = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary_LD"
+LD_DIR = P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary_LD")
 # Verdicts and boundary from the L/D = 5 map script. Only finished runs are drawn.
-LD5 = load("/home/iman/pronghorn_boundary_LD_build/map/make_stability_map_LD5.py",
+LD5 = load(P("/home/iman/pronghorn_boundary_LD_build/map/make_stability_map_LD5.py"),
            "STABLE_C, UNSTABLE_C =")
 # batch 5: records not pulled to the (full) HDD -> last-1 s C_L,rms from the
 # check.sh (t = 20.00 s), as entered in the map script

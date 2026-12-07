@@ -7,12 +7,14 @@ in the various stages of the simulation.
 
 import os
 
-# Machine selection. Defaults to 'local'; inside the HPC Singularity container the
-# %environment sets COCONUT_MACHINE=container so the same repo works in both places.
-machine_name = os.environ.get('COCONUT_MACHINE', 'local')
+# Machine selection. Defaults to 'container': generic commands that work in the
+# Singularity/Apptainer container and on any machine with OpenFOAM 11 in /opt/openfoam11
+# (or set FOAM11_BASHRC) and Kratos 10.4 importable from the active Python.
+# 'local' holds the authors' workstation paths.
+machine_name = os.environ.get('COCONUT_MACHINE', 'container')
 
 solver_load_cmd_dict = {
-    # ── Self-contained Singularity container (Ubuntu 22.04, OpenFOAM-11 foundation,
+    # ── Self-contained Singularity container (Ubuntu 24.04, OpenFOAM-11 foundation,
     #    Kratos 10.4 via pip). Used on HPC (e.g. UNR Pronghorn). Kratos is already on
     #    PYTHONPATH from the wheel, so only OpenFOAM needs sourcing here. ──────────
     'container': {
@@ -22,7 +24,7 @@ solver_load_cmd_dict = {
         # COCONUT_FOAM_USER_DIR (set by the job scripts) moves the user-compiled
         # coconut_foamRun out of ~/OpenFOAM, whose quota is too small on Pronghorn;
         # it has to be re-applied here because sourcing the bashrc resets it
-        'openfoam.v11': '. /opt/openfoam11/etc/bashrc && if [ -n "${COCONUT_FOAM_USER_DIR:-}" ]; then '
+        'openfoam.v11': '. ${FOAM11_BASHRC:-/opt/openfoam11/etc/bashrc} && if [ -n "${COCONUT_FOAM_USER_DIR:-}" ]; then '
                         'export FOAM_USER_APPBIN=$COCONUT_FOAM_USER_DIR/bin '
                         'FOAM_USER_LIBBIN=$COCONUT_FOAM_USER_DIR/lib '
                         'PATH=$COCONUT_FOAM_USER_DIR/bin:$PATH '

@@ -4,8 +4,8 @@
 # each case in turn, so nothing runs in parallel and the machine keeps enough
 # cores free for the FSI jobs already running.
 set -u
-STUDY=/home/iman/FELICS/FELiCS/workDir/thickness_analysis
-PY=/home/iman/miniforge3/envs/felics/bin/python
+STUDY=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis
+PY=${FELICS_PY:-python3}          # Python of the FELiCS conda env (INSTALL.md)
 
 cd "$STUDY"
 echo "=== started $(date '+%F %T')"

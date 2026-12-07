@@ -2,7 +2,7 @@
 # Paper procedure (Kant et al., FMFP 2022): simpleFoam 8000 its -> UB, U = UB + 0.01 x -> stabilityFoam.
 source /usr/lib/openfoam/openfoam2406/etc/bashrc || true
 set -e
-P=/home/iman/FELICS/FELiCS/workDir/thickness_analysis/DMD_full_D/paper_procedure
+P=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis/DMD_full_D/paper_procedure
 cd $P/base_flow
 while pgrep -f "simpleFoam -parallel" -u iman > /dev/null && ! grep -q "^End" log.simpleFoam; do sleep 30; done
 sleep 10

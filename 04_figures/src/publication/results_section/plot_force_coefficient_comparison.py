@@ -136,6 +136,10 @@ Usage
     python3 plot_force_coefficient_comparison.py --remeasure  # re-derive C_D,rms
                                                               # from the raw files
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import sys
 
 import numpy as np
@@ -453,10 +457,10 @@ def build(data, cyl, composite=False):
 # --------------------------------------------------------------------------- #
 # optional: re-derive the table above straight from the raw force files
 # --------------------------------------------------------------------------- #
-FE = "/media/iman/Expansion2/thickness_analysis/force_element"
-NFE = "/media/iman/Expansion2/thickness_analysis/thickness_analysis/force_element"
-OLD = "/home/iman/thickness_analysis/New_anlysis_new_mesh"
-FCH = "/media/iman/Expansion3/full_cylinder_head"
+FE = P("/media/iman/Expansion2/thickness_analysis/force_element")
+NFE = P("/media/iman/Expansion2/thickness_analysis/thickness_analysis/force_element")
+OLD = P("/home/iman/thickness_analysis/New_anlysis_new_mesh")
+FCH = P("/media/iman/Expansion3/full_cylinder_head")
 
 SOURCES = [   # label, t/D, force file(s), forced normalisation factor
     ("cylinder", None, f"{FE}/cylinder_RMS/postProcessing/forces/0/cylinder.dat", 0.8),
@@ -469,7 +473,7 @@ SOURCES = [   # label, t/D, force file(s), forced normalisation factor
     ("0.5D",   0.5,   f"{NFE}/0.5D/postProcessing/forces/0/force_0.dat", None),
     ("0.6D",   0.6,   f"{NFE}/0.6D/postProcessing/forces/0/force_0.dat", None),
     ("0.7D",   0.7,   f"{OLD}/0.7D/postProcessing/forces/0/force_0.dat", None),
-    ("0.775D", 0.775, f"/media/iman/Expansion3/ubuntu_system/0.775D"
+    ("0.775D", 0.775, f"{P('/media/iman/Expansion3/ubuntu_system')}/0.775D"
                       f"/postProcessing/forces/0/force_0.dat", None),
 ]
 N_CYCLES = 5
@@ -572,7 +576,7 @@ if __name__ == "__main__":
         stem = ("force_coefficients_vs_thickness_composite" if composite
                 else "force_coefficients_vs_thickness")
         for ext in ("png", "pdf"):
-            out = f"/home/iman/publication/results_section/{stem}.{ext}"
+            out = f"{P('/home/iman/publication/results_section')}/{stem}.{ext}"
             fig.savefig(out, dpi=300, facecolor="white")
             print("saved:", out)
         plt.close(fig)

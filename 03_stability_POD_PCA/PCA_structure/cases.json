@@ -90,6 +90,6 @@
    "pickle_note": "2026-09-26: runs on the NVMe to t = 40 s; replaces UP100 in the figures"
   }
  ],
- "beam_cache_dir": "/home/iman/.cache/pca_UP_sweep",
+ "beam_cache_dir": "cache",
  "keep_modes": 10
 }

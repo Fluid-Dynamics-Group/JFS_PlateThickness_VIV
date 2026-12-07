@@ -50,6 +50,10 @@ The thin plate (h/D -> 0) is drawn at h/D = 0.  (c) is also written on its own
 as fig_lsa_dmd_comparison_c.pdf / .png.  The base-flow version of (c) is kept
 in make_lsa_dmd_comparison.py.pre_meanflow_c_20260929.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import csv
 import math
 import os
@@ -61,7 +65,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TA = "/home/iman/FELICS/FELiCS/workDir/thickness_analysis"
+TA = P("/home/iman/FELICS/FELiCS/workDir/thickness_analysis")
 OUT = os.path.join(HERE, "fig_lsa_dmd_comparison")
 
 # ------------------------------------------------------------ style (summary)
@@ -103,7 +107,7 @@ gr, sa = dm[dm["window"] == "growth"], dm[dm["window"] == "saturated"]
 
 # thickness sweep
 # thickness sweep, all about the DNS time-mean flow (Re = 151.5)
-MFT = "/home/iman/FELICS/FELiCS/workDir/mean_flow_thickness"
+MFT = P("/home/iman/FELICS/FELiCS/workDir/mean_flow_thickness")
 D_REF = 0.1
 TH = {"thin": (0.0, 0.68430), "t0.1D": (0.1, 0.69342), "t0.2D": (0.2, 0.70442),
       "t0.775D": (0.775, 0.68483), "t1.0D": (1.0, 0.77921)}   # h/D, DNS period

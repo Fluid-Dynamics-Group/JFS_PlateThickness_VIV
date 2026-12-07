@@ -14,6 +14,10 @@ crops).  Changes asked for:
 The DMD point at h/D = 0.4 in (b) is kept as drafted; see the note in the
 report (it is a non-oscillating mode, St = 0.014, not the shedding branch).
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import math
 import sys
 import numpy as np
@@ -23,7 +27,7 @@ from matplotlib.lines import Line2D
 
 import jfs_style as js
 
-sys.path.insert(0, "/home/iman/publication/paper_figures")
+sys.path.insert(0, P("/home/iman/publication/paper_figures"))
 import make_fig4_stability_pod as d4                   # noqa: E402  data
 js.apply()
 

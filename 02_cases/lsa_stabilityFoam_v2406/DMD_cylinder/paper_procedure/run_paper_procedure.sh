@@ -6,8 +6,8 @@
 # domain/patches as full-D (base_flow/system/blockMeshDict). Progress: run_paper_procedure.out
 source /usr/lib/openfoam/openfoam2406/etc/bashrc || true
 set -e
-P=/media/iman/data/stability_analysis/cylinder_paper_procedure
-TOOLS=/home/iman/FELICS/FELiCS/workDir/thickness_analysis/DMD_cylinder/tools
+P=${JFS_DATA:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/data}/data/stability_analysis/cylinder_paper_procedure   # stabilityFoam case (raw-data deposit)
+TOOLS=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis/DMD_cylinder/tools
 export TMPDIR=$P/.mpi_tmp OMPI_MCA_orte_tmpdir_base=$P/.mpi_tmp
 mkdir -p $TMPDIR
 
@@ -31,6 +31,6 @@ echo "$(date '+%F %T') stabilityFoam finished"
 
 reconstructPar -fields '(U)' > log.reconstructPar_dmd 2>&1
 echo "$(date '+%F %T') reconstructed U"
-cd /home/iman/FELICS/FELiCS/workDir/thickness_analysis/DMD_cylinder
+cd $(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis/DMD_cylinder
 /usr/bin/python3 $TOOLS/dmd_cylinder.py > dmd_cylinder.out 2>&1
 echo "$(date '+%F %T') DMD done: $(tail -1 dmd_cylinder.out)"

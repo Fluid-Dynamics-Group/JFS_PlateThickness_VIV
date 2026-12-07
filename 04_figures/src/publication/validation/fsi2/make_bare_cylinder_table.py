@@ -15,13 +15,17 @@ Literature:
   None -> '--' in the table, no difference computed).
 Differences are (present - literature) / literature.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import glob
 import os
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SWEEP = "/media/iman/data/cylinder_Re_sweep"
+SWEEP = P("/media/iman/data/cylinder_Re_sweep")
 RES = (50, 75, 100, 125, 150)
 NCYC = 20
 

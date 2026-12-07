@@ -19,6 +19,10 @@ fields it came from and the whole trend is visible twice: as a line and as a
 migration across the panels.  Only the upper half is labelled -- the mean wake
 is symmetric about y/D = 0, so the lower half carries the mirror images.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import sys
 import json
@@ -78,7 +82,7 @@ NOKEY = "--nokey" in sys.argv
 # body had not already told them.  This is the build the paper uses, and it
 # writes straight into the publication directory under the name the text cites.
 NOYL = "--noylabels" in sys.argv
-OUT_DIR = "/home/iman/publication"
+OUT_DIR = P("/home/iman/publication")
 OUT_BASE = "wake_thickness_grid_no_ylabels_Ss1"
 
 # --out <stem>: write the paper build somewhere else, under another name.  The
@@ -112,8 +116,8 @@ NCOL, NROW = 2, 5
 # panel alone, without the circulation panel the text uses.  It is drawn at the
 # FULL block width below (TOP_W = block_w), so panel (a) and the two wake
 # columns share one pair of edges and nothing has to be rescaled afterwards.
-TOP_IMG = ("/home/iman/publication/vorticity_final/"
-           "critical_points_vs_thickness_top.png")
+TOP_IMG = (P("/home/iman/publication/vorticity_final/"
+           "critical_points_vs_thickness_top.png"))
 # Its companion, written by the same run: where panel (a)'s FRAME sits inside
 # that raster, in figure fractions.  It is no longer what places the panel --
 # see below -- but it is still read, because the two halves of the figure have

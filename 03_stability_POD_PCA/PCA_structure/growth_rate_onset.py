@@ -22,6 +22,10 @@ Method per case:
 
 Usage:  growth_rate_onset.py            (all cases that have a cache)
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os
 import numpy as np
@@ -31,7 +35,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-BASE = '/media/iman/data/coconut/examples/turek'
+BASE = P('/media/iman/data/coconut/examples/turek')
 CACHE = os.path.join(BASE, 'tip_cache')
 OUT = os.path.join(BASE, 'growth_rate_onset_t03d.png')
 

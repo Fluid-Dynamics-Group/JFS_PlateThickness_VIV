@@ -288,4 +288,3 @@ dependencies:
   - pip:
       - felics==3.0.0
       - gmsh==4.15.2
-prefix: /home/iman/miniforge3/envs/felics

@@ -2,8 +2,8 @@
 # Wait for the critical-Reynolds-number sweep, then locate the neutral point by
 # linear interpolation of the growth rate and compare it with the benchmark.
 set -u
-STUDY=/home/iman/FELICS/FELiCS/workDir/thickness_analysis
-PY=/home/iman/miniforge3/envs/felics/bin/python
+STUDY=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis
+PY=${FELICS_PY:-python3}          # Python of the FELiCS conda env (INSTALL.md)
 
 while pgrep -f "run_critical_reynolds.sh" > /dev/null; do
     sleep 60

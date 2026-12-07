@@ -17,6 +17,10 @@ Usage
 -----
 ``/usr/bin/python3 dmd_07D_window_scan.py``  (fluidfoam is needed)
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 # Standard libraries
 import csv
@@ -32,7 +36,7 @@ from scipy.signal import hilbert
 from dmd_late_window import exact_dmd, energy_slope, select_mode
 from study_cases import STUDY_DIRECTORY
 
-CASE_07D = '/media/iman/Expansion/ubuntu_system/0.7D'
+CASE_07D = P('/media/iman/Expansion/ubuntu_system/0.7D')
 CACHE = os.path.join(STUDY_DIRECTORY, 'dmd_uniform_windows',
                      '0.7D_perturbation_dt0.01.npz')
 OUTPUT_CSV = os.path.join(STUDY_DIRECTORY, 'dmd_uniform_windows',

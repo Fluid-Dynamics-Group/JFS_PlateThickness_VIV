@@ -36,6 +36,10 @@ getting it wrong puts the whole wake 1.5D upstream and 2D low in the panel.
 The interpolation frame is deliberately wider than any frame the figure is
 likely to want, so the panels can be cropped at plot time without recomputing.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import re
 import sys
@@ -47,9 +51,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "rms_data")
 os.makedirs(OUT, exist_ok=True)
 
-E2 = "/media/iman/Expansion2/thickness_analysis"
-E3 = "/media/iman/Expansion3/ubuntu_system"
-LOC = "/home/iman/thickness_analysis/New_anlysis_new_mesh"
+E2 = P("/media/iman/Expansion2/thickness_analysis")
+E3 = P("/media/iman/Expansion3/ubuntu_system")
+LOC = P("/home/iman/thickness_analysis/New_anlysis_new_mesh")
 
 # tag -> (case directory, plate thickness in diameters, cylinder centre x, y)
 #
@@ -71,7 +75,7 @@ CASES = {
     "0.6D":   (f"{E2}/thickness_analysis/force_element/0.6D",      0.6,  0.2, 0.2),
     "0.7D":   (f"{E3}/0.7D",                                       0.7,  0.2, 0.2),
     "0.775D": (f"{E3}/0.775D",                                     0.775, 0.2, 0.2),
-    "D":      ("/media/iman/Expansion3/full_cylinder_head",        1.0,   0.0, 0.0),
+    "D":      (P("/media/iman/Expansion3/full_cylinder_head"),        1.0,   0.0, 0.0),
 }
 
 DIA = 0.1                            # cylinder diameter, mesh units

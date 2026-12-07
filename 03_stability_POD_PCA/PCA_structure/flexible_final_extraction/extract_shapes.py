@@ -30,6 +30,10 @@ dominant period at the end of the record for a case that flaps, and, for a case
 whose response has decayed, the single shape at the largest tip excursion left
 in the tail.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import sys
 
@@ -37,7 +41,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "shapes")
-TUREK = "/media/iman/data/coconut/examples/turek"
+TUREK = P("/media/iman/data/coconut/examples/turek")
 RR = f"{TUREK}/revised_reynolds"
 from drives import EXP, UP30 as UP30_DIR, UP90 as UP90_DIR   # noqa: E402
 

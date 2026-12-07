@@ -14,6 +14,10 @@ Strogatz, Nonlinear Dynamics and Chaos, ch. 7-9).
   non-periodic     : |g| <= 0.03 and any of cvA, cvT >= 0.05 or Ph <= 0.9 (scattered section, broadband)
 usage: python3 regime_table.py   -> regime_table.csv + regime_table.tex
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import csv
 import numpy as np
 from scipy.signal import find_peaks, welch
@@ -21,7 +25,7 @@ import tipdata as T
 
 CLASS_MAP = {}   # stable/unstable from the stability map builder (C_L,rms threshold)
 import importlib.util, os, sys, io, contextlib
-spec = importlib.util.spec_from_file_location("m", "/media/iman/Expansion/ubuntu_system/pronghorn_boundary/make_stability_map_onoff.py")
+spec = importlib.util.spec_from_file_location("m", P("/media/iman/Expansion/ubuntu_system/pronghorn_boundary/make_stability_map_onoff.py"))
 
 
 def metrics(t, y):

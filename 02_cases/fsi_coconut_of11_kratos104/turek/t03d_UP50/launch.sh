@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 # $ZSH_NAME unguarded (trips -u) and runs probes that exit nonzero (trips -e).
 source /opt/openfoam11/etc/bashrc
 set -euo pipefail
-PY=/media/iman/data/coconut_env/bin/python3
+PY=${PY:-python3}                     # Python with Kratos 10.4 + CoCoNuT (INSTALL.md)
 
 LOG="run_t03d_UP50_$(date +%Y%m%d_%H%M%S).log"
 nohup "$PY" run_simulation.py > "$LOG" 2>&1 &

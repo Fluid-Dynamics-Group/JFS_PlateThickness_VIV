@@ -7,7 +7,7 @@ Nothing has to be generated or copied from elsewhere.
 | Folder | Case | Solver | Paper |
 |---|---|---|---|
 | `rigid_h0.3D_pimpleFoam_v2406/` | rigid plate, h/D = 0.3, L/D = 3.5, Re = 151.5 | OpenFOAM v2406 `pimpleFoam` | Figs. 2–4 (h/D = 0.3, steady wake) |
-| `flexible_h0.3D_UPs35_coconut_of11_kratos104/` | flexible plate, h/D = 0.3, U_p* = 35, L/D = 3.5, Re = 150 | CoCoNuT + OpenFOAM 11 + Kratos 10.4 | Figs. 5–6, Table 2 (h/D = 0.3, U_p* = 35) |
+| `flexible_h0.3D_UPs35_coconut_of11_kratos104/` | flexible plate, h/D = 0.3, U_p* = 35, L/D = 3.5, Re = 151.5 | CoCoNuT + OpenFOAM 11 + Kratos 10.4 | Figs. 5–6, Table 2 (h/D = 0.3, U_p* = 35) |
 
 Install the solvers first ([`INSTALL.md`](../../INSTALL.md)). `./Allclean` resets a case after a run.
 

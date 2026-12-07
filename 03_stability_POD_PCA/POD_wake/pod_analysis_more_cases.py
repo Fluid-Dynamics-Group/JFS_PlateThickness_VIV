@@ -21,6 +21,10 @@ Outputs per case (under OUT_ROOT/<case tag>/):
   modes/mode_01.png ... mode_10.png
   SUMMARY.txt
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os, time, glob
 import numpy as np
@@ -30,7 +34,7 @@ import matplotlib.pyplot as plt
 from matplotlib.tri import Triangulation
 import fluidfoam
 
-OUT_ROOT     = "/home/iman/POD_real_velocity"
+OUT_ROOT     = P("/home/iman/POD_real_velocity")
 N_MODES_SAVE = 10
 TARGET_SNAPS = 250          # max snapshots to load when sub-sampling is needed
 MAX_VALID_T  = 1000.0       # drop stray steady-state iteration dumps (e.g. 8000, 6000)
@@ -41,15 +45,15 @@ MAX_VALID_T  = 1000.0       # drop stray steady-state iteration dumps (e.g. 8000
 # --------------------------------------------------------------------------- #
 CASES = [
     dict(tag="0.4D_simplefoam",
-         path="/media/iman/data/stability_analysis/0.4D_simplefoam"),
+         path=P("/media/iman/data/stability_analysis/0.4D_simplefoam")),
     dict(tag="0.5D_simplefoam",
-         path="/media/iman/Expansion/ubuntu_system/0.5D_simplefoam"),
+         path=P("/media/iman/Expansion/ubuntu_system/0.5D_simplefoam")),
     dict(tag="0.6D_simpleFoam",
-         path="/media/iman/Expansion/ubuntu_system/0.6D_simpleFoam"),
+         path=P("/media/iman/Expansion/ubuntu_system/0.6D_simpleFoam")),
     dict(tag="0.7D",
-         path="/media/iman/Expansion/ubuntu_system/0.7D"),
+         path=P("/media/iman/Expansion/ubuntu_system/0.7D")),
     dict(tag="thin_stability",
-         path="/home/iman/thin_stability"),
+         path=P("/home/iman/thin_stability")),
 ]
 
 

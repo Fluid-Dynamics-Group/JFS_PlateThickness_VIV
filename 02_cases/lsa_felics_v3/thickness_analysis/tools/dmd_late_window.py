@@ -38,6 +38,10 @@ read_snapshots
 main
     Run the four decompositions and write the report.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 # Standard libraries
 import argparse
@@ -58,7 +62,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 # Local Libraries and methods
 from study_cases import STUDY_DIRECTORY
 
-CASE_DIRECTORY = '/media/iman/Expansion2/ubuntu_system/0.5D_simplefoam'
+CASE_DIRECTORY = P('/media/iman/Expansion2/ubuntu_system/0.5D_simplefoam')
 OUTPUT_DIRECTORY = os.path.join(STUDY_DIRECTORY, 'dmd_0.5D_late_window')
 OUTPUT_PDF = os.path.join(STUDY_DIRECTORY, 'DMD_0.5D_window_and_baseline.pdf')
 

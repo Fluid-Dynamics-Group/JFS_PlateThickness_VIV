@@ -29,6 +29,10 @@ Usage
 -----
 ``python compare_dmd_vs_lsa.py``  (writes the PDF and the CSV into the study root)
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 # Standard libraries
 import csv
@@ -48,8 +52,8 @@ from matplotlib.backends.backend_pdf import PdfPages
 # Local Libraries and methods
 from make_cases import STUDY_DIRECTORY
 
-DMD_ROOT = ('/media/iman/data/sorting_documentation_stability_analysis/'
-            'rigid_case/POD_modes')
+DMD_ROOT = (P('/media/iman/data/sorting_documentation_stability_analysis/'
+            'rigid_case/POD_modes'))
 DMD_SPECTRA_DIRECTORY = os.path.join(DMD_ROOT, 'POD_each_case')
 DMD_SUMMARY_FILE = os.path.join(
     DMD_ROOT, 'DMD_analysis', 'codes', 'DMD_all_cases_summary.txt'

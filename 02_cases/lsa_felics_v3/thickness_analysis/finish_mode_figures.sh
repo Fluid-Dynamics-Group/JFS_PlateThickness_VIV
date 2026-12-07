@@ -3,8 +3,8 @@
 # eigenvalue with the one computed on the standard mesh. The mode figures are
 # already drawn - t0.2D_r1.5 is a convergence check, not a panel of the figure.
 set -u
-STUDY=/home/iman/FELICS/FELiCS/workDir/thickness_analysis
-FELICS_PY=/home/iman/miniforge3/envs/felics/bin/python
+STUDY=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis
+FELICS_PY=${FELICS_PY:-python3}   # Python of the FELiCS conda env (INSTALL.md)
 
 while pgrep -f "run_new_cases.sh" > /dev/null; do
     sleep 60

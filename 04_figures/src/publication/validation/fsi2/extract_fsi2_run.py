@@ -2,12 +2,16 @@
 """Tip (point A) displacement and cylinder+flag forces of the Turek-Hron FSI2 run
 (run_L1_base_meshconv_archive: 20 969 cells, dt = 0.002 s, Re = 100) -> fsi2_run.npz.
 Forces are per unit depth (divided by the 0.01 m mesh span)."""
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os, sys
-sys.path.insert(0, "/media/iman/data/coconut/examples/turek/mesh_convergence_02D")
+sys.path.insert(0, P("/media/iman/data/coconut/examples/turek/mesh_convergence_02D"))
 import numpy as np
 import load
 
-RUN = "/media/iman/data/coconut/examples/turek/mesh_convergence_02D/run_L1_base_meshconv_archive"
+RUN = P("/media/iman/data/coconut/examples/turek/mesh_convergence_02D/run_L1_base_meshconv_archive")
 SPAN = 0.01
 t, ux, uy, dt, ts0 = load.tip(RUN)
 rows = []

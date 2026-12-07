@@ -29,6 +29,10 @@ Outputs (under OUT_ROOT):
   DMD_all_cases_summary.txt                        dominant-mode table + top-15 modes/case
   <tag>/data/DMD_growth.npy, DMD_freq.npy, DMD_amp.npy   full spectrum per case
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 
 import os, glob
 import numpy as np
@@ -37,7 +41,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import fluidfoam
 
-OUT_ROOT     = "/home/iman/POD_real_velocity"
+OUT_ROOT     = P("/home/iman/POD_real_velocity")
 ENERGY_KEEP  = 0.9999      # SVD energy fraction retained before DMD
 SV_FLOOR     = 1e-8        # ignore singular values below this (relative)
 TARGET_SNAPS = 250
@@ -47,22 +51,22 @@ MODES_WANTED = 15          # always expose up to this many leading DMD modes
 # ordered by flap/plate thickness; thin last
 CASES = [
     dict(tag="0.1D_base_flow",  source="raw",
-         path="/media/iman/data/stability_analysis/simpleFoam_base_flow_0.1D",
+         path=P("/media/iman/data/stability_analysis/simpleFoam_base_flow_0.1D"),
          use_times_file=True),
     dict(tag="0.2D_simplefoam", source="pod", dt=0.025),
     dict(tag="0.3D_simpleFoam", source="raw",
-         path="/media/iman/data/stability_analysis/0.3D_simpleFoam"),
+         path=P("/media/iman/data/stability_analysis/0.3D_simpleFoam")),
     dict(tag="0.4D_simplefoam", source="raw",
-         path="/media/iman/data/stability_analysis/0.4D_simplefoam"),
+         path=P("/media/iman/data/stability_analysis/0.4D_simplefoam")),
     dict(tag="0.5D_simplefoam", source="raw",
-         path="/media/iman/Expansion/ubuntu_system/0.5D_simplefoam"),
+         path=P("/media/iman/Expansion/ubuntu_system/0.5D_simplefoam")),
     dict(tag="0.6D_simpleFoam", source="raw",
-         path="/media/iman/Expansion/ubuntu_system/0.6D_simpleFoam"),
+         path=P("/media/iman/Expansion/ubuntu_system/0.6D_simpleFoam")),
     dict(tag="0.7D",            source="raw",
-         path="/media/iman/Expansion/ubuntu_system/0.7D"),
+         path=P("/media/iman/Expansion/ubuntu_system/0.7D")),
     dict(tag="0.775D_stability", source="pod", dt=0.06),
     dict(tag="thin_stability",  source="raw",
-         path="/home/iman/thin_stability"),
+         path=P("/home/iman/thin_stability")),
 ]
 
 MARKERS = ["o", "s", "^", "v", "D", "P", "X", "*", "h"]

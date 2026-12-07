@@ -10,6 +10,10 @@ Produces:
 Tracks Turek point A (trailing-edge midpoint of the flag, ~(0.6, 0.2)) on the
 plateEnd interface, exactly as in compare_tip_displacement_4cases.py.
 """
+import sys as _sys, pathlib as _pl  # repository root on sys.path, for paths.py
+if "paths" not in _sys.modules:
+    _sys.path.insert(0, str(next(_q for _q in _pl.Path(__file__).resolve().parents if (_q / "paths.py").is_file())))
+from paths import P  # noqa: E402
 import os
 import pickle
 import numpy as np
@@ -17,7 +21,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = "/media/iman/data/coconut/examples/turek"
+BASE = P("/media/iman/data/coconut/examples/turek")
 THIS_CASE = os.path.join(BASE, "revised_reynolds/0.1D_seed_fe35")
 THIS_LABEL = "0.1D_seed_fe35"
 

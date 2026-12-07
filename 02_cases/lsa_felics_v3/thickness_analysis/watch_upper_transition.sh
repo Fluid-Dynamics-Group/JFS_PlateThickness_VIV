@@ -3,8 +3,8 @@
 # upper transition - both the continuation branch and the wide branch search -
 # so the thickness at which the wake destabilises again can be read off.
 set -u
-STUDY=/home/iman/FELICS/FELiCS/workDir/thickness_analysis
-PY=/home/iman/miniforge3/envs/felics/bin/python
+STUDY=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/02_cases/lsa_felics_v3/thickness_analysis
+PY=${FELICS_PY:-python3}          # Python of the FELiCS conda env (INSTALL.md)
 
 while pgrep -f "run_upper_transition" > /dev/null; do
     sleep 120
