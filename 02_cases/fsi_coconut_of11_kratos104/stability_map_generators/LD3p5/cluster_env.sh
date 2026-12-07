@@ -1,11 +1,9 @@
-# Paths on Pronghorn -- check once after staging (see README.md).
-GROUP_DIR=<CLUSTER_GROUP_DIR>
-PKG=$GROUP_DIR/pronghorn_boundary                 # this folder, staged
-COCONUT_PARENT=$PKG/coconut_src                   # contains coconut/ (shipped copy)
-# the container, built from container/*.def: either next to the package in the
-# group folder, or inside container/ of the package
-SIF=$GROUP_DIR/coconut_of11_kratos104.sif
-[ -f "$SIF" ] || SIF=$PKG/container/coconut_of11_kratos104.sif
-# user-compiled OpenFOAM binaries (coconut_foamRun) go here instead of the
-# default ~/OpenFOAM/<user>-11 (the home quota on Pronghorn is too small)
-export COCONUT_FOAM_USER_DIR=$PKG/foam_user
+# Paths used by the job scripts (cases/<case>/job.sl sources ../../cluster_env.sh).
+# Defaults point inside this repository; override any of them by exporting it first.
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO=$(cd "$HERE/../../../.." && pwd)
+PKG=${PKG:-$REPO}                                         # folder bound into the container
+COCONUT_PARENT=${COCONUT_PARENT:-$REPO/01_solvers}        # contains coconut/
+SIF=${SIF:-$REPO/01_solvers/container/coconut_of11_kratos104.sif}   # built from container/*.def
+# user-compiled OpenFOAM binaries (coconut_foamRun) go here instead of ~/OpenFOAM/<user>-11
+export COCONUT_FOAM_USER_DIR=${COCONUT_FOAM_USER_DIR:-$HERE/foam_user}

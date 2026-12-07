@@ -31,18 +31,13 @@ Run on the workstation with OpenFOAM 11 sourced:
 import csv, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PB = "/media/iman/Expansion/ubuntu_system/pronghorn_boundary"
+PB = os.path.join(HERE, "..", "LD3p5")                     # the L/D = 3.5 generator
 sys.path.insert(0, PB)
 import make_cases as mc                                   # noqa: E402
 
-T = "/media/iman/data/coconut/examples/turek"
-mc.TUREK, mc.SETUP = T, os.path.join(T, "setup_files")
-mc.TEMPLATE = os.path.join(T, "openfoam2d_kratos_structure2d_t03d_UP35")
+# make_cases already points at the repository's turek/ setup files and template
 mc.HERE = PB                                              # templates/
-# built on the local disk (blockMesh on the external drive takes ~10 min a
-# case), then copied:  rsync -a ~/pronghorn_boundary_LD_build/cases/ cases/
-mc.CASES = os.environ.get("LD_BUILD",
-                          os.path.expanduser("~/pronghorn_boundary_LD_build/cases"))
+mc.CASES = os.environ.get("CASES_DIR", os.path.join(HERE, "cases"))
 
 L_REF, X_ROOT_C, X_TIP_REF = 0.35, 0.25, 0.6
 H3_REF, PLATE_X0 = 78, 0.299528          # plate block: x = 0.299528 .. tip
@@ -187,7 +182,7 @@ def patch_length(c, hd, up, ld):
 
 # the job script of the newest L/D = 3.5 cases (self-healing restart loop);
 # make_case copies the older templates/job.sl
-JOB_SRC = os.path.join(PB, "cases", "h0p25_UP27p5", "job.sl")
+JOB_SRC = os.path.join(PB, "templates", "job.sl")
 
 
 def set_job(c, new):
@@ -224,7 +219,7 @@ def main(batch=None):
             print(f"{new:22s} E={p['E_Pa']:13.1f} Pa  H3={p['H3']:3d}  cells={p['cells']}  "
                   f"{'Mesh OK' if p['mesh_ok'] else 'MESH FAILED'}  "
                   f"nonOrth={p['max_nonorth']}  skew={p['max_skew']}", flush=True)
-    with open(os.path.join(HERE, "cases.csv"), "a" if batch else "w", newline="") as f:
+    with open(os.path.join(mc.CASES, "cases.csv"), "a" if batch else "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         if not batch:
             w.writeheader()

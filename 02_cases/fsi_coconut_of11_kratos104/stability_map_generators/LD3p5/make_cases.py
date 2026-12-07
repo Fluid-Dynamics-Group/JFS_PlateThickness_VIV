@@ -3,7 +3,7 @@
 for Pronghorn.
 
 Every case is the local t03d U_p* sweep setup (make_UPstar_sweep.py,
-openfoam2d_kratos_structure2d_t03d_UP35) with two things changed:
+turek/t03d_UP35) with two things changed:
 
   * plate thickness h: fluid blockMesh (same topology and cell count, 26 109)
     and Kratos flag mesh (same 174 x 14 quads) rebuilt for h;
@@ -22,10 +22,10 @@ Run with OpenFOAM 11 sourced (blockMesh + checkMesh verify every mesh):
 import csv, json, math, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TUREK = os.path.dirname(HERE)
+TUREK = os.path.join(HERE, "..", "..", "turek")            # 02_cases/fsi_coconut_of11_kratos104/turek
 SETUP = os.path.join(TUREK, "setup_files")
-TEMPLATE = os.path.join(TUREK, "openfoam2d_kratos_structure2d_t03d_UP35")
-CASES = os.path.join(HERE, "cases")
+TEMPLATE = os.path.join(TUREK, "t03d_UP35")                  # the h/D = 0.3, U_p* = 35 case
+CASES = os.environ.get("CASES_DIR", os.path.join(HERE, "cases"))
 
 R, XC, YC = 0.05, 0.2, 0.2
 N_SUB = 6                       # CFD subdomains; job asks for N_SUB + 2 cores
@@ -228,7 +228,7 @@ def make_case(hd, up, pr, why):
                            delta_t=DT, save_restart=SAVE)
     json.dump(par, open(os.path.join(c, "parameters.json"), "w"), indent=2)
     shutil.copy(os.path.join(TEMPLATE, "run_simulation.py"), c)
-    shutil.copy(os.path.join(TEMPLATE, "purge_postprocessing.sh"), c)
+    shutil.copy(os.path.join(HERE, "templates", "purge_postprocessing.sh"), c)
     js = open(os.path.join(HERE, "templates", "job.sl")).read()
     js = js.replace("--job-name=fsi_CASE", f"--job-name={name(hd, up)}")
     open(os.path.join(c, "job.sl"), "w").write(js)
@@ -250,7 +250,7 @@ if __name__ == "__main__":
         print(f"{i['case']:14s} P{pr}  E={i['E_Pa']/1e6:7.4f} MPa  K_B={i['K_B']:.3f}  "
               f"cells={i['cells']}  {'Mesh OK' if i['mesh_ok'] else 'MESH FAILED'}  "
               f"nonOrth={i['max_nonorth']}  skew={i['max_skew']}")
-    with open(os.path.join(HERE, "cases.csv"), "w", newline="") as f:
+    with open(os.path.join(CASES, "cases.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader(); w.writerows(rows)
     bad = [r["case"] for r in rows if not r["mesh_ok"]]
