@@ -39,7 +39,7 @@ cd 02_cases/full_cases/rigid_h0.3D_pimpleFoam_v2406
 * Mesh: 98 252 cells, in `constant/polyMesh/*.gz`. OpenFOAM reads the compressed files
   directly. The mesh is the output of `blockMesh` with `system/blockMeshDict`.
 * Δt = 5×10⁻⁴ s, 0–120 s (240 000 steps), uniform inlet U = 1 m/s, slip top and bottom walls,
-  no-slip cylinder and plate (Sec. 2 of the paper). About 1–2 days on 24 cores.
+  no-slip cylinder and plate (Sec. 2 of the paper). About 1–2 days on 24 cores. `tests/smoke_rigid.sh` runs the first 200 steps.
 * The `velocityCurlMag` function object is compiled at run time (needs the compiler of
   INSTALL.md §0). The warning `Could not load "libadaptiveFvMesh.so"` is harmless; the
   library is not used.
@@ -59,7 +59,6 @@ cd 02_cases/full_cases/rigid_h0.3D_pimpleFoam_v2406
 source /opt/openfoam11/etc/bashrc
 source ~/coconut_env/bin/activate               # Kratos 10.4 + numpy/scipy/pandas
 export PYTHONPATH=<repository>/01_solvers:$PYTHONPATH
-export COCONUT_MACHINE=container                # generic load commands (see 01_solvers/coconut/solver_modules.py)
 cd 02_cases/full_cases/flexible_h0.3D_UPs35_coconut_of11_kratos104
 ./Allrun                                        # log: log.coconut
 ```
@@ -77,6 +76,5 @@ cd 02_cases/full_cases/flexible_h0.3D_UPs35_coconut_of11_kratos104
   C_D, C_L of the original run (every 10⁻³ s). Full resolution on Zenodo.
 * Expected result: Y_tip = max|u_y|/D = 0.8151 and E = 0.5217 MPa (Table 2 of the paper, row
   U_p* = 35); over the last 5 s, u_y rms/D = 0.568 and mean C_D = 1.86.
-* Checked (12 coupled steps from this folder, fluid solver in serial): the tip
-  displacement matches the original run exactly and C_D, C_L to within 3×10⁻⁴
-  (e.g. C_D = 20.2018, C_L = −0.1121 at t = 10⁻⁴ s).
+* Checked by `tests/smoke_fsi.sh` (50 coupled steps on 6 ranks): the tip displacement matches the
+  original run exactly and C_D, C_L to within 3×10⁻⁵ (relative).
