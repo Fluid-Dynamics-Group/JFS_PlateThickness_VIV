@@ -14,16 +14,19 @@ antisymmetric ones.
 
 ```bash
 conda activate felics
+export FELICS_SRC=<FELiCS clone>/src
+python ../tools/make_cases.py --mesh-only t0.775D   # builds splitter_wake.msh (Gmsh)
 python solveBaseFlow.py                 # base flow, writes base_flow_for_FELiCS.fel
 cd modal_analysis && ln -sf ../splitter_wake.msh . && ln -sf ../base_flow_for_FELiCS.fel .
-FELiCS -f modal.json                    # spectrum + modes
+python $FELICS_SRC/main.py -f modal.json   # spectrum + modes
 python PlotSpectrumAnnotated.py
 ```
 
-Or let the driver do all of it, in continuation order, from the study root:
+Or let the driver do it, in continuation order, from the study root (meshes first):
 
 ```bash
-python tools/run_continuation.py
+python tools/make_cases.py --mesh-only
+python tools/run_continuation.py            # --only t0.775D for this case
 ```
 
 ## Files

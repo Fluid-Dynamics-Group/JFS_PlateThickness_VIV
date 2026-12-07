@@ -237,16 +237,19 @@ antisymmetric ones.
 
 ```bash
 conda activate felics
+export FELICS_SRC=<FELiCS clone>/src
+python ../tools/make_cases.py --mesh-only %(caseName)s   # builds %(meshFile)s (Gmsh)
 python solveBaseFlow.py                 # base flow, writes base_flow_for_FELiCS.fel
 cd modal_analysis && ln -sf ../%(meshFile)s . && ln -sf ../base_flow_for_FELiCS.fel .
-FELiCS -f modal.json                    # spectrum + modes
+python $FELICS_SRC/main.py -f modal.json   # spectrum + modes
 python PlotSpectrumAnnotated.py
 ```
 
-Or let the driver do all of it, in continuation order, from the study root:
+Or let the driver do it, in continuation order, from the study root (meshes first):
 
 ```bash
-python tools/run_continuation.py
+python tools/make_cases.py --mesh-only
+python tools/run_continuation.py            # --only %(caseName)s for this case
 ```
 
 ## Files
@@ -367,8 +370,15 @@ def make_case(caseName, thickness, hasPlate, source):
 
 
 if __name__ == '__main__':
-    requested = sys.argv[1:]
+    # python tools/make_cases.py [--mesh-only] [case ...]
+    #   --mesh-only: write only splitter_wake.msh (the case settings in the repository are kept)
+    meshOnly = '--mesh-only' in sys.argv[1:]
+    requested = [a for a in sys.argv[1:] if a != '--mesh-only']
     for name, ratio, plate, src in CASES:
         if requested and name not in requested:
             continue
-        make_case(name, ratio, plate, src)
+        if meshOnly:
+            numberNodes = build_mesh(ratio, os.path.join(STUDY_DIRECTORY, name, MESH_FILE_NAME), hasPlate=plate)
+            print('%-10s mesh %6d nodes' % (name, numberNodes))
+        else:
+            make_case(name, ratio, plate, src)

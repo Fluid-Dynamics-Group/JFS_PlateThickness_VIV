@@ -30,7 +30,8 @@ import sys
 from make_cases import CASES, STUDY_DIRECTORY
 
 PYTHON_EXECUTABLE = sys.executable
-FELICS_MAIN = P('/home/iman/FELICS/FELiCS/src/main.py')
+FELICS_SRC = os.environ.get('FELICS_SRC') or os.path.dirname(P('/home/iman/FELICS/FELiCS/src/main.py'))
+FELICS_MAIN = os.path.join(FELICS_SRC, 'main.py')   # export FELICS_SRC=<FELiCS clone>/src
 
 
 def read_leading_eigenvalue(spectrumFilePath):
