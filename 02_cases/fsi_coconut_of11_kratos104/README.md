@@ -6,9 +6,16 @@ St Venant–Kirchhoff, rho_s = 10 000 kg/m^3, nu_s = 0.4). The folder layout mir
 `coconut/examples/turek`, because `setup_case.py` copies from `../setup_files` and `../../run_simulation.py`.
 
 ```
-source /opt/openfoam11/etc/bashrc; export PYTHONPATH=<pkg>/01_solvers:$PYTHONPATH
-cd turek/t03d_UP35 && python3 setup_case.py && python3 run_simulation.py
+source /opt/openfoam11/etc/bashrc && source ~/coconut_env/bin/activate
+export PYTHONPATH=<repository>/01_solvers:$PYTHONPATH
+cd turek/t03d_UP35 && python3 setup_case.py && python3 run_simulation.py    # or ./launch.sh (background + purge watcher)
 ```
+
+`setup_case.py` builds `CFD/` and `CSM/` for a fresh start from t = 0 (mesh, E, kick, 6 ranks); the time step
+and end time come from `parameters.json` (Δt = 10⁻⁴ s, 200 000 steps). The `CSM/ProjectParameters.json` and
+`CFD_system_as_run/` files kept in each folder are the files of the original run at its last restart (Kratos
+reading a restart file, a later `startTime`); they are records, not inputs. A ready-made copy of the U_p* = 35
+case with mesh and reference results is in `../full_cases/`.
 
 | Folder | Paper case |
 |---|---|

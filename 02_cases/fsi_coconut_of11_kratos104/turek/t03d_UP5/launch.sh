@@ -4,6 +4,7 @@
 #   ./launch.sh          # start
 #   tail -f run_*.log    # follow
 cd "$(dirname "$0")"
+[ -x ./purge_postprocessing.sh ] || cp ../purge_postprocessing.sh .   # shared copy in turek/
 
 # Source OpenFOAM with no shell strictness: /opt/openfoam11/etc/bashrc reads
 # $ZSH_NAME unguarded (trips -u) and runs probes that exit nonzero (trips -e).

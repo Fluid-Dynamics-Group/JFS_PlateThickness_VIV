@@ -1,0 +1,29 @@
+{
+  "upload_type": "software",
+  "title": "Code and case files for: Passive control strategy for vortex shedding suppression from circular cylinders using an attached splitter plate",
+  "description": "Solvers, case files, analysis codes and figure scripts for the manuscript \"Passive control strategy for vortex shedding suppression from circular cylinders using an attached splitter plate\" (I. Mirafzal, T. R. Sahu, A. G. Nair), submitted to the Journal of Fluids and Structures. Contents: the patched CoCoNuT coupling code (OpenFOAM 11 + Kratos 10.4), the stabilityFoam solver (OpenFOAM v2406), the input files of every rigid, flexible (FSI) and linear-stability case, two complete ready-to-run cases with reference results, the DMD, POD and PCA codes, the scripts that build every figure of the paper and its supplement, and a test suite. The figure input data are a separate Zenodo record. Supported by the U.S. Department of Energy Early Career Research Award DE-SC0022945.",
+  "creators": [
+    {
+      "name": "Mirafzal, Iman",
+      "affiliation": "University of Nevada, Reno"
+    },
+    {
+      "name": "Sahu, Tulsi Ram",
+      "affiliation": "University of Nevada, Reno"
+    },
+    {
+      "name": "Nair, Aditya G.",
+      "affiliation": "University of Nevada, Reno"
+    }
+  ],
+  "keywords": [
+    "vortex shedding",
+    "splitter plate",
+    "fluid-structure interaction",
+    "vortex-induced vibration",
+    "linear stability analysis",
+    "OpenFOAM",
+    "Kratos",
+    "CoCoNuT"
+  ]
+}

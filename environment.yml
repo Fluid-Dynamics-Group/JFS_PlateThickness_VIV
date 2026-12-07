@@ -1,0 +1,26 @@
+# Python environment of the figure scripts, as used for the submitted figures.
+# With exactly these versions the figures are rebuilt identical to figures/ (Fig. 3: 0.4 % of
+# pixels differ by anti-aliasing); with other versions they are visually identical.
+#   conda env create -f environment.yml && conda activate jfs-figures
+# matplotlib comes from pip on purpose: the wheel bundles FreeType 2.6.1, which sets the
+# text rendering (a conda-forge matplotlib links a newer FreeType).
+name: jfs-figures
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.6
+  - pip
+  - poppler          # pdftoppm, used by tests/compare_figures.py for the Fig. 1 PDF
+  - pip:
+      - numpy==2.4.4
+      - scipy==1.17.1
+      - matplotlib==3.10.8
+      - pillow==12.2.0
+      - contourpy==1.3.3
+      - cycler==0.12.1
+      - fonttools==4.62.1
+      - kiwisolver==1.5.0
+      - packaging==26.0
+      - pyparsing==3.3.2
+      - python-dateutil==2.9.0.post0
+      - six==1.17.0

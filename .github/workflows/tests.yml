@@ -1,0 +1,45 @@
+# Tests that need no CFD solver, on every push and pull request:
+#   * the stability-map case generators (files and Young's modulus; meshes need OpenFOAM, run locally)
+#   * the plate frequency (Kratos 10.4 eigenvalue analysis)
+#   * all figures against figures/ (once the Zenodo data record is set in download_data.sh)
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  generators-and-frequency:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Kratos 10.4
+        run: pip install -r requirements_coconut.txt
+      - name: Stability-map generators
+        run: python3 tests/test_generators.py
+      - name: Plate frequency (Kratos eigenvalue analysis)
+        run: OMP_NUM_THREADS=2 python3 tests/test_plate_frequency.py
+  figures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is the data record set?
+        id: data
+        run: |
+          if grep -q 'ZENODO_RECORD:-XXXXXXX' download_data.sh; then
+            echo "Zenodo data record not set yet in download_data.sh: figure test skipped"; echo "ready=no" >> "$GITHUB_OUTPUT"
+          else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.data.outputs.ready == 'yes'
+        with:
+          python-version: "3.14.6"
+      - name: Install the figure environment
+        if: steps.data.outputs.ready == 'yes'
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          pip install numpy==2.4.4 scipy==1.17.1 matplotlib==3.10.8 pillow==12.2.0 contourpy==1.3.3 cycler==0.12.1 fonttools==4.62.1 kiwisolver==1.5.0 packaging==26.0 pyparsing==3.3.2 python-dateutil==2.9.0.post0 six==1.17.0
+      - name: Download the figure data and build all figures
+        if: steps.data.outputs.ready == 'yes'
+        run: ./download_data.sh && tests/test_figures.sh

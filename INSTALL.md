@@ -48,7 +48,8 @@ reconstruct the CoCoNuT FSI cases (missing `boundaryProcAddressing`), so post-pr
 python3 -m venv ~/coconut_env && source ~/coconut_env/bin/activate
 pip install -r requirements_coconut.txt          # numpy scipy pandas matplotlib + Kratos 10.4.0
 export PYTHONPATH=$PWD/01_solvers:$PYTHONPATH    # parent folder of the `coconut` package
-export COCONUT_MACHINE=container                 # generic load commands; 'local' holds the authors' workstation paths
+# COCONUT_MACHINE defaults to 'container' (generic load commands); 'local' holds the authors' workstation paths.
+# If OpenFOAM 11 is not in /opt/openfoam11: export FOAM11_BASHRC=<path>/etc/bashrc
 python3 -c "import coconut, KratosMultiphysics.StructuralMechanicsApplication; print('ok')"
 ```
 
@@ -79,14 +80,27 @@ conda activate felics && pip install -e installation/
 ```
 
 The exact environment used is exported in `02_cases/lsa_felics_v3/felics_conda_env_as_used.yml`.
+The run scripts in `02_cases/lsa_felics_v3` take the FELiCS location and Python from the environment:
+`export FELICS_SRC=<FELiCS clone>/src FELICS_PY=$CONDA_PREFIX/bin/python`.
 
-## 5. Python for analysis and figures
+## 5. Python for the figures and analysis
 
 ```bash
-pip install -r requirements_figures.txt     # numpy scipy matplotlib pillow h5py fluidfoam
+conda env create -f environment.yml && conda activate jfs-figures   # pinned: figures rebuild identical
+# or, any Python >= 3.10:  pip install -r requirements_figures.txt  (figures visually identical)
 ```
 
+`fluidfoam` (in `requirements_figures.txt`) is needed only by the extraction scripts that read raw OpenFOAM output.
+
 Optional, for a few rendering helpers only: Tecplot 360 (`pytecplot`) and ParaView (`pvpython`).
+
+## 6. Check the installation
+
+```bash
+tests/run_all.sh     # ~5 min on 8 cores; FOAM2406_BASHRC, FOAM11_BASHRC, KRATOS_ENV override the default locations
+```
+
+Each test whose software is not found is reported as SKIPPED with the reason. See `tests/README.md`.
 
 ## Compute cost (for planning)
 

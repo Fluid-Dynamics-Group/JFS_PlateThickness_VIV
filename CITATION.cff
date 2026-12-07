@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and this software."
+title: "Code and case files for: Passive control strategy for vortex shedding suppression from circular cylinders using an attached splitter plate"
+type: software
+authors:
+  - family-names: Mirafzal
+    given-names: Iman
+    affiliation: "University of Nevada, Reno"
+  - family-names: Sahu
+    given-names: Tulsi Ram
+    affiliation: "University of Nevada, Reno"
+  - family-names: Nair
+    given-names: Aditya G.
+    affiliation: "University of Nevada, Reno"
+repository-code: "https://github.com/Imanmirafzal/JFS_PlateThickness_VIV"
+doi: 10.5281/zenodo.24803877
+license: GPL-3.0-only
+keywords:
+  - vortex shedding
+  - splitter plate
+  - fluid-structure interaction
+  - vortex-induced vibration
+  - linear stability analysis
+  - OpenFOAM
+  - Kratos
+  - CoCoNuT

@@ -1,9 +1,9 @@
 # Figure → code → data
 
 All builders are in `04_figures/src/publication/paper_figures/final/` and share
-`jfs_style.py` (190 mm canvas, STIX 8 pt, stable band h/D = 0.23–0.74). Paths below are
-relative to `04_figures/src/`. Files marked **(L)** are large inputs listed in
-`04_figures/LARGE_INPUT_DATA_MANIFEST.csv` (Zenodo deposit). The others are in this archive.
+`jfs_style.py` (190 mm canvas, STIX 8 pt). The shaded stable band in the figures spans h/D = 0.23–0.74, the outermost steady rigid cases (0.23 and 0.74); the paper text quotes 0.23–0.73. Paths below are
+relative to `04_figures/src/` (`02_cases/...` paths: relative to the repository root). Files marked **(L)** are large inputs listed in
+`04_figures/LARGE_INPUT_DATA_MANIFEST.csv` (Zenodo deposit). The others are in this repository. The scripts name every file by its original workstation path; `paths.py` resolves it here.
 
 | Fig. | Builder | Data read | Produced upstream by |
 |---|---|---|---|
@@ -17,9 +17,9 @@ relative to `04_figures/src/`. Files marked **(L)** are large inputs listed in
 | 3 (j) S, R_u | `make_fig3.py` | `fig3_src/crit_Ru.py`, `bubble_streams_final/critical_points/geom.json` | `fields/critical_points.py`, `publication/extract_reattachment.py` |
 | 3 (k) Γ_front, Γ_rear | `make_fig3.py` | `fig3_src/circ_front_rear.py` (table) | `fields/circulation.py` |
 | 3 (l) C_p on plate | `make_fig3.py` | `publication/cp_data_slip.npz`, `reattachment_slip.npz` | `publication/extract_cp.py`, `publication/extract_reattachment.py` |
-| 4 (a–c) LSA / DMD / DNS | `make_fig4.py` → `make_fig4_stability_pod.py` | `FELiCS_workDir/thickness_analysis/{leading_modes_lambda,LSA_vs_DMD_comparison}.csv`, `.../dmd_uniform_windows/*.csv`, `DMD_full_D/`, `DMD_cylinder/`, `FELiCS_workDir/mean_flow_thickness/*/output_dir/spectrum.csv`, `publication/validation/fsi2/*.csv` | FELiCS (`02_cases/lsa_felics_v3`), stabilityFoam + DMD (`03_stability_POD_PCA/DMD/dmd_all_cases.py`, `.../tools/dmd_uniform_windows.py`, `dmd_07D_window_scan.py`) |
-| 4 (d–f) leading LSA mode ω_z | `make_fig4.py` | `FELiCS_workDir/thickness_analysis/{thin,t0.3D,t0.775D}/vorticityz/vorticity_real_range.jpeg` | FELiCS eigenmode → `02_cases/lsa_felics_v3/thickness_analysis/tools/export_leading_mode_vorticity_fields.py` → **Tecplot** render |
-| 5 (a) stability map L/D = 3.5 and 5 | `make_fig5.py` | `hdd_ubuntu_system/pronghorn_boundary/make_stability_map_onoff.py` (C_L,rms table), `pronghorn_boundary_LD_build/map/make_stability_map_LD5.py` (the L/D = 5 runs available when the paper's figure was made), `hdd_ubuntu_system/pronghorn_boundary_LD/cluster_results/*/stability.txt` | cluster runs from `02_cases/.../stability_map_generators/{LD3p5,LD5}`; classification `pronghorn_boundary/tools/check_case.py` |
+| 4 (a–c) LSA / DMD / DNS | `make_fig4.py` → `make_fig4_stability_pod.py` | `../../02_cases/lsa_felics_v3/thickness_analysis/{leading_modes_lambda,LSA_vs_DMD_comparison}.csv`, `.../dmd_uniform_windows/*.csv`, `DMD_full_D/`, `DMD_cylinder/`, `../../02_cases/lsa_felics_v3/mean_flow_thickness/*/output_dir/spectrum.csv`, `publication/validation/fsi2/*.csv` | FELiCS (`02_cases/lsa_felics_v3`), stabilityFoam + DMD (`03_stability_POD_PCA/DMD/dmd_all_cases.py`, `.../tools/dmd_uniform_windows.py`, `dmd_07D_window_scan.py`) |
+| 4 (d–f) leading LSA mode ω_z | `make_fig4.py` | `../../02_cases/lsa_felics_v3/thickness_analysis/{thin,t0.3D,t0.775D}/vorticityz/vorticity_real_range.jpeg` | FELiCS eigenmode → `02_cases/lsa_felics_v3/thickness_analysis/tools/export_leading_mode_vorticity_fields.py` → **Tecplot** render |
+| 5 (a) stability map L/D = 3.5 and 5 | `make_fig5.py` | `stability_map/LD3p5_map/make_stability_map_onoff.py` (C_L,rms table), `stability_map/LD5_map/make_stability_map_LD5.py` (the L/D = 5 runs available when the paper's figure was made), `stability_map/LD5_results/cluster_results/*/stability.txt` | cluster runs from `02_cases/.../stability_map_generators/{LD3p5,LD5}`; classification `stability_map/LD3p5_map/tools/check_case.py` |
 | 5 (b) Y_tip, F vs U_p* | `make_fig5.py` | `publication/flexible_final/make_summary_figure.py`, `flexible_final/series/c*_*.npz` **(L)** | `03_stability_POD_PCA/PCA_structure/flexible_final_extraction/extract_flexible.py` (CoCoNuT pickles) |
 | 5 (c, d) C_D,rms, C_L,rms | `make_fig5.py` | `paper_figures/fig5_src/data/boundary_loads.csv`, `pronghorn_boundary/regime_table/regime_table.csv` | `fig5_src/boundary_loads.py` (cluster forces.dat), `regime_table/regime_table.py` |
 | 6 plate shapes + POD modes | `make_fig6.py` | `flexible_final/shapes/*.npz`, `make_shape_figure.py`, `make_pod_modes_figure.py`, `mode_content.py` | `flexible_final_extraction/extract_shapes.py` |
@@ -28,7 +28,7 @@ relative to `04_figures/src/`. Files marked **(L)** are large inputs listed in
 | Table 2 | — | — | `flexible_final_extraction/make_flex_E_table.py` |
 | Table 4 | — | — | `flexible_final_extraction/make_pod_energy_table.py`, `make_mode_content_table.py` |
 | Supplement, Turek–Hron FSI2 validation (`validation_fsi2_turek.png`) | `publication/validation/fsi2/plot_validation.py` | `validation/fsi2/fsi2_run.npz`, `validation/reference_data/ref_fsi2.point` | `validation/fsi2/extract_fsi2_run.py` (CoCoNuT pickle of the FSI2 run) |
-| Supplement, LSA/DMD validation (`fig_felics_onset_lsa_dmd.png`) | `publication/validation/fsi2/make_felics_onset_lsa_dmd.py` | `validation/fsi2/*.csv`, `FELiCS_workDir/thickness_analysis/cylinder_Re*/modal_analysis/output_dir/spectrum.csv` | FELiCS (`02_cases/lsa_felics_v3`), DMD (`03_stability_POD_PCA/DMD`) |
+| Supplement, LSA/DMD validation (`fig_felics_onset_lsa_dmd.png`) | `publication/validation/fsi2/make_felics_onset_lsa_dmd.py` | `validation/fsi2/*.csv`, `../../02_cases/lsa_felics_v3/thickness_analysis/cylinder_Re*/modal_analysis/output_dir/spectrum.csv` | FELiCS (`02_cases/lsa_felics_v3`), DMD (`03_stability_POD_PCA/DMD`) |
 
 The extraction scripts need the raw simulation output (OpenFOAM time folders, CoCoNuT
 `case_results.pickle`). That output is not in this archive (`DATA_AVAILABILITY.md`).
