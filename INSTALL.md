@@ -86,11 +86,11 @@ The run scripts in `02_cases/lsa_felics_v3` take the FELiCS location and Python 
 ## 5. Python for the figures and analysis
 
 ```bash
-conda env create -f environment.yml && conda activate jfs-figures   # pinned: figures rebuild identical
-# or, any Python >= 3.10:  pip install -r requirements_figures.txt  (figures visually identical)
+conda env create -f environment.yml && conda activate jfs-figures   # Python 3.14.6 + pdftoppm
+pip install -r requirements_figures.txt                                # pinned: figures rebuild identical
 ```
 
-`fluidfoam` (in `requirements_figures.txt`) is needed only by the extraction scripts that read raw OpenFOAM output.
+`fluidfoam==0.2.9` (`pip install`) is needed only by the extraction scripts that read raw OpenFOAM output.
 
 Optional, for a few rendering helpers only: Tecplot 360 (`pytecplot`) and ParaView (`pvpython`).
 

@@ -22,7 +22,8 @@ We study a fixed circular cylinder with an attached rigid or flexible splitter p
 
 ```bash
 git clone https://github.com/Imanmirafzal/JFS_PlateThickness_VIV.git && cd JFS_PlateThickness_VIV
-conda env create -f environment.yml && conda activate jfs-figures   # the figure environment
+conda env create -f environment.yml && conda activate jfs-figures
+pip install -r requirements_figures.txt   # pinned figure environment
 ./download_data.sh            # figure input data from Zenodo (sha256-checked)
 ./reproduce_figures.sh        # all figures -> figures/rebuilt/, compared with figures/
 tests/run_all.sh              # every test; solver tests run if OpenFOAM/Kratos are installed (INSTALL.md)
@@ -82,12 +83,12 @@ tests/run_all.sh              # every test; solver tests run if OpenFOAM/Kratos 
 | `tests/` | Test suite ([`tests/README.md`](tests/README.md)) |
 | `paths.py` | Maps the workstation paths named in the scripts to this repository or to `$JFS_DATA` |
 | `download_data.sh`, `reproduce_figures.sh`, `Makefile` | Fetch the figure data; rebuild the figures; entry points (`make help`) |
-| `environment.yml`, `requirements_*.txt` | Python environments (figures; CoCoNuT + Kratos) |
+| `environment.yml` + `requirements_figures.txt`, `requirements_coconut.txt` | Python environments (figures; CoCoNuT + Kratos) |
 | `SOFTWARE.md`, `INSTALL.md`, `FIGURES.md`, `DATA_AVAILABILITY.md` | Software and versions; installation; figure → script → data; what data is where |
 
 ## Installation
 
-Tested on Ubuntu 22.04 and 24.04. **[`INSTALL.md`](INSTALL.md)** has every step: the system packages to install first, OpenFOAM v2406 (+ `stabilityFoam`), OpenFOAM 11, Kratos 10.4 + CoCoNuT, FELiCS v3.0.0, and the Python environments. Only the figure environment (`environment.yml`) is needed to rebuild the figures.
+Tested on Ubuntu 22.04 and 24.04. **[`INSTALL.md`](INSTALL.md)** has every step: the system packages to install first, OpenFOAM v2406 (+ `stabilityFoam`), OpenFOAM 11, Kratos 10.4 + CoCoNuT, FELiCS v3.0.0, and the Python environments. Only the figure environment (`environment.yml` + `requirements_figures.txt`) is needed to rebuild the figures.
 
 ## Usage
 
@@ -98,7 +99,7 @@ Tested on Ubuntu 22.04 and 24.04. **[`INSTALL.md`](INSTALL.md)** has every step:
 ./reproduce_figures.sh
 ```
 
-Every figure of the paper (Figs. 1–6) and the supplement (Turek–Hron FSI2 validation, LSA/DMD validation) is written to `figures/rebuilt/` and compared with the submitted file in `figures/`. With the pinned environment (`environment.yml`):
+Every figure of the paper (Figs. 1–6) and the supplement (Turek–Hron FSI2 validation, LSA/DMD validation) is written to `figures/rebuilt/` and compared with the submitted file in `figures/`. With the pinned environment (`environment.yml` + `requirements_figures.txt`):
 
 | Figure | Result |
 |---|---|

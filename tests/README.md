@@ -19,7 +19,7 @@ MPI session directory, so they do not disturb other MPI jobs on the machine.
 ## Results on the reference machine
 
 Intel Core i9-13900K (24 cores), Ubuntu 22.04, OpenFOAM v2406 and 11 (apt), Kratos 10.4.0 (pip, Python 3.14), figure
-environment as in `environment.yml`.
+environment as in `environment.yml` + `requirements_figures.txt`.
 
 | Test | Result | Largest deviation |
 |---|---|---|
