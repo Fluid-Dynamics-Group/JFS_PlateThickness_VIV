@@ -45,5 +45,10 @@ unzip -q "$ZIP" -d "$TMP"
 SRC=$(find "$TMP" -maxdepth 3 -type d -path "*/04_figures/src" | head -1)
 [ -n "$SRC" ] || { echo "no 04_figures/src in $ZIP"; exit 1; }
 cp -r "$SRC/." "$ROOT/04_figures/src/"
+# the submitted figures (not in the Zenodo code archive, which leaves figures/ out to stay small)
+SUB=$(dirname "$(dirname "$SRC")")/figures_as_submitted
+for d in main supplementary; do
+    [ -d "$SUB/$d" ] && mkdir -p "$ROOT/figures/$d" && cp -n "$SUB/$d/"* "$ROOT/figures/$d/" 2>/dev/null || true
+done
 rm -rf "$TMP"
 verify

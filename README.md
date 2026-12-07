@@ -5,7 +5,7 @@ Department of Mechanical Engineering, University of Nevada, Reno
 
 Code, case files and figure scripts for the paper submitted to the *Journal of Fluids and Structures*.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24803877.svg)](https://doi.org/10.5281/zenodo.24803877)
+Code: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24803877.svg)](https://doi.org/10.5281/zenodo.24803877) &nbsp; Data: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24803988.svg)](https://doi.org/10.5281/zenodo.24803988)
 
 <p align="center">
   <img src="assets/fig1_setup_mesh.png" width="100%">
