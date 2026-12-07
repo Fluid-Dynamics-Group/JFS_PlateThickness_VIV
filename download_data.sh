@@ -7,7 +7,7 @@
 #   ./download_data.sh --check              # only verify files already in place
 set -e
 ROOT=$(cd "$(dirname "$0")" && pwd)
-ZENODO_RECORD=${ZENODO_RECORD:-XXXXXXX}          # record id of the data DOI 10.5281/zenodo.<id>
+ZENODO_RECORD=${ZENODO_RECORD:-24803988}         # record id of the data DOI 10.5281/zenodo.<id>
 FILE=JFS_PlateThickness_VIV_figure_data.zip
 MANIFEST=$ROOT/04_figures/LARGE_INPUT_DATA_MANIFEST.csv
 
@@ -38,7 +38,7 @@ else
     [ "$ZENODO_RECORD" != "XXXXXXX" ] || { echo "The data DOI is not set yet: download $FILE from the Zenodo record by hand and run  ./download_data.sh --zip <file>"; exit 1; }
     ZIP=$(mktemp -d)/$FILE
     echo "downloading $FILE from Zenodo record $ZENODO_RECORD"
-    curl -fL --retry 3 -o "$ZIP" "https://zenodo.org/records/$ZENODO_RECORD/files/$FILE?download=1"
+    curl -fL --retry 3 -A "jfs-download/1.0" -o "$ZIP" "https://zenodo.org/records/$ZENODO_RECORD/files/$FILE?download=1"
 fi
 TMP=$(mktemp -d)
 unzip -q "$ZIP" -d "$TMP"

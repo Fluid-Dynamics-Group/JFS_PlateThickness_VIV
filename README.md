@@ -148,8 +148,9 @@ The raw simulation output (several TB) is not in this repository. [`DATA_AVAILAB
 | Tier | Content | Where |
 |---|---|---|
 | 1 | Code, solver sources and patches, case inputs, analysis and figure scripts, tests | this repository, archived on Zenodo: [10.5281/zenodo.24803877](https://doi.org/10.5281/zenodo.24803877) |
-| 2 | Figure input data (234 MB, `04_figures/LARGE_INPUT_DATA_MANIFEST.csv`), the submitted figures, and the full-resolution reference results of the two complete cases | Zenodo, DOI: *to be added* (`./download_data.sh`) |
-| 3 | Full raw output (OpenFOAM time folders, CoCoNuT result files) | on request from the corresponding author |
+| 2 | Figure input data (234 MB, `04_figures/LARGE_INPUT_DATA_MANIFEST.csv`), the submitted figures, and the full-resolution reference results of the two complete cases | Zenodo: [10.5281/zenodo.24803988](https://doi.org/10.5281/zenodo.24803988) (`./download_data.sh`) |
+| 3 | Complete output of the two complete cases (rigid h/D = 0.3; flexible h/D = 0.3, U<sub>p</sub>* = 35) | same Zenodo record: [10.5281/zenodo.24803988](https://doi.org/10.5281/zenodo.24803988) |
+| 4 | Full raw output of all other runs (several TB) | on request from the corresponding author |
 
 Three panel groups were made interactively and cannot be rebuilt from a script; the figure scripts crop them from the images they were rendered into:
 

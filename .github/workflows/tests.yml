@@ -1,7 +1,7 @@
 # Tests that need no CFD solver, on every push and pull request:
 #   * the stability-map case generators (files and Young's modulus; meshes need OpenFOAM, run locally)
 #   * the plate frequency (Kratos 10.4 eigenvalue analysis)
-#   * all figures against figures/ (once the Zenodo data record is set in download_data.sh)
+#   * all figures against figures/ (once the Zenodo data record is public)
 name: tests
 on:
   push:
@@ -28,9 +28,11 @@ jobs:
       - name: Is the data record set?
         id: data
         run: |
-          if grep -q 'ZENODO_RECORD:-XXXXXXX' download_data.sh; then
-            echo "Zenodo data record not set yet in download_data.sh: figure test skipped"; echo "ready=no" >> "$GITHUB_OUTPUT"
-          else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+          rec=$(sed -n 's/^ZENODO_RECORD=${ZENODO_RECORD:-\([0-9X]*\)}.*/\1/p' download_data.sh)
+          if curl -fsIL -A "github-actions" "https://zenodo.org/records/$rec/files/JFS_PlateThickness_VIV_figure_data.zip?download=1" > /dev/null; then
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "Zenodo data record $rec not public yet: figure test skipped"; echo "ready=no" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.data.outputs.ready == 'yes'
         with:
