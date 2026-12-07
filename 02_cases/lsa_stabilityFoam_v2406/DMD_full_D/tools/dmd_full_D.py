@@ -27,7 +27,7 @@ import sys
 # Third party
 import numpy
 
-sys.path.insert(0, P('/home/iman/POD_real_velocity'))
+sys.path.insert(0, str(_sys.modules['paths'].ROOT / '03_stability_POD_PCA' / 'DMD'))  # dmd_all_cases.py
 
 # Local
 from dmd_all_cases import (  # noqa: E402
@@ -40,10 +40,8 @@ from dmd_all_cases import (  # noqa: E402
 
 STUDY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# The paper-procedure run (simpleFoam UB + 0.01 kick -> stabilityFoam, t = 0-20 s). The
-# first run in STUDY/stability had a symmetric seed and never shed: its DMD is kept in
-# dmd_symmetric_seed_INVALID/. Only the 200 times load_raw keeps (every 4th of the 800
-# written) are reconstructed, U only, for disk space.
+# The paper-procedure run (simpleFoam UB + 0.01 kick -> stabilityFoam, t = 0-20 s).
+# Only the 200 times load_raw keeps (every 4th of the 800 written) are needed, U only.
 CASE = os.path.join(STUDY, 'paper_procedure', 'stability')
 OUTPUT = os.path.join(STUDY, 'dmd')
 RESULT = os.path.join(STUDY, 'dmd_result.csv')

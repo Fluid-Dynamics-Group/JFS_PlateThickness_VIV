@@ -27,7 +27,7 @@ import sys
 # Third party
 import numpy
 
-sys.path.insert(0, P('/home/iman/POD_real_velocity'))
+sys.path.insert(0, str(_sys.modules['paths'].ROOT / '03_stability_POD_PCA' / 'DMD'))  # dmd_all_cases.py
 
 # Local
 from dmd_all_cases import (  # noqa: E402

@@ -1,0 +1,9 @@
+# figure script (relative to the repository)                              output file             reference in figures/
+04_figures/src/publication/paper_figures/final/make_fig1.py                fig1_schematic_mesh_vorticity_tip.pdf   main
+04_figures/src/publication/paper_figures/final/make_fig2.py                fig2_wake_grid_forces.png               main
+04_figures/src/publication/paper_figures/final/make_fig3.py                fig3_bubbles_circulation.png            main
+04_figures/src/publication/paper_figures/final/make_fig4.py                fig4_stability_pod.png                  main
+04_figures/src/publication/paper_figures/final/make_fig5.py                fig5_stability_flex.png                 main
+04_figures/src/publication/paper_figures/final/make_fig6.py                fig6_flexible_cases.png                 main
+04_figures/src/publication/validation/fsi2/plot_validation.py              validation_fsi2_turek.png               supplementary
+04_figures/src/publication/validation/fsi2/make_felics_onset_lsa_dmd.py    fig_felics_onset_lsa_dmd.png            supplementary

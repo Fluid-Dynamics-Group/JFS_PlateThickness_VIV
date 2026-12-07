@@ -1,0 +1,11 @@
+# First in-vacuo bending frequency of the plate, Kratos 10.4 (plane strain, nu = 0.4), at U_p* = 35 by the beam definition.
+# h_over_D, f_FE_over_f_np
+0.100,1.1007
+0.200,1.0908
+0.250,1.0864
+0.300,1.0813
+0.400,1.0685
+0.500,1.0525
+0.600,1.0334
+0.700,1.0118
+0.775,0.9943

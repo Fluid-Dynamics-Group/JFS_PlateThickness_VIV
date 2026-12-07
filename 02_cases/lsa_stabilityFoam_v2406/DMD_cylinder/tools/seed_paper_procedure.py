@@ -20,7 +20,7 @@ import re
 import shutil
 import sys
 
-STUDY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'paper_procedure')  # -> data drive
+STUDY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'paper_procedure')
 BASE_FLOW = os.path.join(STUDY, 'base_flow')
 STABILITY = os.path.join(STUDY, 'stability')
 PERTURBATION_VELOCITY = 0.01

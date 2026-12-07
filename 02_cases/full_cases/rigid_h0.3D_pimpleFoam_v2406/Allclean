@@ -1,4 +1,4 @@
 #!/bin/bash
 # Remove everything a run creates; keeps 0/, constant/, system/ and reference_results/.
 cd "$(dirname "$0")"
-rm -rf processor* postProcessing dynamicCode log.* [1-9]* 0.[0-9]*
+rm -rf processor* postProcessing dynamicCode log.* [1-9]* 0.[0-9]* results .mpi_tmp

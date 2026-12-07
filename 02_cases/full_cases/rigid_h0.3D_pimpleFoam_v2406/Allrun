@@ -6,8 +6,15 @@
 set -e
 cd "$(dirname "$0")"
 N=${1:-$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)}
-foamDictionary -entry numberOfSubdomains -set "$N" system/decomposeParDict > /dev/null
+# own Open MPI session directory, so concurrent runs on one machine do not collide
+export TMPDIR=$PWD/.mpi_tmp OMPI_MCA_orte_tmpdir_base=$PWD/.mpi_tmp; mkdir -p "$TMPDIR"
 checkMesh                              > log.checkMesh 2>&1
-decomposePar -force                    > log.decomposePar 2>&1
-mpirun -np "$N" pimpleFoam -parallel   > log.pimpleFoam 2>&1
-reconstructPar                         > log.reconstructPar 2>&1
+if [ "$N" -gt 1 ]; then
+    foamDictionary -entry numberOfSubdomains -set "$N" system/decomposeParDict > /dev/null 2>&1
+    decomposePar -force                    > log.decomposePar 2>&1
+    mpirun -np "$N" pimpleFoam -parallel   > log.pimpleFoam 2>&1
+    reconstructPar                         > log.reconstructPar 2>&1
+else
+    pimpleFoam                             > log.pimpleFoam 2>&1
+fi
+grep -q '^End' log.pimpleFoam || { echo "pimpleFoam did not finish: see log.pimpleFoam"; exit 1; }
